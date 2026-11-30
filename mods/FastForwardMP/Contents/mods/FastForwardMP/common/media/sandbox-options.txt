@@ -1,0 +1,26 @@
+VERSION = 1,
+
+option FastForward.AllowForce
+{
+	type = boolean,
+	default = true,
+	page = FastForward,
+	translation = FastForward_AllowForce,
+}
+
+option FastForward.ForceAdminOnly
+{
+	type = boolean,
+	default = true,
+	page = FastForward,
+	translation = FastForward_ForceAdminOnly,
+}
+
+option FastForward.IconStyle
+{
+    type = enum,
+    numValues = 2,
+    default = 2,
+    page = FastForward,
+    translation = FastForward_IconStyle,
+}

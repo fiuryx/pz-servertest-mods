@@ -1,0 +1,7 @@
+name=Fast Forward MP - Desync Fixed (B42)
+id=FastForwardMP
+incompatible=\FastForward
+description=Fast forward and pause time in multiplayer when every player agrees. Maintained version of Fast Forward with the vehicle and player desync fixed: the server network clock is no longer shifted.
+poster=poster.png
+icon=icon.png
+versionMin=42.0

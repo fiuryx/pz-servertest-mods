@@ -1,0 +1,10 @@
+{
+    "Sandbox_FastForward": "Avance rápido",
+    "Sandbox_FastForward_AllowForce": "Permitir botón de forzar",
+    "Sandbox_FastForward_AllowForce_tooltip": "Muestra el botón que fuerza la velocidad elegida sin esperar a que voten todos los jugadores.",
+    "Sandbox_FastForward_ForceAdminOnly": "Botón de forzar solo para admins",
+    "Sandbox_FastForward_ForceAdminOnly_tooltip": "Solo los administradores pueden usar el botón de forzar.",
+    "Sandbox_FastForward_IconStyle": "Estilo de iconos",
+    "Sandbox_FastForward_IconStyle_option1": "Build 41",
+    "Sandbox_FastForward_IconStyle_option2": "Build 42"
+}
