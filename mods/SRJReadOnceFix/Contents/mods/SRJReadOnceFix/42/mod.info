@@ -1,0 +1,6 @@
+name=Skill Recovery Journal - Read Once Fix (B42)
+id=SRJReadOnceFix
+require=\SkillRecoveryJournal
+description=Reading (or writing) a Skill Recovery Journal no longer stops halfway with XP still left: one read recovers everything.
+poster=poster.png
+versionMin=42.0

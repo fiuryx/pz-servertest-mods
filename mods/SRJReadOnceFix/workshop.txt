@@ -1,0 +1,14 @@
+version=1
+title=Skill Recovery Journal - Read Once Fix (B42)
+description=[h1]Skill Recovery Journal - Read Once Fix (B42)[/h1]
+description=Fix for [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2503622437]Skill Recovery Journal[/url]: reading the journal stopped halfway with XP still left, so you had to read it again several times, each read shorter than the last, until it finally said everything was read.
+description=
+description=[b]The cause[/b]: the journal gives XP back in small steps and stops as soon as one step changes nothing. Steps are rounded to 2 decimals, so skills with a very small step (0.01 to 0.04 XP) could get stuck: 10.07 + 0.01 was stored as 10.0799999 and rounded back down to 10.07. Once all the skills left were stuck, the read ended.
+description=
+description=[b]The fix[/b]: every step is at least 0.05 XP, so it always moves forward and the read only ends when there is really nothing left. One read recovers everything. Writing in the journal gets the same fix.
+description=
+description=Does not change how much XP you recover or the sandbox options; reads may be a little shorter. Works with the Read Books addon. Multiplayer and singleplayer; safe to add or remove at any time.
+description=
+description=[b]Requires[/b] Skill Recovery Journal.
+tags=Build 42;Multiplayer;Misc
+visibility=public
