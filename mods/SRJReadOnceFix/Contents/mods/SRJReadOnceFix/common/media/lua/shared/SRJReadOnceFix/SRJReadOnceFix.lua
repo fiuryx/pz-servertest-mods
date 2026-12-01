@@ -21,8 +21,10 @@ local function install()
     if not A or A._SRJReadOnceFix then return end
     A._SRJReadOnceFix = true
     local origNew = A.new
-    A.new = function(self, ...)
-        local o = origNew(self, ...)
+    -- Keep the real parameter names: in multiplayer the server rebuilds the action by calling new()
+    -- with the fields named like its parameters (character, item...). A "..." constructor gets nil.
+    A.new = function(self, character, item, doReading, writingTool)
+        local o = origNew(self, character, item, doReading, writingTool)
         if type(o) == "table" and type(o.durationData) == "table" then
             pcall(raise, o.durationData.rates)
             pcall(raise, o.durationData.flatRates)

@@ -11,7 +11,9 @@ require "ff_shared"
 -- zombie.core.NetTimedAction#parse() -> LuaManager.caller.protectedCall(LuaManager.thread, functionObject, arguments);
 function ISBaseTimedAction:new(...)
     local o = ISBaseTimedAction_new(self, ...);
-    ff_timed_actions[o.character:getOnlineID()] = o;
+    if (o and o.character and o.character.getOnlineID) then
+        ff_timed_actions[o.character:getOnlineID()] = o;
+    end
     return o;
 end
 
