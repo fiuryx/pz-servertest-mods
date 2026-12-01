@@ -3,7 +3,7 @@ VERSION = 1,
 option HotwireTools.Screwdrivers
 {
     type = string,
-    default = Base.Screwdriver;Base.Screwdriver_Old;Base.Screwdriver_Improvised;Base.Multitool,
+    default = Base.Screwdriver;Base.Screwdriver_Old;Base.Screwdriver_Improvised;Base.Multitool;Base.Handiknife,
     page = HotwireTools,
     translation = HotwireTools_Screwdrivers,
 }
@@ -11,7 +11,7 @@ option HotwireTools.Screwdrivers
 option HotwireTools.Pliers
 {
     type = string,
-    default = Base.Pliers;Base.Multitool,
+    default = Base.Pliers;Base.Multitool;Base.Handiknife,
     page = HotwireTools,
     translation = HotwireTools_Pliers,
 }

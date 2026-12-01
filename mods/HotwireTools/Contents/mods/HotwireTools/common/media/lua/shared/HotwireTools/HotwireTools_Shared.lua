@@ -4,8 +4,8 @@
 HotwireTools = HotwireTools or {}
 local H = HotwireTools
 
-local DEFAULT_SCREWDRIVERS = "Base.Screwdriver;Base.Screwdriver_Old;Base.Screwdriver_Improvised;Base.Multitool"
-local DEFAULT_PLIERS = "Base.Pliers;Base.Multitool"
+local DEFAULT_SCREWDRIVERS = "Base.Screwdriver;Base.Screwdriver_Old;Base.Screwdriver_Improvised;Base.Multitool;Base.Handiknife"
+local DEFAULT_PLIERS = "Base.Pliers;Base.Multitool;Base.Handiknife"
 
 local cache = {}
 local function parse(str)
