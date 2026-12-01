@@ -74,10 +74,47 @@ function R.reachable(player, getFn)
     return set, list
 end
 
--- Queues a walk to a world container when it is out of reach. Returns false if it can't be reached.
+-- Walking to a container is decided when the character gets to that point of the queue, not when
+-- the actions are queued (by then it may already be in reach). luautils.walkToContainer can't be
+-- used: it clears the whole action queue before walking, which wiped the transfers queued for the
+-- previous containers (the character stopped after each one).
+require "TimedActions/ISBaseTimedAction"
+CSRGoToContainer = ISBaseTimedAction:derive("CSRGoToContainer")
+function CSRGoToContainer:isValid() return true end
+function CSRGoToContainer:update() end
+function CSRGoToContainer:start() end
+function CSRGoToContainer:stop() ISBaseTimedAction.stop(self) end
+function CSRGoToContainer:perform()
+    local player, inv = self.character, self.inv
+    pcall(function()
+        local parent = inv and inv:getParent()
+        local sq = parent and parent.getSquare and parent:getSquare()
+        local here = player:getCurrentSquare()
+        if not sq or not here or inv:isInCharacterInventory(player) then return end
+        if sq:DistToProper(here) < 2 then return end
+        local adjacent = AdjacentFreeTileFinder.Find(sq, player)
+        if not adjacent or adjacent == here then return end
+        local walk = ISWalkToTimedAction:new(player, adjacent)
+        walk.allowedWhileDraggingCorpses = true
+        ISTimedActionQueue.addAfter(self, walk)
+    end)
+    ISBaseTimedAction.perform(self)
+end
+function CSRGoToContainer:new(character, inv)
+    local o = ISBaseTimedAction.new(self, character)
+    o.inv = inv
+    o.maxTime = 1
+    o.stopOnWalk, o.stopOnRun = false, false
+    o.allowedWhileDraggingCorpses = true
+    return o
+end
+
+-- Queues a "go to this container if it is out of reach" step. Returns false if it can't be reached.
 function R.walkTo(player, inv)
     if not inv or inv:isInCharacterInventory(player) then return true end
     local parent = inv:getParent()
     if not parent or not parent.getSquare or not parent:getSquare() then return true end
-    return luautils.walkToContainer(inv, player:getPlayerNum())
+    if instanceof(parent, "BaseVehicle") then return luautils.walkToContainer(inv, player:getPlayerNum()) end
+    ISTimedActionQueue.add(CSRGoToContainer:new(player, inv))
+    return true
 end

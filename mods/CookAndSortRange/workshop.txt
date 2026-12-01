@@ -27,6 +27,7 @@ description=[list]
 description=[*]1.1: fixed the mod not loading at all (dependency list in mod.info) and the hooks being installed before Manage Containers was loaded.
 description=[*]1.2: fixed a stack overflow (infinite loop) when using AutoCook.
 description=[*]1.3: AutoCook puts the finished dish in the oven or microwave with the timer set, so it turns off by itself when cooked.
+description=[*]1.4: the character no longer stops after each container: walking to a container no longer clears the actions already queued (Manage Containers transfers, AutoCook ingredients and returns), and it only walks when the container is really out of reach at that moment.
 description=[/list]
 tags=Build 42;Multiplayer;Misc
 visibility=public
