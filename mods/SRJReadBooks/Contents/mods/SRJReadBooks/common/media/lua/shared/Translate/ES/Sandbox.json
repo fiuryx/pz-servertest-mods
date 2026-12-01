@@ -1,0 +1,9 @@
+{
+    "Sandbox_SRJReadBooks": "SRJ - Libros leídos",
+    "Sandbox_SRJReadBooks_Percentage": "Progreso de lectura recuperado (%%)",
+    "Sandbox_SRJReadBooks_Percentage_tooltip": "Porcentaje de las páginas leídas de cada libro que recupera un personaje nuevo al leer el diario. El multiplicador de experiencia de los libros de habilidad va con las páginas (el 80%% de las páginas da el 80%% del multiplicador).",
+    "Sandbox_SRJReadBooks_Multipliers": "Recuperar multiplicadores de libros de habilidad",
+    "Sandbox_SRJReadBooks_Multipliers_tooltip": "Devuelve el multiplicador de experiencia de los libros de habilidad según las páginas recuperadas, el del libro que cubre el nivel actual (y los siguientes según se sube de nivel).",
+    "Sandbox_SRJReadBooks_Literature": "Recuperar libros y folletos leídos",
+    "Sandbox_SRJReadBooks_Literature_tooltip": "Los libros con título, revistas, folletos y periódicos ya leídos vuelven a contar como leídos (no se pueden repartir en un porcentaje)."
+}

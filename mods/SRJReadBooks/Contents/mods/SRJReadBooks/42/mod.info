@@ -1,0 +1,6 @@
+name=Skill Recovery Journal - Read Books (B42)
+id=SRJReadBooks
+require=\SkillRecoveryJournal
+description=The Skill Recovery Journal also keeps what you read: skill book pages (with their XP multiplier), books, magazines and fliers. A new character recovers a configurable percentage (80% by default).
+poster=poster.png
+versionMin=42.0

@@ -1,0 +1,10 @@
+VERSION = 1,
+
+option SRJReadBooks.Percentage
+{type = integer, min = 0, max = 100, default = 80, page = SRJReadBooks, translation = SRJReadBooks_Percentage,}
+
+option SRJReadBooks.Multipliers
+{type = boolean, default = true, page = SRJReadBooks, translation = SRJReadBooks_Multipliers,}
+
+option SRJReadBooks.Literature
+{type = boolean, default = true, page = SRJReadBooks, translation = SRJReadBooks_Literature,}

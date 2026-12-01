@@ -1,0 +1,9 @@
+{
+    "Sandbox_SRJReadBooks": "SRJ - Read Books",
+    "Sandbox_SRJReadBooks_Percentage": "Reading progress recovered (%%)",
+    "Sandbox_SRJReadBooks_Percentage_tooltip": "Percentage of the pages read of each book that a new character gets back when reading the journal. The skill book XP multiplier follows the pages (80%% of the pages gives 80%% of the multiplier).",
+    "Sandbox_SRJReadBooks_Multipliers": "Recover skill book multipliers",
+    "Sandbox_SRJReadBooks_Multipliers_tooltip": "Gives back the XP multiplier of the skill books according to the pages recovered, for the book that covers the current level (and the next ones as the character levels up).",
+    "Sandbox_SRJReadBooks_Literature": "Recover books and fliers read",
+    "Sandbox_SRJReadBooks_Literature_tooltip": "Books with a title, magazines, fliers and newspapers already read count as read again (they cannot be split into a percentage)."
+}

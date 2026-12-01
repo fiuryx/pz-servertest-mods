@@ -1,0 +1,21 @@
+version=1
+title=Skill Recovery Journal - Read Books (B42)
+description=[h1]Skill Recovery Journal - Read Books (B42)[/h1]
+description=Addon for [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2503622437]Skill Recovery Journal[/url]. The journal also keeps what you have read, so a new character does not have to read everything again.
+description=
+description=[b]What the journal keeps[/b] (saved every time you write in it):
+description=[list]
+description=[*][b]Skill books[/b]: pages read of every volume. A new character gets back [b]80%[/b] of them (configurable).
+description=[*][b]Skill book XP multiplier[/b]: follows the pages, exactly like vanilla (80% of the pages gives 80% of the book's multiplier). It is applied for the book that covers your current level, and for the next volumes as you level up.
+description=[*][b]Books with a title, magazines, fliers and newspapers[/b] already read count as read again (no boredom/stress bonus from rereading them).
+description=[*]Recipes are already recovered by Skill Recovery Journal itself.
+description=[/list]
+description=It only uses the game's own reading data, so the game's read checks and the reading bars of [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3842038747]Item Status CleanUI[/url] show the recovered progress straight away (purple for partially read skill books, green for books read).
+description=
+description=[b]Sandbox options[/b] (page "SRJ - Read Books"): percentage recovered (0-100, default 80), recover skill book multipliers (on), recover books and fliers read (on).
+description=
+description=Never lowers what the new character has already read. Rereading the journal does not stack. Multiplayer: the server restores the progress and syncs it to the player. Journals written before installing this addon have no reading data: write in them again.
+description=
+description=Requires Skill Recovery Journal. English and Spanish.
+tags=Build 42;Multiplayer;Literature;QoL
+visibility=public
