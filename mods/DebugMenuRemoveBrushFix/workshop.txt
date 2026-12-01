@@ -1,4 +1,5 @@
 version=1
+id=3849195190
 title=Debug Menu - Remove Brush Fix (B42.22)
 description=[h1]Debug Menu - Remove Brush Fix (B42.22)[/h1]
 description=Fix for [b]Debug Menu[/b] in Build 42.22: the [b]remove brush[/b] failed with [i]Object tried to call nil in removeEffect[/i] and did not remove objects (fences, gates, furniture...).
