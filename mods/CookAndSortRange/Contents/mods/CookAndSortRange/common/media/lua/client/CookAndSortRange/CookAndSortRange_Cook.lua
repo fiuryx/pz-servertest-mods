@@ -38,6 +38,33 @@ local function needsCooking(food)
     return food and instanceof(food, "Food") and food:isCookable() and not food:isCooked() and not food:isBurnt()
 end
 
+-- Dishes cooked in metal (pots, pans, saucepans, roasting pans, trays, tins) catch fire in a microwave.
+-- The game marks them with the base:hasmetal tag; MetalValue and the container they turn back into
+-- are checked too, for dishes from mods that lack the tag.
+local METAL_WORDS = { "pot", "pan", "skillet", "wok", "tray", "tin", "kettle", "can" }
+local function hasMetal(food)
+    local ok, r = pcall(function()
+        if food:getMetalValue() > 0 then return true end
+        if ItemTag and ItemTag.HAS_METAL and food:hasTag(ItemTag.HAS_METAL) then return true end
+        local tags = food:getTags()
+        if tags then
+            for i = 0, tags:size() - 1 do
+                if string.find(string.lower(tostring(tags:get(i))), "hasmetal", 1, true) then return true end
+            end
+        end
+        local rep = food:getReplaceOnUse()
+        if rep then
+            rep = string.lower(tostring(rep))
+            for _, w in ipairs(METAL_WORDS) do
+                if string.find(rep, w, 1, true) then return true end
+            end
+        end
+        return false
+    end)
+    -- if we can't tell, keep it out of the microwave
+    return (not ok) or r == true
+end
+
 -- nearest free, powered oven (preferred) or microwave (only without metal) with room for the dish
 function R.findAppliance(player, food)
     local best
@@ -45,7 +72,7 @@ function R.findAppliance(player, food)
         local obj = c.obj
         if instanceof(obj, "IsoStove") and not obj:Activated() and c.inv:isPowered() then
             local micro = obj:isMicrowave()
-            if not (micro and food:getMetalValue() > 0) and c.inv:hasRoomFor(player, food) then
+            if not (micro and hasMetal(food)) and c.inv:hasRoomFor(player, food) then
                 local score = c.dist + (micro and 4 or 0)
                 if not best or score < best.score then best = { obj = obj, inv = c.inv, score = score } end
             end
