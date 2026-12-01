@@ -62,14 +62,48 @@ local function register()
 
     -- Evolving Traits World keeps the Alcoholic withdrawal severity (0-100) in
     -- player modData EvolvingTraitsWorld.AlcoholicSystem, synced by the server.
+    -- The bar follows ETW's own moodle: 0 while you are not an alcoholic or have
+    -- drunk enough to reset the withdrawal, and its colour changes at the moodle
+    -- levels (mild above 0, moderate from 67, severe at 100), not at 25/50/75.
     if isActive("EvolvingTraitsWorld") then
-        local stat = makeStat(function(player)
+        local function alcoholicStage(player)
+            local ok, st = pcall(function()
+                local t = ETW_Registry and ETW_Registry.traits
+                if not t then return 0 end
+                if player:hasTrait(t.ALCOHOLIC_SEVERE) then return 3 end
+                if player:hasTrait(t.ALCOHOLIC_MODERATE) then return 2 end
+                if player:hasTrait(t.ALCOHOLIC_MILD) then return 1 end
+                return 0
+            end)
+            return ok and st or 0
+        end
+        local function withdrawal(player)
+            local stage = alcoholicStage(player)
+            if stage <= 0 then return 0 end
             local md = player:getModData()
             local etw = md and md.EvolvingTraitsWorld
             local sys = etw and etw.AlcoholicSystem
             local sev = sys and tonumber(sys.WithdrawalSeverity) or 0
+            if sev <= 0 then return 0 end
+            -- drunk enough: ETW shows its positive moodle instead of the withdrawal one
+            local sb = SandboxVars and SandboxVars.EvolvingTraitsWorld or {}
+            local positive = (tonumber(sb.AlcoholicPositiveEffectBaseIntoxicationPercent) or 20)
+                + (tonumber(sb.AlcoholicPositiveEffectIntoxicationPercentPerStage) or 10) * stage
+            local reset = positive * (tonumber(sb.AlcoholicWithdrawalResetThresholdPercent) or 50) / 100
+            local okI, intox = pcall(function() return player:getStats():get(CharacterStat.INTOXICATION) end)
+            if okI and intox and intox >= reset then return 0 end
             return clamp01(sev / 100)
-        end)
+        end
+        local stat = makeStat(withdrawal)
+        stat.ruler = { 33, 67 }
+        stat.colorFn = function(player)
+            if not color then return nil end
+            local p = withdrawal(player)
+            if p <= 0 then return color.green
+            elseif p < 0.67 then return color.yellow
+            elseif p < 1 then return color.orange
+            else return color.red end
+        end
         stat.icon = "media/ui/Moodles/AlcoholismWithdrawalMoodle.png"
         SimpleStatus:addStat("alcohol_withdrawal", stat)
     end
