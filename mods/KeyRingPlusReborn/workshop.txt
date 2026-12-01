@@ -28,6 +28,7 @@ description=[list]
 description=[*]Disposable and battery lighters now fit on the key ring (only the refillable lighter was accepted before).
 description=[*]Renamed to Survival Key Ring; now crafted with 2 wire and 1 twine (pliers needed) instead of bought with money.
 description=[*]New look: carabiner with a paracord fob (icon, 3D model and workshop images), drawn to match the vanilla item style.
+description=[*]Swiss army knives from other mods fit on the key ring when that mod is installed (Base.SAK, Rain's Tools and Blades).
 description=[/list]
 tags=Build 42;Items;Multiplayer;QoL
 visibility=public

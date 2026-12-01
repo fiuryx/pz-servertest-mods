@@ -4,15 +4,19 @@
 HotwireTools = HotwireTools or {}
 local H = HotwireTools
 
-local DEFAULT_SCREWDRIVERS = "Base.Screwdriver;Base.Screwdriver_Old;Base.Screwdriver_Improvised;Base.Multitool;Base.Handiknife"
-local DEFAULT_PLIERS = "Base.Pliers;Base.Multitool;Base.Handiknife"
+local DEFAULT_SCREWDRIVERS = "Base.Screwdriver;Base.Screwdriver_Old;Base.Screwdriver_Improvised;Base.Multitool;Base.Handiknife;Base.SAK;RainsToolsandBlades.Swiss"
+local DEFAULT_PLIERS = "Base.Pliers;Base.Multitool;Base.Handiknife;Base.SAK;RainsToolsandBlades.Swiss"
 
 local cache = {}
 local function parse(str)
     local set = cache[str]
     if set then return set end
     set = {}
-    for t in string.gmatch(str or "", "[^;,%s]+") do set[t] = true end
+    -- items from mods that are not installed are left out
+    local sm = getScriptManager and getScriptManager()
+    for t in string.gmatch(str or "", "[^;,%s]+") do
+        if not sm or sm:FindItem(t) then set[t] = true end
+    end
     cache[str] = set
     return set
 end

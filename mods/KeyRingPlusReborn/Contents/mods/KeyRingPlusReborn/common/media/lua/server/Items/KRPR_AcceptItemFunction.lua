@@ -22,6 +22,9 @@ local EXTRA = {
     ["Base.DogTag_Pet_Blank"] = true,
     ["Base.Handiknife"] = true,
     ["Base.Multitool"] = true,
+    -- Swiss army knives from other mods (only matter when that mod is installed)
+    ["Base.SAK"] = true,
+    ["RainsToolsandBlades.Swiss"] = true,
     ["Base.PenLight"] = true,
     ["Base.MagnesiumFirestarter"] = true,
     ["Base.Lighter"] = true,
