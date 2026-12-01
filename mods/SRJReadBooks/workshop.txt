@@ -1,4 +1,5 @@
 version=1
+id=3849037108
 title=Skill Recovery Journal - Read Books (B42)
 description=[h1]Skill Recovery Journal - Read Books (B42)[/h1]
 description=Addon for [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2503622437]Skill Recovery Journal[/url]. The journal also keeps what you have read, so a new character does not have to read everything again.
