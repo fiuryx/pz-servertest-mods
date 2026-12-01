@@ -1,4 +1,5 @@
 version=1
+id=3849057694
 title=Skill Recovery Journal - Read Once Fix (B42)
 description=[h1]Skill Recovery Journal - Read Once Fix (B42)[/h1]
 description=Fix for [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2503622437]Skill Recovery Journal[/url]: reading the journal stopped halfway with XP still left, so you had to read it again several times, each read shorter than the last, until it finally said everything was read.
