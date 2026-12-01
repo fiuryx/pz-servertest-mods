@@ -21,6 +21,8 @@
 --       automatica, propia o compartida con el servidor o la faccion (EstadoObjetos_Marks.lua).
 -- v1.13: sin barra en lo que ya lleva el check verde del juego (leido, visto, escuchado).
 --        Barras pegadas al borde de la fila para tapar menos los iconos del juego.
+-- v1.15: la barra de capacidad vuelve a salir en bolsas que se equipan de nuevo
+--        (p. ej. tras morir): se comprueba y rehace el enganche del boton.
 -- v1.14: engranaje propio (en vez del check verde del juego) en los ingredientes de
 --        recetas favoritas, delante del marcapaginas "Ya lo tengo".
 -- Mod propio para el servidor de FiuRy. Solo dibuja: no cambia objetos ni guarda nada.
@@ -906,16 +908,34 @@ local function drawContainerBar(button)
     end
 end
 
+-- El boton puede reutilizarse o el juego/CleanUI puede cambiarle render() despues
+-- (pasa al volver a equiparse bolsas tras morir): se comprueba que sigue siendo el
+-- nuestro y si no se vuelve a envolver.
 local function wrapButton(button)
-    if not button or button._EOC_render then return end
+    if not button then return end
+    if button._EOC_wrapper ~= nil and button.render == button._EOC_wrapper then return end
     local original = button.render
-    button._EOC_render = true
-    button.render = function(self, ...)
+    local wrapper
+    wrapper = function(self, ...)
         if original then original(self, ...) end
         local ok, err = pcall(drawContainerBar, self)
         if not ok and not failedOnce then
             failedOnce = true
             print("[" .. MOD .. "] error en barra de contenedor: " .. tostring(err))
+        end
+    end
+    button._EOC_wrapper = wrapper
+    button.render = wrapper
+end
+
+-- repaso de los botones que ya existen (cada ~2 s, desde onTick)
+local function rewrapExisting()
+    for p = 0, getNumActivePlayers() - 1 do
+        for _, page in ipairs({ getPlayerInventory(p), getPlayerLoot(p) }) do
+            local list = page and page.backpacks
+            if type(list) == "table" then
+                for _, b in ipairs(list) do pcall(wrapButton, b) end
+            end
         end
     end
 end
@@ -977,7 +997,10 @@ end
 local ticks = 0
 local function onTick()
     ticks = ticks + 1
-    if ticks % 120 == 1 then installAll() end   -- cada ~2 s: cubre cambios de modo de CleanUI
+    if ticks % 120 == 1 then
+        installAll()   -- cada ~2 s: cubre cambios de modo de CleanUI
+        pcall(rewrapExisting)
+    end
 end
 
 Events.OnGameStart.Add(installAll)
