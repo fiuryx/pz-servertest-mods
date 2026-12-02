@@ -39,6 +39,7 @@ Cada carpeta de `mods/` es una carpeta de subida al Workshop tal cual (`workshop
 | HasBeenReadSharedMarks | Has Been Read - Shared Marks (B42) (retirado: sustituido por Item Status CleanUI 1.12) | HasBeenReadSharedMarks | [3845658046](https://steamcommunity.com/sharedfiles/filedetails/?id=3845658046) |
 | ReloadStrapFix | Reload Speed Ammo Strap Fix (B42) | ReloadStrapFix | [3849601049](https://steamcommunity.com/sharedfiles/filedetails/?id=3849601049) |
 | ReequipAfterActionsFix | Re-equip After Exercise and Wringing (B42) | ReequipAfterActionsFix | [3849601243](https://steamcommunity.com/sharedfiles/filedetails/?id=3849601243) |
+| M62WreckerCrane | M62 Wrecker Crane (B42) | M62WreckerCrane | (pendiente de subir) |
 
 KeyRingPlusReborn, LightSwitchBacklightFixed y BCMIExtension parten del código de sus autores originales; el crédito está en su `workshop.txt`.
 

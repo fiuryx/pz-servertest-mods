@@ -1,0 +1,7 @@
+name=M62 Wrecker Crane (B42)
+id=M62WreckerCrane
+require=\78amgeneralM62
+loadModAfter=\78amgeneralM62
+description=Makes the crane of KI5's M62 Wrecker usable without Java: hook cars, wrecks and burnt cars from the boom with an easy hook-up, and put flipped vehicles back on their wheels.
+poster=poster.png
+versionMin=42.0

@@ -1,0 +1,19 @@
+version=1
+title=M62 Wrecker Crane (B42)
+description=[h1]M62 Wrecker Crane (B42)[/h1]
+description=Makes the crane of KI5's [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2799152995]'78 AM General M35 Series Trucks[/url] M62 Wrecker usable in Build 42, in Lua only: [b]no Java files, nothing to copy into the game folder[/b].
+description=
+description=The M62 has a hook at the end of its boom. Open the vehicle radial menu (outside the truck or as the driver):
+description=[list]
+description=[*][b]Crane: hook[/b] - back up until the front or rear of a car is near the hook. It is hooked to the boom and towed with the game's own towing. Works with wrecks and burnt cars too, and has more margin than a normal trailer hitch (2 m by default).
+description=[*][b]Crane: put upright[/b] - a flipped vehicle near the hook is hooked for a moment, which sets it back on its wheels, and is released.
+description=[*][b]Crane: release[/b] - unhooks what the crane is towing.
+description=[/list]
+description=If you are outside, your character walks to the hook and works the crane for a few seconds.
+description=
+description=[b]Sandbox options[/b]: hook time, hook range and flip range.
+description=
+description=Uses the game's own towing commands, so it works in multiplayer with nothing special on the server. Safe to add or remove at any time.
+description=[b]Requires[/b] '78 AM General M35 Series Trucks (M62 Wrecker).
+tags=Build 42;Multiplayer;Vehicles
+visibility=public

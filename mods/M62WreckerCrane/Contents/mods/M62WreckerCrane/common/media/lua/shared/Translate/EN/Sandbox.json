@@ -1,0 +1,9 @@
+{
+    "Sandbox_M62WreckerCrane": "M62 Wrecker Crane",
+    "Sandbox_M62WreckerCrane_HookTime": "Hook time (seconds)",
+    "Sandbox_M62WreckerCrane_HookTime_tooltip": "Time spent working the crane to hook, put upright or release a vehicle.",
+    "Sandbox_M62WreckerCrane_HookRange": "Hook range (metres)",
+    "Sandbox_M62WreckerCrane_HookRange_tooltip": "How far the front or rear of a vehicle can be from the crane hook to be hooked. A normal trailer hitch needs about 0.6.",
+    "Sandbox_M62WreckerCrane_FlipRange": "Flip range (tiles)",
+    "Sandbox_M62WreckerCrane_FlipRange_tooltip": "How far a flipped vehicle can be from the crane hook to be put back on its wheels."
+}

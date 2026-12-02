@@ -1,0 +1,9 @@
+{
+    "Sandbox_M62WreckerCrane": "Grúa del M62",
+    "Sandbox_M62WreckerCrane_HookTime": "Tiempo de enganche (segundos)",
+    "Sandbox_M62WreckerCrane_HookTime_tooltip": "Tiempo que se tarda en manejar la grúa para enganchar, poner de pie o soltar un vehículo.",
+    "Sandbox_M62WreckerCrane_HookRange": "Alcance del gancho (metros)",
+    "Sandbox_M62WreckerCrane_HookRange_tooltip": "Distancia máxima entre el gancho de la grúa y la parte delantera o trasera del vehículo para engancharlo. Un enganche normal de remolque necesita unos 0,6.",
+    "Sandbox_M62WreckerCrane_FlipRange": "Alcance para voltear (casillas)",
+    "Sandbox_M62WreckerCrane_FlipRange_tooltip": "Distancia máxima entre el gancho de la grúa y un vehículo volcado para ponerlo de pie."
+}

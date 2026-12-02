@@ -1,0 +1,19 @@
+VERSION = 1,
+
+option M62WreckerCrane.HookTime
+{
+    type = integer, min = 1, max = 60, default = 8,
+    page = M62WreckerCrane, translation = M62WreckerCrane_HookTime,
+}
+
+option M62WreckerCrane.HookRange
+{
+    type = double, min = 0.6, max = 4.0, default = 2.0,
+    page = M62WreckerCrane, translation = M62WreckerCrane_HookRange,
+}
+
+option M62WreckerCrane.FlipRange
+{
+    type = integer, min = 2, max = 12, default = 6,
+    page = M62WreckerCrane, translation = M62WreckerCrane_FlipRange,
+}
