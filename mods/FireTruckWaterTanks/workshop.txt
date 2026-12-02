@@ -1,4 +1,5 @@
 version=1
+id=3849648178
 title=Fire Truck Water Tanks (AM General Tanker add-on)
 description=[h1]Fire Truck Water Tanks[/h1]
 description=Add-on for [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3790021065]AM General Tanker Functionality[/url]: the fire department vehicles of the base game get a water tank sized to the vehicle and work like the M50A3 water tanker.
