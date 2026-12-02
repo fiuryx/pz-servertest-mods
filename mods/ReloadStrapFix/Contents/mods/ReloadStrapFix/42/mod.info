@@ -1,0 +1,5 @@
+name=Reload Speed Ammo Strap Fix (B42)
+id=ReloadStrapFix
+description=Fixes the error when reloading or unloading a gun while wearing gear that speeds up reloads (vests, pouches, bandoliers from mods) without a vanilla ammo strap.
+poster=poster.png
+versionMin=42.0

@@ -1,0 +1,12 @@
+version=1
+title=Reload Speed Ammo Strap Fix (B42)
+description=[h1]Reload Speed Ammo Strap Fix (B42)[/h1]
+description=Fixes a base game error when reloading or unloading a gun: [i]attempted index: getClothingItemName of non-table: null[/i] (ISReloadWeaponAction.setReloadSpeed).
+description=
+description=[b]The cause[/b]: when working out the reload speed, the game checks the worn ammo strap by name even if no strap is worn. It happens when you have equipped gear that speeds up reloads of another kind than your gun (for example a vest, pouch or bandolier from a mod that speeds up shells, while you reload a pistol) and no vanilla ammo strap: the action errors and the reload or unload can fail.
+description=
+description=[b]The fix[/b]: with no ammo strap worn, the reload speed is worked out with the same rules and a safe strap check. With a strap worn the game's own function runs as always, so mods that change it keep working.
+description=
+description=No change to reload times or balance. Multiplayer and singleplayer; safe to add or remove at any time. No requirements.
+tags=Build 42;Multiplayer;Misc;Weapons
+visibility=public
