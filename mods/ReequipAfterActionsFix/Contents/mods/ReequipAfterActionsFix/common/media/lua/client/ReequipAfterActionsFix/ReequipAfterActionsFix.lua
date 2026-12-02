@@ -11,8 +11,14 @@
 
 local PRIMARY_ITEM, SECONDARY_ITEM, TWO_HANDS_ITEM = "primary", "secondary", "twohands"
 
+-- Kahlua (the game's Lua) has no next(), so tables are checked with pairs.
+local function hasEntries(t)
+    for _ in pairs(t) do return true end
+    return false
+end
+
 local function reequip(ui)
-    if not ui or type(ui.itemsToReequip) ~= "table" or not next(ui.itemsToReequip) then return end
+    if not ui or type(ui.itemsToReequip) ~= "table" or not hasEntries(ui.itemsToReequip) then return end
     local player = ui.player
     local list = ui.itemsToReequip
     ui.itemsToReequip = {}
@@ -38,6 +44,7 @@ end
 -- first step of a longer job, the items worn at that moment are remembered; once the job is over (the action
 -- queue stays empty for a moment), the mask is taken off and the missing items are worn again.
 local maskState = {}
+local maskPending = false
 
 local function isWeldingMask(item)
     if not item then return false end
@@ -61,6 +68,7 @@ local function rememberHeadGear(action)
         if item and item ~= action.item then table.insert(list, item) end
     end
     maskState[n] = { player = player, mask = action.item, worn = list, idle = 0 }
+    maskPending = true
 end
 
 local function restoreHeadGear(player)
@@ -70,6 +78,7 @@ local function restoreHeadGear(player)
     st.idle = st.idle + 1
     if st.idle < 30 then return end
     maskState[player:getPlayerNum()] = nil
+    maskPending = hasEntries(maskState)
     local inv = player:getInventory()
     local missing = {}
     for _, item in ipairs(st.worn) do
@@ -180,5 +189,5 @@ end
 
 Events.OnGameStart.Add(install)
 Events.OnPlayerUpdate.Add(function(player)
-    if player and player:isLocalPlayer() and next(maskState) then pcall(restoreHeadGear, player) end
+    if maskPending and player and player:isLocalPlayer() then pcall(restoreHeadGear, player) end
 end)
