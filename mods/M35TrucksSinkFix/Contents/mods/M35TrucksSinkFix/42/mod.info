@@ -1,0 +1,6 @@
+name=M35 Trucks Sinking Fix (B42)
+id=M35TrucksSinkFix
+require=\78amgeneralM35A2
+description=Stops KI5's M49A2C, M50A3 and M62 trucks from sinking into the ground and getting stuck in Build 42 (same mass fix the tanker add-on applies to the M35A2).
+poster=poster.png
+versionMin=42.0

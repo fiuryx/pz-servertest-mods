@@ -1,0 +1,15 @@
+version=1
+title=M35 Trucks Sinking Fix (B42)
+description=[h1]M35 Trucks Sinking Fix (B42)[/h1]
+description=In Build 42 the trucks of KI5's [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2799152995]'78 AM General M35 Series[/url] can sink into the ground and get stuck, especially the M49A2C fuel tanker and the M50A3 water tanker when loaded.
+description=
+description=This fix lowers the base mass of the M35A2, M49A2C, M50A3 and M62 to 750, the same value that [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3790021065]AM General Tanker Functionality[/url] already uses for the M35A2, so the suspension can hold the truck and its cargo.
+description=
+description=Script only, no Lua and no Java. Works on trucks already in the world. Safe to add or remove at any time.
+description=
+description=[b]Changelog[/b]
+description=[list]
+description=[*]1: first version.
+description=[/list]
+tags=Build 42;Multiplayer;Vehicles
+visibility=public

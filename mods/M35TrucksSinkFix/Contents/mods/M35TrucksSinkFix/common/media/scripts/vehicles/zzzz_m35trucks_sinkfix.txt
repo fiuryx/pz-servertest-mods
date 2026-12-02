@@ -1,0 +1,22 @@
+module Base
+{
+	vehicle 78amgeneralM35A2
+	{
+		mass = 750,
+	}
+
+	vehicle 78amgeneralM49A2C
+	{
+		mass = 750,
+	}
+
+	vehicle 78amgeneralM50A3
+	{
+		mass = 750,
+	}
+
+	vehicle 78amgeneralM62
+	{
+		mass = 750,
+	}
+}
