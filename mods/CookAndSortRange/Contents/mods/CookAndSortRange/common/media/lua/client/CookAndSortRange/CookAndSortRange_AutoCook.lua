@@ -27,6 +27,8 @@ local function extendedContainers(player, getFn)
     return out
 end
 
+R.extendedContainers = extendedContainers
+
 local extending = false
 local function withExtended(player, fn, ...)
     -- already inside (AutoCook calling itself): the extended list is in place
