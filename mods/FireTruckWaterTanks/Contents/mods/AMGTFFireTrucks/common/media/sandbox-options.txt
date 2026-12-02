@@ -1,0 +1,13 @@
+VERSION = 1,
+
+option AMGTFFireTrucks.PickupTankCapacity
+{
+    type = integer, min = 50, max = 2000, default = 250,
+    page = AMGTFFireTrucks, translation = AMGTFFireTrucks_PickupTankCapacity,
+}
+
+option AMGTFFireTrucks.VanTankCapacity
+{
+    type = integer, min = 50, max = 2000, default = 250,
+    page = AMGTFFireTrucks, translation = AMGTFFireTrucks_VanTankCapacity,
+}

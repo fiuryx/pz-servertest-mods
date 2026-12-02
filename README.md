@@ -40,6 +40,7 @@ Cada carpeta de `mods/` es una carpeta de subida al Workshop tal cual (`workshop
 | ReloadStrapFix | Reload Speed Ammo Strap Fix (B42) | ReloadStrapFix | [3849601049](https://steamcommunity.com/sharedfiles/filedetails/?id=3849601049) |
 | ReequipAfterActionsFix | Re-equip After Exercise and Wringing (B42) | ReequipAfterActionsFix | [3849601243](https://steamcommunity.com/sharedfiles/filedetails/?id=3849601243) |
 | WreckerCrane | Wrecker Crane (B42) | M62WreckerCrane | [3849638754](https://steamcommunity.com/sharedfiles/filedetails/?id=3849638754) |
+| FireTruckWaterTanks | Fire Truck Water Tanks (AM General Tanker add-on) | AMGTFFireTrucks | (pendiente) |
 
 KeyRingPlusReborn, LightSwitchBacklightFixed y BCMIExtension parten del código de sus autores originales; el crédito está en su `workshop.txt`.
 

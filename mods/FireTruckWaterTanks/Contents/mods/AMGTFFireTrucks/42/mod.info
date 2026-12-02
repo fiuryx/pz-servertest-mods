@@ -1,0 +1,6 @@
+name=Fire Truck Water Tanks (AM General Tanker add-on)
+id=AMGTFFireTrucks
+require=\AMGeneralTankerFunctionality
+description=Fire department pickups and vans get a water tank sized to the vehicle, usable with AM General Tanker Functionality: fill it from hydrants or containers and drain it into containers.
+poster=poster.png
+versionMin=42.0

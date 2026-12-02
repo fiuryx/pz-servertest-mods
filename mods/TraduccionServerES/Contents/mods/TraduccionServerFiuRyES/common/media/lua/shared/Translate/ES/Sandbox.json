@@ -7575,5 +7575,10 @@
     "Sandbox_M62WreckerCrane_HookRange": "Alcance del gancho (metros)",
     "Sandbox_M62WreckerCrane_HookRange_tooltip": "Distancia máxima entre el gancho de la grúa y la parte delantera o trasera del vehículo para engancharlo. Un enganche normal de remolque necesita unos 0,6.",
     "Sandbox_M62WreckerCrane_FlipRange": "Alcance para voltear (casillas)",
-    "Sandbox_M62WreckerCrane_FlipRange_tooltip": "Distancia máxima entre el gancho de la grúa y un vehículo volcado para ponerlo de pie."
+    "Sandbox_M62WreckerCrane_FlipRange_tooltip": "Distancia máxima entre el gancho de la grúa y un vehículo volcado para ponerlo de pie.",
+    "Sandbox_AMGTFFireTrucks": "Depósitos de agua de bomberos",
+    "Sandbox_AMGTFFireTrucks_PickupTankCapacity": "Depósito de agua de la pickup de bomberos (L)",
+    "Sandbox_AMGTFFireTrucks_PickupTankCapacity_tooltip": "Capacidad del depósito de agua de la pickup de bomberos, en litros.",
+    "Sandbox_AMGTFFireTrucks_VanTankCapacity": "Depósito de agua de la furgoneta de bomberos (L)",
+    "Sandbox_AMGTFFireTrucks_VanTankCapacity_tooltip": "Capacidad del depósito de agua de la furgoneta de bomberos, en litros."
 }

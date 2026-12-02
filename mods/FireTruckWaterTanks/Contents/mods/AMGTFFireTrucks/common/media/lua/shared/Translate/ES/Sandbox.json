@@ -1,0 +1,7 @@
+{
+    "Sandbox_AMGTFFireTrucks": "Depósitos de agua de bomberos",
+    "Sandbox_AMGTFFireTrucks_PickupTankCapacity": "Depósito de agua de la pickup de bomberos (L)",
+    "Sandbox_AMGTFFireTrucks_PickupTankCapacity_tooltip": "Capacidad del depósito de agua de la pickup de bomberos, en litros.",
+    "Sandbox_AMGTFFireTrucks_VanTankCapacity": "Depósito de agua de la furgoneta de bomberos (L)",
+    "Sandbox_AMGTFFireTrucks_VanTankCapacity_tooltip": "Capacidad del depósito de agua de la furgoneta de bomberos, en litros."
+}

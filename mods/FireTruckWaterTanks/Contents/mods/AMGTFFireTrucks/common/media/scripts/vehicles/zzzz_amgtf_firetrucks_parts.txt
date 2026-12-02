@@ -1,0 +1,56 @@
+module Base
+{
+	vehicle PickUpTruckLightsFire
+	{
+		area AMGTFFire_TankAccess
+		{
+			xywh = 0.0000 -1.5500 0.8681 0.4725,
+		}
+
+		part AMGTFFire_WaterTank
+		{
+			area = AMGTFFire_TankAccess,
+			category = gastank,
+			itemType = Base.AMGTFFireWaterTank_,
+			mechanicRequireKey = false,
+			container
+			{
+				test = Vehicles.ContainerAccess.GasTank,
+				contentType = Water,
+				conditionAffectsCapacity = false,
+				capacity = 250,
+			}
+			lua
+			{
+				create = Vehicles.Create.GasTank,
+			}
+		}
+	}
+
+	vehicle PickUpVanLightsFire
+	{
+		area AMGTFFire_TankAccess
+		{
+			xywh = 0.0000 -1.5500 0.8681 0.4725,
+		}
+
+		part AMGTFFire_WaterTank
+		{
+			area = AMGTFFire_TankAccess,
+			category = gastank,
+			itemType = Base.AMGTFFireWaterTank_,
+			mechanicRequireKey = false,
+			container
+			{
+				test = Vehicles.ContainerAccess.GasTank,
+				contentType = Water,
+				conditionAffectsCapacity = false,
+				capacity = 250,
+			}
+			lua
+			{
+				create = Vehicles.Create.GasTank,
+			}
+		}
+	}
+}

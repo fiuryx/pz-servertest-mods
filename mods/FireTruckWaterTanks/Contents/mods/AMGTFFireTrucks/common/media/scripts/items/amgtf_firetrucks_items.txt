@@ -1,0 +1,21 @@
+module Base
+{
+	item AMGTFFireWaterTank_2
+	{
+		Weight = 10.0,
+		itemType = base:normal,
+		DisplayCategory = VehicleMaintenance,
+		DisplayName = Fire Truck Water Tank,
+		Icon = CarGastank,
+		VehicleType = 2,
+		MaxCapacity = 250,
+		ConditionAffectsCapacity = false,
+		ConditionMax = 100,
+		ChanceToSpawnDamaged = 0,
+		MechanicsItem = TRUE,
+		contentType = Water,
+		component FluidContainer
+		{
+		}
+	}
+}

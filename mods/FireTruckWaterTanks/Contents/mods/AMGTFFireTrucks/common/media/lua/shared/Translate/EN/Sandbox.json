@@ -1,0 +1,7 @@
+{
+    "Sandbox_AMGTFFireTrucks": "Fire Truck Water Tanks",
+    "Sandbox_AMGTFFireTrucks_PickupTankCapacity": "Fire pickup water tank (L)",
+    "Sandbox_AMGTFFireTrucks_PickupTankCapacity_tooltip": "Water tank capacity of the fire department pickup truck, in litres.",
+    "Sandbox_AMGTFFireTrucks_VanTankCapacity": "Fire van water tank (L)",
+    "Sandbox_AMGTFFireTrucks_VanTankCapacity_tooltip": "Water tank capacity of the fire department pickup van, in litres."
+}
