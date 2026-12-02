@@ -1,0 +1,5 @@
+name=Re-equip After Exercise and Wringing (B42)
+id=ReequipAfterActionsFix
+description=After exercising (yoga, push-ups...) your bags and hand items are put back on, and clothes you were wearing are worn again after wringing them out.
+poster=poster.png
+versionMin=42.0

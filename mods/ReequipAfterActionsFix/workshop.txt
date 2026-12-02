@@ -1,0 +1,12 @@
+version=1
+title=Re-equip After Exercise and Wringing (B42)
+description=[h1]Re-equip After Exercise and Wringing (B42)[/h1]
+description=Fixes two base game annoyances where your gear is taken off and never put back.
+description=
+description=[b]Exercise (yoga, push-ups, squats...)[/b]: the fitness window takes your bags and the items in your hands off before exercising and is meant to put them back afterwards, but it never did. Its check ran from the moment you pressed OK, before the exercise had started, so it queued the re-equip too early and forgot the list; when the exercise ended (by time or by moving) the game cleared the action queue and nothing came back. Closing the window also lost it. Now everything is put back when the exercise really ends, with the window open or closed. If the exercise is cancelled before it starts, your gear is put back too.
+description=
+description=[b]Wringing out clothes[/b]: wringing a garment you are wearing took it off and left it in the inventory. Now it is worn again right after wringing.
+description=
+description=Client side only, no options. Multiplayer and singleplayer; safe to add or remove at any time. No requirements.
+tags=Build 42;Multiplayer;Misc;Clothing/Armor
+visibility=public
