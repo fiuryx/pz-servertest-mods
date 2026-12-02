@@ -33,6 +33,57 @@ local function reequip(ui)
     end
 end
 
+-- Welding mask: actions that need it (removing burnt cars, metal welding from mods...) put the mask on, which
+-- takes off whatever you had on your head, and never put your gear back. When a welding mask is worn as the
+-- first step of a longer job, the items worn at that moment are remembered; once the job is over (the action
+-- queue stays empty for a moment), the mask is taken off and the missing items are worn again.
+local maskState = {}
+
+local function isWeldingMask(item)
+    if not item then return false end
+    if ItemTag and ItemTag.WELDING_MASK and item.hasTag and item:hasTag(ItemTag.WELDING_MASK) then return true end
+    return item.getType and item:getType() == "WeldingMask"
+end
+
+local function queueLength(player)
+    local q = ISTimedActionQueue.getTimedActionQueue(player)
+    return (q and q.queue) and #q.queue or 0
+end
+
+local function rememberHeadGear(action)
+    local player = action.character
+    if not player or not isWeldingMask(action.item) or player:isEquippedClothing(action.item) then return end
+    local n = player:getPlayerNum()
+    if maskState[n] or queueLength(player) < 2 then return end -- a plain "wear" from the menu is left alone
+    local worn, list = player:getWornItems(), {}
+    for i = 0, worn:size() - 1 do
+        local item = worn:get(i):getItem()
+        if item and item ~= action.item then table.insert(list, item) end
+    end
+    maskState[n] = { player = player, mask = action.item, worn = list, idle = 0 }
+end
+
+local function restoreHeadGear(player)
+    local st = player and maskState[player:getPlayerNum()]
+    if not st or st.player ~= player then return end
+    if queueLength(player) > 0 then st.idle = 0 return end
+    st.idle = st.idle + 1
+    if st.idle < 30 then return end
+    maskState[player:getPlayerNum()] = nil
+    local inv = player:getInventory()
+    local missing = {}
+    for _, item in ipairs(st.worn) do
+        if not player:isEquippedClothing(item) and inv:contains(item, true) then table.insert(missing, item) end
+    end
+    if #missing == 0 then return end
+    if player:isEquippedClothing(st.mask) then
+        ISTimedActionQueue.add(ISUnequipAction:new(player, st.mask, 50))
+    end
+    for _, item in ipairs(missing) do
+        ISInventoryPaneContextMenu.wearItem(item, player:getPlayerNum())
+    end
+end
+
 local function queueEmpty(player)
     local q = ISTimedActionQueue.getTimedActionQueue(player)
     return not q or not q.queue or #q.queue == 0
@@ -112,6 +163,17 @@ local function install()
             until true end
         end
     end
+    if ISWearClothing and not ISWearClothing._RAAF then
+        ISWearClothing._RAAF = true
+        local origStart = ISWearClothing.start
+        ISWearClothing.start = function(self, ...)
+            pcall(rememberHeadGear, self)
+            return origStart(self, ...)
+        end
+    end
 end
 
 Events.OnGameStart.Add(install)
+Events.OnPlayerUpdate.Add(function(player)
+    if player and player:isLocalPlayer() and next(maskState) then pcall(restoreHeadGear, player) end
+end)
