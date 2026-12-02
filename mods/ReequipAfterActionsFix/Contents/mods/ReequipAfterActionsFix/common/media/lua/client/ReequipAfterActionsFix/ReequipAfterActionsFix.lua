@@ -7,7 +7,7 @@
 -- Here the items are put back when the exercise action really ends, whether the window is open or not.
 --
 -- Wringing clothes: the game takes off the garment you are wearing, wrings it and leaves it in the inventory.
--- Here it is worn again after wringing.
+-- Here it is worn again after wringing (whatever menu started it).
 
 local PRIMARY_ITEM, SECONDARY_ITEM, TWO_HANDS_ITEM = "primary", "secondary", "twohands"
 
@@ -144,23 +144,28 @@ local function install()
             return r
         end
     end
-    if ISInventoryPaneContextMenu and ISInventoryPaneContextMenu.onWringClothing and not ISInventoryPaneContextMenu._RAAF then
-        ISInventoryPaneContextMenu._RAAF = true
-        ISInventoryPaneContextMenu.onWringClothing = function(items, player)
-            local playerObj = getSpecificPlayer(player)
-            items = ISInventoryPane.getActualItems(items)
-            for _, item in ipairs(items) do repeat
-                if not instanceof(item, "Clothing") then break end
-                ISInventoryPaneContextMenu.transferIfNeeded(playerObj, item)
-                local worn = playerObj:isEquippedClothing(item)
-                if playerObj:isEquipped(item) then
-                    ISTimedActionQueue.add(ISUnequipAction:new(playerObj, item, 50))
+    -- Wringing: the garment is remembered as worn when the wring action is created (the menu queues the
+    -- unequip just before, so it is still worn at that moment) and worn again when the wring ends. This
+    -- works whatever menu queued it (vanilla, CleanUI or other mods).
+    if ISWringClothing and not ISWringClothing._RAAF then
+        ISWringClothing._RAAF = true
+        local origNew, origPerform = ISWringClothing.new, ISWringClothing.perform
+        ISWringClothing.new = function(self, character, item)
+            local o = origNew(self, character, item)
+            pcall(function()
+                if o and character and item and character:isEquippedClothing(item) then o.raafWasWorn = true end
+            end)
+            return o
+        end
+        ISWringClothing.perform = function(self, ...)
+            local r = origPerform(self, ...)
+            pcall(function()
+                local p, item = self.character, self.item
+                if self.raafWasWorn and p and item and not p:isEquippedClothing(item) then
+                    ISTimedActionQueue.add(ISWearClothing:new(p, item))
                 end
-                ISTimedActionQueue.add(ISWringClothing:new(playerObj, item))
-                if worn then
-                    ISTimedActionQueue.add(ISWearClothing:new(playerObj, item))
-                end
-            until true end
+            end)
+            return r
         end
     end
     if ISWearClothing and not ISWearClothing._RAAF then
