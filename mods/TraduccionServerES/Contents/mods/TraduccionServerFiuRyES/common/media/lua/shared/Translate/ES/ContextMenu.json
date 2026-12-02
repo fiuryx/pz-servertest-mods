@@ -3565,5 +3565,9 @@
     "ContextMenu_AC_Release": "Sacar: %1",
     "ContextMenu_AC_Catch": "Atrapar %1 con: %2",
     "ContextMenu_Pour_into": "Combinar en",
-    "ContextMenu_MergeAll": "Combinar todos"
+    "ContextMenu_MergeAll": "Combinar todos",
+    "ContextMenu_Tucked": "Meter en las botas",
+    "ContextMenu_Untucked": "Sacar de las botas",
+    "ContextMenu_Rolled": "Remangar",
+    "ContextMenu_Unrolled": "Bajar las mangas"
 }
