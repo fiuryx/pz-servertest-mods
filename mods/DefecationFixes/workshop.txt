@@ -22,6 +22,7 @@ description=[*]2: merged the clean soiled clothes fix; renamed to Defecation Fix
 description=[*]3: take the trousers off before defecating and put them back on after.
 description=[*]4: "Defecate" on toilets: the option is added when missing, and it no longer stays greyed out after an interrupted defecation.
 description=[*]5: on servers where players cannot sleep, defecating outside a toilet no longer adds fatigue (it could never be recovered and piled up).
+description=[*]6: the fatigue fix of version 5 did not load (it looked for the action in the wrong place); now it applies.
 description=[/list]
 description=[h2]3. Take the trousers off and put them back on[/h2]
 description=When defecating on purpose (toilet or ground), Defecation only plays a squat animation and the clothes stay on. This patch takes off the clothing that covers the groin (trousers, shorts, skirts, long johns, underwear) with the game's own unequip action before squatting, and puts it back on afterwards. If you are interrupted, the clothes are put back on too. Not in vehicles; accidents are not touched.

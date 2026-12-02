@@ -26,8 +26,8 @@ local function setFatigue(stats, v)
 end
 
 local function install()
-    local okDF, DF = pcall(require, "Defecation")
-    local A = okDF and type(DF) == "table" and DF.DefecateAction
+    -- the action is the global DefecationAction (shared/DefecationAction.lua); there is no "Defecation" module
+    local A = rawget(_G, "DefecationAction")
     if not A or A._DFFatigueFix then return end
     A._DFFatigueFix = true
     local origPerform = A.perform
