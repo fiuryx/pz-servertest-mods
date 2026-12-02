@@ -1,5 +1,8 @@
 {
     "IGUI_CSR_CookingOven": "Cooking in the oven",
     "IGUI_CSR_CookingMicrowave": "Cooking in the microwave",
-    "IGUI_CSR_NoAppliance": "No free oven or microwave with power nearby"
+    "IGUI_CSR_NoAppliance": "No free oven or microwave with power nearby",
+    "IGUI_CSR_FillingWater": "Filling with water to cook",
+    "IGUI_CSR_NoWater": "No water nearby to fill the container",
+    "IGUI_CSR_FillWaterTooltip": "It will be filled with water first at: %1"
 }

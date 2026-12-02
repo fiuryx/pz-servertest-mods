@@ -2,6 +2,7 @@
 -- the unused ones back.
 require "CookAndSortRange/CookAndSortRange_Core"
 require "CookAndSortRange/CookAndSortRange_Cook"
+require "CookAndSortRange/CookAndSortRange_Water"
 local R = CookAndSortRange
 
 -- installed on game start, once every mod's Lua is loaded
@@ -45,6 +46,12 @@ end
 
 local origContinue = AutoCook.continue
 function AutoCook:continue()
+    -- soup, stew...: fill the pot at the nearest water source first, then AutoCook goes on
+    if R.enabled("AutoCook") and R.enabled("FillWater") and not self.csrWaterTried then
+        local okw, queued = pcall(R.queueFillWater, self)
+        if not okw then print("[CookAndSortRange] " .. tostring(queued)) end
+        if okw and queued then return end
+    end
     return withExtended(self.playerObj, origContinue, self)
 end
 
@@ -88,10 +95,14 @@ end
 
 -- The AutoCook menu option is built with the reachable containers only: when it says there is
 -- nothing to cook with, count again with the containers within the radius and enable it.
-local function fixMenu(playerNum, context)
+local function fixMenu(playerNum, context, items)
     if not R.enabled("AutoCook") or not context or not context.options then return end
     local player = getSpecificPlayer(playerNum)
     if not player then return end
+    local baseItem = items and items[1]
+    if baseItem and not instanceof(baseItem, "InventoryItem") then baseItem = baseItem.items and baseItem.items[1] end
+    if baseItem and not instanceof(baseItem, "InventoryItem") then baseItem = nil end
+    local offered = {}
     local list
     for _, option in ipairs(context.options) do
         local ac = option.target
@@ -113,10 +124,45 @@ local function fixMenu(playerNum, context)
                 end
             end
         end
+        -- a recipe that needs water (soup, stew...) in an empty pot: available if there is water within the radius
+        if type(ac) == "table" and getmetatable(ac) and ac.recipe and ac.baseItem and option.onSelect == AutoCook.continue then
+            offered[tostring(ac.recipe:getName())] = true
+            if option.notAvailable and R.enabled("FillWater") then
+                local okw, tip = pcall(R.waterTooltip, player, ac.recipe, ac.baseItem)
+                if okw and tip then
+                    option.notAvailable = false
+                    if option.toolTip then option.toolTip.description = tip end
+                end
+            end
+        end
+    end
+    -- recipes that need water may not be offered at all for an empty pot: add their AutoCook option
+    if R.enabled("FillWater") and baseItem and AutoCook.new then
+        local all = getEvolvedRecipes and getEvolvedRecipes()
+        local full, short = baseItem:getFullType(), baseItem:getType()
+        for i = 0, (all and all:size() or 0) - 1 do
+            local recipe = all:get(i)
+            local base = tostring(recipe:getBaseItem() or "")
+            local key = tostring(recipe:getName())
+            if not offered[key] and (base == full or base == short or ("Base." .. base) == full)
+                and not recipe:isResultItem(baseItem) then
+                local okw, tip = pcall(R.waterTooltip, player, recipe, baseItem)
+                if okw and tip then
+                    offered[key] = true
+                    local ac = AutoCook:new(player, recipe, baseItem)
+                    local fromName = getText("ContextMenu_EvolvedRecipe_" .. recipe:getUntranslatedName())
+                    local option = context:addOption(getText("ContextMenu_AutoCook_From_Category", fromName), ac, AutoCook.continue)
+                    local tooltip = ISInventoryPaneContextMenu.addToolTip()
+                    tooltip:setName(recipe:getName())
+                    tooltip.description = tip
+                    option.toolTip = tooltip
+                end
+            end
+        end
     end
 end
 Events.OnFillInventoryObjectContextMenu.Add(function(playerNum, context, items)
-    local okf, err = pcall(fixMenu, playerNum, context)
+    local okf, err = pcall(fixMenu, playerNum, context, items)
     if not okf then print("[CookAndSortRange] " .. tostring(err)) end
 end)
 -- when the dish is finished, cook it in the nearest free oven/microwave

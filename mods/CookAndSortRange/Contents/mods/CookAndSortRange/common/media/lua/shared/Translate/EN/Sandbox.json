@@ -7,5 +7,7 @@
     "Sandbox_CookAndSortRange_ManageContainers": "Extended range for Manage Containers",
     "Sandbox_CookAndSortRange_ManageContainers_tooltip": "Put in assigned containers uses the configured containers within the radius.",
     "Sandbox_CookAndSortRange_Appliance": "AutoCook cooks in the oven or microwave",
-    "Sandbox_CookAndSortRange_Appliance_tooltip": "When AutoCook finishes a dish that needs cooking, the character puts it in the nearest free and powered oven (or microwave, never with pots, pans or other metal cookware) within the radius and turns it on with the timer set: it turns off by itself once the dish is cooked and before it can burn."
+    "Sandbox_CookAndSortRange_Appliance_tooltip": "When AutoCook finishes a dish that needs cooking, the character puts it in the nearest free and powered oven (or microwave, never with pots, pans or other metal cookware) within the radius and turns it on with the timer set: it turns off by itself once the dish is cooked and before it can burn.",
+    "Sandbox_CookAndSortRange_FillWater": "AutoCook fills the pot with water",
+    "Sandbox_CookAndSortRange_FillWater_tooltip": "If the recipe needs water (soup, stew...) and the container is empty, the character fills it at the nearest water source within the radius (sink, rain barrel, well, river...) before adding the ingredients. Clean water first, toilets last."
 }

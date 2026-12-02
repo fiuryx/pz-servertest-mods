@@ -13760,5 +13760,8 @@
     "IGUI_CAEC_Options_categoryColorsValueVariation": "Variación de brillo de subcategorías (%%)",
     "IGUI_CSR_CookingOven": "Cocinando en el horno",
     "IGUI_CSR_CookingMicrowave": "Cocinando en el microondas",
-    "IGUI_CSR_NoAppliance": "No hay ningún horno ni microondas libre y con corriente cerca"
+    "IGUI_CSR_NoAppliance": "No hay ningún horno ni microondas libre y con corriente cerca",
+    "IGUI_CSR_FillingWater": "Llenando de agua para cocinar",
+    "IGUI_CSR_NoWater": "No hay agua cerca para llenar el recipiente",
+    "IGUI_CSR_FillWaterTooltip": "Primero se llenará de agua en: %1"
 }

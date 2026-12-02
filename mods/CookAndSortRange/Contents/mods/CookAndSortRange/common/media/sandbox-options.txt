@@ -11,3 +11,6 @@ option CookAndSortRange.ManageContainers
 
 option CookAndSortRange.Appliance
 {type = boolean, default = true, page = CookAndSortRange, translation = CookAndSortRange_Appliance,}
+
+option CookAndSortRange.FillWater
+{type = boolean, default = true, page = CookAndSortRange, translation = CookAndSortRange_FillWater,}

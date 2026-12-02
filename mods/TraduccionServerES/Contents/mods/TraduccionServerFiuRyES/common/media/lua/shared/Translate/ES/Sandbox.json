@@ -7566,5 +7566,7 @@
     "Sandbox_SRJReadBooks_Multipliers": "Recuperar multiplicadores de libros de habilidad",
     "Sandbox_SRJReadBooks_Multipliers_tooltip": "Devuelve el multiplicador de experiencia de los libros de habilidad según las páginas recuperadas, el del libro que cubre el nivel actual (y los siguientes según se sube de nivel).",
     "Sandbox_SRJReadBooks_Literature": "Recuperar libros y folletos leídos",
-    "Sandbox_SRJReadBooks_Literature_tooltip": "Los libros con título, revistas, folletos y periódicos ya leídos vuelven a contar como leídos (no se pueden repartir en un porcentaje)."
+    "Sandbox_SRJReadBooks_Literature_tooltip": "Los libros con título, revistas, folletos y periódicos ya leídos vuelven a contar como leídos (no se pueden repartir en un porcentaje).",
+    "Sandbox_CookAndSortRange_FillWater": "AutoCook llena la olla de agua",
+    "Sandbox_CookAndSortRange_FillWater_tooltip": "Si la receta necesita agua (sopa, guiso...) y el recipiente está vacío, el personaje lo llena en la fuente de agua más cercana dentro del radio (fregadero, barril de lluvia, pozo, río...) antes de echar los ingredientes. Prefiere el agua limpia y deja el váter para el final."
 }
