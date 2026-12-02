@@ -25,6 +25,7 @@
 --        (p. ej. tras morir): se comprueba y rehace el enganche del boton.
 -- v1.14: engranaje propio (en vez del check verde del juego) en los ingredientes de
 --        recetas favoritas, delante del marcapaginas "Ya lo tengo".
+-- v1.17: barra de estado en las piezas de vehiculo (ruedas, frenos, puertas, depositos...).
 -- Mod propio para el servidor de FiuRy. Solo dibuja: no cambia objetos ni guarda nada.
 -- Se engancha al final de renderdetails() de los dos modos de inventario de CleanUI
 -- (y del vanilla si se usa sin CleanUI), sin sustituir a otros mods que ya lo envuelvan.
@@ -44,6 +45,7 @@ local function setupOptions()
     o:addTickBox("enabled", getText("UI_EOC_Enabled"), true, getText("UI_EOC_Enabled_tooltip"))
     o:addTickBox("weapons", getText("UI_EOC_Weapons"), true, getText("UI_EOC_Weapons_tooltip"))
     o:addTickBox("clothing", getText("UI_EOC_Clothing"), true, getText("UI_EOC_Clothing_tooltip"))
+    o:addTickBox("vehicleParts", getText("UI_EOC_VehicleParts"), true, getText("UI_EOC_VehicleParts_tooltip"))
     o:addTickBox("head", getText("UI_EOC_Head"), true, getText("UI_EOC_Head_tooltip"))
     o:addTickBox("contents", getText("UI_EOC_Contents"), true, getText("UI_EOC_Contents_tooltip"))
     o:addTickBox("containers", getText("UI_EOC_Containers"), true, getText("UI_EOC_Containers_tooltip"))
@@ -309,11 +311,20 @@ local function getBagSpace(item)
     return { math.min(1, w / cap), "capacity", { w, cap } }
 end
 
+-- Pieza de vehiculo (rueda, freno, puerta, deposito, asiento...): las que se montan en un
+-- coche tienen tipo de mecanica o la categoria "VehicleMaintenance".
+local function isVehiclePart(item)
+    local mt = call(item, "getMechanicType")
+    if type(mt) == "number" and mt > 0 then return true end
+    return call(item, "getDisplayCategory") == "VehicleMaintenance"
+end
+
 local function getBars(item, cfg)
     local bars = {}
     local isWeapon = instanceof(item, "HandWeapon")
     local isClothing = instanceof(item, "Clothing")
     local showCond = (isWeapon and cfg.weapons) or (isClothing and cfg.clothing)
+        or (cfg.vehicleParts and not isWeapon and not isClothing and isVehiclePart(item))
     local wantHead = isWeapon and cfg.head
     if showCond or wantHead then
         local ratio = nil
@@ -736,7 +747,7 @@ local function drawBars(pane, doDragged)
     local rowH = pane.itemHgt
     if not map or not rowH or rowH <= 0 then return end
 
-    local cfg = { weapons = opt("weapons", true), clothing = opt("clothing", true), soiled = opt("soiled", true), head = opt("head", true), hideFull = opt("hideFull", false), contents = opt("contents", true), stacks = opt("stacks", true), fresh = opt("fresh", true), blood = opt("blood", true), dirt = opt("dirt", true), wet = opt("wet", true), books = opt("books", true), booksDone = opt("booksDone", true), bagItems = opt("bagItems", true), readAll = opt("readAll", true), marks = opt("marks", true), craftGear = opt("craftGear", true) }
+    local cfg = { weapons = opt("weapons", true), clothing = opt("clothing", true), vehicleParts = opt("vehicleParts", true), soiled = opt("soiled", true), head = opt("head", true), hideFull = opt("hideFull", false), contents = opt("contents", true), stacks = opt("stacks", true), fresh = opt("fresh", true), blood = opt("blood", true), dirt = opt("dirt", true), wet = opt("wet", true), books = opt("books", true), booksDone = opt("booksDone", true), bagItems = opt("bagItems", true), readAll = opt("readAll", true), marks = opt("marks", true), craftGear = opt("craftGear", true) }
     cfg.player = getSpecificPlayer(pane.player or 0)
     cfg.pane = pane
     local scroll = pane:getYScroll()

@@ -6,6 +6,8 @@
     "UI_EOC_Weapons_tooltip": "Draws the condition bar on weapons and tools (green, yellow, orange, red). The weapon head bar has its own option.",
     "UI_EOC_Clothing": "Also show clothing",
     "UI_EOC_Clothing_tooltip": "Also draws the condition bar on clothing (wear, holes and tears lower it).",
+    "UI_EOC_VehicleParts": "Show condition of vehicle parts",
+    "UI_EOC_VehicleParts_tooltip": "Draws the condition bar on vehicle parts in the inventory (tires, brakes, doors, windows, tanks, seats...).",
     "UI_EOC_Soiled": "Mark soiled clothing (Defecation mod)",
     "UI_EOC_Soiled_tooltip": "If the Defecation mod is active, soiled clothing shows a brown icon on the item. Washing the item removes the mark.",
     "UI_EOC_Head": "Show weapon head condition",

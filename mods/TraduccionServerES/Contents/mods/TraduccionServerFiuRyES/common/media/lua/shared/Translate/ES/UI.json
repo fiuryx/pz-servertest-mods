@@ -7966,6 +7966,8 @@
     "UI_EOC_Enabled_tooltip": "Dibuja barras de color bajo el icono de los objetos del inventario: estado de armas y herramientas, y lo que queda en los consumibles.",
     "UI_EOC_Clothing": "Mostrar también en la ropa",
     "UI_EOC_Clothing_tooltip": "Dibuja también la barra de estado en la ropa (baja con el desgaste, los agujeros y los rotos).",
+    "UI_EOC_VehicleParts": "Mostrar el estado de las piezas de vehículo",
+    "UI_EOC_VehicleParts_tooltip": "Dibuja la barra de estado en las piezas de vehículo del inventario (ruedas, frenos, puertas, ventanas, depósitos, asientos...).",
     "UI_EOC_Head": "Mostrar el estado de la cabeza del arma",
     "UI_EOC_Head_tooltip": "En armas con cabeza (hachas, lanzas, martillos...) dibuja una segunda barra con el estado de la cabeza.",
     "UI_EOC_HideFull": "Ocultar si está en perfecto estado",
