@@ -49,6 +49,36 @@ local function install()
             end
         end
     end
+    -- Some fitness mods (FWO Fitness Workout Overhaul) replace equipItems with a copy that takes the items
+    -- off but no longer remembers them; remember them here before it runs.
+    if ISFitnessUI and ISFitnessUI.equipItems and not ISFitnessUI._RAAFequip then
+        ISFitnessUI._RAAFequip = true
+        local origEquip = ISFitnessUI.equipItems
+        ISFitnessUI.equipItems = function(self, ...)
+            pcall(function()
+                local p = self.player
+                if self.exeData and self.exeData.item and not p:getInventory():contains(self.exeData.item, true) then return end
+                local list = {}
+                local prim, sec = p:getPrimaryHandItem(), p:getSecondaryHandItem()
+                if prim and p:isItemInBothHands(prim) then
+                    list[TWO_HANDS_ITEM] = prim
+                else
+                    list[PRIMARY_ITEM] = prim
+                    list[SECONDARY_ITEM] = sec
+                end
+                local fwo = SandboxVars and SandboxVars.FWOFitness
+                if not (fwo and fwo.KeepBagsOn) then
+                    local worn = p:getWornItems()
+                    for i = 0, worn:size() - 1 do
+                        local item = worn:get(i):getItem()
+                        if item and instanceof(item, "InventoryContainer") then list["clothing" .. i] = item end
+                    end
+                end
+                self.itemsToReequip = list
+            end)
+            return origEquip(self, ...)
+        end
+    end
     if ISFitnessAction and not ISFitnessAction._RAAF then
         ISFitnessAction._RAAF = true
         local origStop, origPerform = ISFitnessAction.stop, ISFitnessAction.perform
