@@ -7569,7 +7569,7 @@
     "Sandbox_SRJReadBooks_Literature_tooltip": "Los libros con título, revistas, folletos y periódicos ya leídos vuelven a contar como leídos (no se pueden repartir en un porcentaje).",
     "Sandbox_CookAndSortRange_FillWater": "AutoCook llena la olla de agua",
     "Sandbox_CookAndSortRange_FillWater_tooltip": "Si la receta necesita agua (sopa, guiso...) y el recipiente está vacío, el personaje lo llena en la fuente de agua más cercana dentro del radio (fregadero, barril de lluvia, pozo, río...) antes de echar los ingredientes. Prefiere el agua limpia y deja el váter para el final.",
-    "Sandbox_M62WreckerCrane": "Grúa del M62",
+    "Sandbox_M62WreckerCrane": "Grúa",
     "Sandbox_M62WreckerCrane_HookTime": "Tiempo de enganche (segundos)",
     "Sandbox_M62WreckerCrane_HookTime_tooltip": "Tiempo que se tarda en manejar la grúa para enganchar, poner de pie o soltar un vehículo.",
     "Sandbox_M62WreckerCrane_HookRange": "Alcance del gancho (metros)",

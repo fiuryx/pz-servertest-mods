@@ -1,5 +1,6 @@
--- M62 Wrecker Crane (B42) - Lua only, no Java
--- KI5's M62 Wrecker has a "hook" attachment at the end of its boom. With this mod:
+-- Wrecker Crane (B42) - Lua only, no Java
+-- Tow trucks such as KI5's M62 Wrecker, '76 Chevy C30/K30 Wrecker and '93 Ford F450 Wrecker have a "hook"
+-- attachment at the end of their boom. Every vehicle with that attachment gets the crane. With this mod:
 --   * Hook with the crane: a car, wreck or burnt car whose front or rear is near the hook (a little more
 --     margin than a normal trailer hitch) is hooked to the boom and towed, using the game's own towing.
 --   * Put upright: a flipped vehicle near the truck is hooked for a moment, which puts it back on its

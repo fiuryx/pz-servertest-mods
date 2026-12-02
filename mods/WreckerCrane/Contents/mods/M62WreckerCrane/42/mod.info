@@ -1,0 +1,5 @@
+name=Wrecker Crane (B42)
+id=M62WreckerCrane
+description=Makes the crane of tow trucks usable without Java (KI5's M62 Wrecker, '76 Chevy C30/K30 Wrecker, '93 Ford F450 Wrecker and any vehicle with a crane hook): hook cars, wrecks and burnt cars from the boom with an easy hook-up, and put flipped vehicles back on their wheels.
+poster=poster.png
+versionMin=42.0

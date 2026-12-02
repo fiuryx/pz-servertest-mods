@@ -1,0 +1,31 @@
+version=1
+id=3849638754
+title=Wrecker Crane (B42)
+description=[h1]Wrecker Crane (B42)[/h1]
+description=Makes the crane of tow trucks usable in Build 42, in Lua only: [b]no Java files, nothing to copy into the game folder[/b].
+description=
+description=Works with every vehicle that has a crane hook at the end of its boom, for example:
+description=[list]
+description=[*]KI5's [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2799152995]'78 AM General M35 Series Trucks[/url]: M62 Wrecker
+description=[*]KI5's [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3161951724]'76 Chevy K Series[/url]: C30 and K30 Wrecker (crew and single cab)
+description=[*]KI5's [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3073430075]'93 Ford F350[/url]: F450 Wrecker (crew and single cab)
+description=[/list]
+description=Open the vehicle radial menu (outside the truck or as the driver):
+description=[list]
+description=[*][b]Crane: hook[/b] - back up until the front or rear of a car is near the hook. It is hooked to the boom and towed with the game's own towing. Works with wrecks and burnt cars too, and has more margin than a normal trailer hitch (2 m by default).
+description=[*][b]Crane: put upright[/b] - a flipped vehicle near the hook is hooked for a moment, which sets it back on its wheels, and is released.
+description=[*][b]Crane: release[/b] - unhooks what the crane is towing.
+description=[/list]
+description=If you are outside, your character walks to the hook and works the crane for a few seconds.
+description=
+description=[b]Sandbox options[/b]: hook time, hook range and flip range.
+description=
+description=Uses the game's own towing commands, so it works in multiplayer with nothing special on the server. Safe to add or remove at any time. No requirements: it does nothing until you use a vehicle with a crane hook.
+description=
+description=[b]Changelog[/b]
+description=[list]
+description=[*]1: first version (M62 Wrecker Crane).
+description=[*]2: renamed to Wrecker Crane; works with every tow truck with a crane hook (Chevy C30/K30 and Ford F450 wreckers too); no longer requires the M35 mod.
+description=[/list]
+tags=Build 42;Multiplayer;Vehicles
+visibility=public
