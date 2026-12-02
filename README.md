@@ -37,8 +37,8 @@ Cada carpeta de `mods/` es una carpeta de subida al Workshop tal cual (`workshop
 | ZombieCorpseLootFix | Zombie Corpse Loot Fix (B42) | ZombieCorpseLootFix | [3846328367](https://steamcommunity.com/sharedfiles/filedetails/?id=3846328367) |
 | CookAndSortRange | AutoCook & Manage Containers - Range (B42) | CookAndSortRange | [3846802651](https://steamcommunity.com/sharedfiles/filedetails/?id=3846802651) |
 | HasBeenReadSharedMarks | Has Been Read - Shared Marks (B42) (retirado: sustituido por Item Status CleanUI 1.12) | HasBeenReadSharedMarks | [3845658046](https://steamcommunity.com/sharedfiles/filedetails/?id=3845658046) |
-| ReloadStrapFix | Reload Speed Ammo Strap Fix (B42) | ReloadStrapFix | (pendiente de subir) |
-| ReequipAfterActionsFix | Re-equip After Exercise and Wringing (B42) | ReequipAfterActionsFix | (pendiente de subir) |
+| ReloadStrapFix | Reload Speed Ammo Strap Fix (B42) | ReloadStrapFix | [3849601049](https://steamcommunity.com/sharedfiles/filedetails/?id=3849601049) |
+| ReequipAfterActionsFix | Re-equip After Exercise and Wringing (B42) | ReequipAfterActionsFix | [3849601243](https://steamcommunity.com/sharedfiles/filedetails/?id=3849601243) |
 
 KeyRingPlusReborn, LightSwitchBacklightFixed y BCMIExtension parten del código de sus autores originales; el crédito está en su `workshop.txt`.
 

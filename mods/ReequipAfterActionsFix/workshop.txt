@@ -1,4 +1,5 @@
 version=1
+id=3849601243
 title=Re-equip After Exercise and Wringing (B42)
 description=[h1]Re-equip After Exercise and Wringing (B42)[/h1]
 description=Fixes two base game annoyances where your gear is taken off and never put back.
@@ -8,5 +9,5 @@ description=
 description=[b]Wringing out clothes[/b]: wringing a garment you are wearing took it off and left it in the inventory. Now it is worn again right after wringing.
 description=
 description=Client side only, no options. Multiplayer and singleplayer; safe to add or remove at any time. No requirements.
-tags=Build 42;Multiplayer;Misc;Clothing/Armor
+tags=Build 42;Clothing/Armor;Misc;Multiplayer
 visibility=public
