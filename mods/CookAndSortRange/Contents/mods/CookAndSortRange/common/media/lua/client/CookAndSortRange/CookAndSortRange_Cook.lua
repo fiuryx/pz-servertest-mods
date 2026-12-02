@@ -47,6 +47,7 @@ local function hasMetal(food)
         if food:getMetalValue() > 0 then return true end
         if ItemTag and ItemTag.HAS_METAL and food:hasTag(ItemTag.HAS_METAL) then return true end
         local tags = food:getTags()
+        if tags then tags = ArrayList.new(tags) end -- a Java Set in 42.22: copy it to read by index
         if tags then
             for i = 0, tags:size() - 1 do
                 if string.find(string.lower(tostring(tags:get(i))), "hasmetal", 1, true) then return true end

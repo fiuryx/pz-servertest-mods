@@ -70,16 +70,22 @@ local tagTypes = {}
 local function typesWithTag(tag)
     if tagTypes[tag] then return tagTypes[tag] end
     local out = {}
-    local all = getScriptManager():getAllItems()
-    for i = 0, all:size() - 1 do
-        local s = all:get(i)
-        local tags = call(s, "getTags")
-        if tags then
-            for j = 0, tags:size() - 1 do
-                if tostring(tags:get(j)) == tag then table.insert(out, s:getFullName()); break end
+    -- getTags() is a Java Set in 42.22 (no get()), so it is copied to an ArrayList before reading it.
+    pcall(function()
+        local all = getScriptManager():getAllItems()
+        for i = 0, all:size() - 1 do
+            local s = all:get(i)
+            local tags = call(s, "getTags")
+            if tags then
+                local ok, list = pcall(ArrayList.new, tags)
+                if ok and list then
+                    for j = 0, list:size() - 1 do
+                        if tostring(list:get(j)) == tag then table.insert(out, s:getFullName()); break end
+                    end
+                end
             end
         end
-    end
+    end)
     if #out == 0 and tag == "base:pasta" then out = { "Base.Pasta", "Base.Macaroni" } end
     tagTypes[tag] = out
     return out

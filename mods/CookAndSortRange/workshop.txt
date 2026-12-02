@@ -32,6 +32,7 @@ description=[*]1.3: AutoCook puts the finished dish in the oven or microwave wit
 description=[*]1.4: the character no longer stops after each container: walking to a container no longer clears the actions already queued (Manage Containers transfers, AutoCook ingredients and returns), and it only walks when the container is really out of reach at that moment.
 description=[*]1.5: pots, pans and other dishes in metal cookware never go in the microwave (they caught fire): they are detected by the game's "has metal" tag, not only by their metal value.
 description=[*]1.6: AutoCook fills an empty pot with water at the nearest water source before cooking soups and stews, and makes pasta and rice from an empty saucepan or pot in one step.
+description=[*]1.6.1: fixed an error when right-clicking items (reading item tags in 42.22).
 description=[/list]
 tags=Build 42;Multiplayer;Misc
 visibility=public
