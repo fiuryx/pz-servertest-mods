@@ -871,6 +871,17 @@ local function drawContainerBar(button)
         button._EOC_inv = inv
         local okW, w = pcall(function() return inv:getCapacityWeight() end)
         local cap = button.capacity
+        -- inventario principal: el juego le pone al boton la capacidad del contenedor que
+        -- estuviera seleccionado al refrescar (la de la mochila si pinchas en ella), asi que
+        -- se usa siempre el peso maximo del personaje, igual que el titulo de la ventana
+        for p = 0, getNumActivePlayers() - 1 do
+            local pl = getSpecificPlayer(p)
+            if pl and pl:getInventory() == inv then
+                local okM, m = pcall(function() return pl:getMaxWeight() end)
+                if okM and m and m > 0 then cap = m end
+                break
+            end
+        end
         if not cap or cap <= 0 then
             local okC, c = pcall(function() return inv:getEffectiveCapacity(getSpecificPlayer(0)) end)
             cap = okC and c or nil

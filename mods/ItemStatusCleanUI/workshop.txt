@@ -43,6 +43,7 @@ description=[*]1.12: replaces Has Been Read: reading status bars (light blue unr
 description=[*]1.13: no reading bar on items that already show the game's own green check (read, watched, listened to, map read). Bars sit closer to the edge of the row so they cover less of the game's own icons (read check, favourite recipe input).
 description=[*]1.14: gear icon (instead of the game's green check) on items used by your favourite recipes, placed before the "I have it" bookmark, with its own option.
 description=[*]1.15: the capacity bar on the side container buttons went missing on bags equipped again (for example after dying, on the fanny pack or the key ring); the buttons are now checked and hooked again.
+description=[*]1.16: the capacity bar of the main inventory button always uses your carry weight (as the window title does); with a bag selected it used the bag's capacity and showed green even when you were overloaded.
 description=[/list]
 tags=Build 42;Food;Interface;Multiplayer;Weapons
 visibility=public
