@@ -1,4 +1,5 @@
 version=1
+id=3849681922
 title=M35 Trucks Sinking Fix (B42)
 description=[h1]M35 Trucks Sinking Fix (B42)[/h1]
 description=In Build 42 the trucks of KI5's [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2799152995]'78 AM General M35 Series[/url] can sink into the ground and get stuck, especially the M49A2C fuel tanker and the M50A3 water tanker when loaded.
