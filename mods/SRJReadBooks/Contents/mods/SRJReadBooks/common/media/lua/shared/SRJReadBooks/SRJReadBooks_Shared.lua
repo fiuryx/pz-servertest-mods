@@ -19,15 +19,20 @@ function B.pct()
     return math.max(0, math.min(100, p)) / 100
 end
 
--- iterate a Java collection / map keys
+-- iterate a Java collection / map keys. Some of these (the read literature set) are Java classes that
+-- are not exposed to Lua, so their own methods can't be called: copy them into an ArrayList first.
 local function each(obj, fn)
     if not obj then return end
-    local ok, it = pcall(function()
-        if obj.keySet then return obj:keySet():iterator() end
-        return obj:iterator()
+    local list
+    local isMap = tostring(obj):sub(1, 1) == "{"
+    local ok = pcall(function()
+        if isMap then list = ArrayList.new(obj:keySet()) else list = ArrayList.new(obj) end
     end)
-    if not ok or not it then return end
-    while it:hasNext() do fn(it:next()) end
+    if not ok or not list then
+        ok = pcall(function() list = obj.keySet and obj:keySet() or obj end)
+        if not ok or not list or not list.size then return end
+    end
+    for i = 0, list:size() - 1 do fn(list:get(i)) end
 end
 B.each = each
 
