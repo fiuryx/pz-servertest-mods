@@ -151,7 +151,7 @@ function RBChargerWindow:render()
             end
             if texBattery then self:drawTexture(texBattery, (x0 + 14) * K, oy + 214 * K, 1, 1, 1, 1) end
         end
-        self:drawRect((x0 + 40) * K, oy + 140 * K, 14 * K, 14 * K, 1, r, g, bl)
+        self:drawRect((x0 + 40) * K, oy + 138 * K, 18 * K, 18 * K, 1, r, g, bl)
     end
     local status = power and getText("UI_RB_Powered") or getText("UI_RB_NoPower")
     local c = power and { 0.5, 0.9, 0.5 } or { 1, 0.45, 0.4 }
