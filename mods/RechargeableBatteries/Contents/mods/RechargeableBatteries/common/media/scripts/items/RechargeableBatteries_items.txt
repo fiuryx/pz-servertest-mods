@@ -10,7 +10,7 @@ module Base
 		UseDelta = 0.00001,
 		UseWhileEquipped = FALSE,
 		cantBeConsolided = TRUE,
-		DisplayName = Zombicell Rechargeable Battery,
+		DisplayName = Zombiecell Rechargeable Battery,
 	}
 
 	item RechargeableBatteryPack
@@ -19,7 +19,7 @@ module Base
 		ItemType = base:normal,
 		Weight = 0.15,
 		Icon = RechargeableBatteryPack,
-		DisplayName = Zombicell Rechargeable Batteries (Pack of 4),
+		DisplayName = Zombiecell Rechargeable Batteries (Pack of 4),
 	}
 
 	/* Cargador: contenedor de 4 ranuras; se deja en el suelo o encima de un mueble y carga si hay luz. */
@@ -31,7 +31,7 @@ module Base
 		Capacity = 1,
 		Icon = RechargeableBatteryCharger,
 		AcceptItemFunction = RechargeableBatteries.AcceptItem,
-		DisplayName = Zombicell Battery Charger (4 x AA),
+		DisplayName = Zombiecell Battery Charger (4 x AA),
 	}
 
 	/* PENDIENTE: nombres de tags de herramientas y de las piezas en 42.22. */

@@ -7583,7 +7583,7 @@
     "Sandbox_AMGTFFireTrucks_VanTankCapacity_tooltip": "Capacidad del depósito de agua de la furgoneta de bomberos, en litros.",
     "Sandbox_RechargeableBatteries": "Pilas recargables",
     "Sandbox_RechargeableBatteries_CapacityMah": "Capacidad de la pila (mAh)",
-    "Sandbox_RechargeableBatteries_CapacityMah_tooltip": "Capacidad nominal de una pila AA Zombicell nueva. Junto con la corriente de carga, decide cuánto tarda en cargarse.",
+    "Sandbox_RechargeableBatteries_CapacityMah_tooltip": "Capacidad nominal de una pila AA Zombiecell nueva. Junto con la corriente de carga, decide cuánto tarda en cargarse.",
     "Sandbox_RechargeableBatteries_ChargeCurrentMa": "Corriente de carga por ranura (mA)",
     "Sandbox_RechargeableBatteries_ChargeCurrentMa_tooltip": "Corriente que da el cargador a cada pila. Con 500 mA, una pila de 2000 mAh vacía tarda unas 4,8 horas del juego.",
     "Sandbox_RechargeableBatteries_MaxCycles": "Ciclos de carga hasta gastarse",

@@ -1,5 +1,5 @@
 -- Rechargeable Batteries (B42): shared core.
--- Zombicell Ni-MH AA batteries, separate from Base.Battery, charged in a 4-slot charger that has to sit on a
+-- Zombiecell Ni-MH AA batteries, separate from Base.Battery, charged in a 4-slot charger that has to sit on a
 -- square with electricity (grid or generator). Charging time follows a real charger: missing
 -- charge (mAh) / charge current (mA), plus ~20% of losses. Each full charge counts as one cycle and the
 -- battery loses capacity until it reaches the final capacity at MaxCycles.
