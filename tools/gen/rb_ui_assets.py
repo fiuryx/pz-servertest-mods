@@ -21,9 +21,10 @@ band=int(bh*s*54/182)
 bd.rounded_rectangle([0,0,bw*s-1,band],10*s,fill=SIL,outline=o,width=3*s)
 bd.rectangle([3*s,band-12*s,bw*s-3*s,band],fill=SIL); bd.line([0,band,bw*s,band],fill=o,width=3*s)
 cx,cy,r=bw*s/2,band/2,band*0.32
-bd.arc([cx-r,cy-r,cx+r,cy+r],35,325,fill=o,width=3*s)
 from PIL import ImageFont
-bd.text((cx,cy),"R",font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',int(r*1.1)),fill=o,anchor="mm")
+bd.text((cx,cy),"R",font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',int(r*1.9)),fill=o,anchor="mm")
 bd.rectangle([8*s,band+8*s,14*s,bh*s-10*s],fill=(255,214,90))
+bx0=bw*s*0.25; by0=band+16*s; k=bw*s/12
+bd.polygon([(bx0+5*k,by0),(bx0+2*k,by0+8*k),(bx0+4.5*k,by0+8*k),(bx0+3*k,by0+16*k),(bx0+7*k,by0+6*k),(bx0+4.5*k,by0+6*k),(bx0+6.5*k,by0)],fill=(255,255,255),outline=o,width=2*s)
 b.resize((bw,bh),Image.LANCZOS).save(U+'battery_slot.png')
 print(W,H,bw,bh)

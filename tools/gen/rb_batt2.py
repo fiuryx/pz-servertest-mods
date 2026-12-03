@@ -44,7 +44,14 @@ for n,c in zip(names,cols):
     b=y+2*s+(h-2*s)*0.36
     dd.rounded_rectangle([x,y+2*s,x+w,b],2*s,fill=(205,208,214,255),outline=oo,width=s)
     dd.rectangle([x+s,b-2*s,x+w-s,b],fill=(205,208,214,255)); dd.line([x,b,x+w,b],fill=oo,width=s)
-    cx,cy,r=x+w/2,y+2*s+(b-y-2*s)/2,3.2*s
-    dd.arc([cx-r,cy-r,cx+r,cy+r],35,325,fill=oo,width=s)
-    dd.rectangle([x+2*s,b+2*s,x+3*s,y+h-2*s],fill=tuple(min(255,v+60) for v in c)+(255,))
+    # "R" in the silver band (pixel letter so it stays sharp at 32 px)
+    R5=["1110","1001","1110","1010","1001"]
+    rx,ry=int(x+3*s),int(y+3*s+1*s)
+    for j,row in enumerate(R5):
+        for i2,ch in enumerate(row):
+            if ch=="1": dd.rectangle([rx+i2*s,ry+j*s,rx+i2*s+s-1,ry+j*s+s-1],fill=oo)
+    # lightning bolt in the yellow body
+    bx0=x+2*s; by0=b+3*s
+    bolt=[(bx0+5*s,by0),(bx0+2*s,by0+8*s),(bx0+4.5*s,by0+8*s),(bx0+3*s,by0+16*s),(bx0+7*s,by0+6*s),(bx0+4.5*s,by0+6*s),(bx0+6.5*s,by0)]
+    dd.polygon(bolt,fill=(255,255,255,255),outline=oo)
     ic.resize((32,32),Image.LANCZOS).save(T2+f"Item_RechargeableBattery{n}.png")
