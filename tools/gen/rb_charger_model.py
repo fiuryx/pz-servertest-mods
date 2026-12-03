@@ -20,6 +20,8 @@ d.text((92*S,79*S),"ZOMBIECELL",fill=(225,225,220))
 d.rectangle(R([0,180,256,220]),fill=BODY_D); d.rectangle(R([200,188,236,212]),fill=YEL)
 d.rectangle(R([0,220,256,256]),fill=BODY_D)
 for k in range(8): d.line(R([20+k*28,226,20+k*28,250]),fill=(14,14,16),width=2*S)
+d.rectangle(R([240,248,256,256]),fill=(200,200,205))  # metal (plug pins)
+d.rectangle(R([224,248,238,256]),fill=(14,14,16))     # black (cable/plug)
 tex=tex.resize((A,A),Image.LANCZOS); tex.save(M+'textures/WorldItems/RechargeableBatteryCharger.png')
 
 # --- mesh (.X, centimetres; origin at bottom centre)
@@ -38,6 +40,23 @@ faces.append(([(x0,y1,z1),(x0,y1,z0),(x0,y0,z0),(x0,y0,z1)],(-1,0,0),[uv(0,220),
 faces.append(([(x1,y1,z0),(x1,y1,z1),(x1,y0,z1),(x1,y0,z0)],(1,0,0),[uv(0,220),uv(180,220),uv(180,256),uv(0,256)]))
 # bottom
 faces.append(([(x0,y0,z0),(x1,y0,z0),(x1,y0,z1),(x0,y0,z1)],(0,-1,0),[uv(0,220),uv(256,220),uv(256,256),uv(0,256)]))
+def box(xa,xb,ya,yb,za,zb,u0,v0,u1,v1):
+    U=[uv(u0,v0),uv(u1,v0),uv(u1,v1),uv(u0,v1)]
+    faces.append(([(xa,yb,zb),(xb,yb,zb),(xb,yb,za),(xa,yb,za)],(0,1,0),U))
+    faces.append(([(xa,ya,za),(xb,ya,za),(xb,ya,zb),(xa,ya,zb)],(0,-1,0),U))
+    faces.append(([(xa,yb,za),(xb,yb,za),(xb,ya,za),(xa,ya,za)],(0,0,-1),U))
+    faces.append(([(xb,yb,zb),(xa,yb,zb),(xa,ya,zb),(xb,ya,zb)],(0,0,1),U))
+    faces.append(([(xa,yb,zb),(xa,yb,za),(xa,ya,za),(xa,ya,zb)],(-1,0,0),U))
+    faces.append(([(xb,yb,za),(xb,yb,zb),(xb,ya,zb),(xb,ya,za)],(1,0,0),U))
+BLK=(226,249,236,255); MET=(242,249,254,255)
+# cable: leaves the right side and runs along the floor (0.6 cm thick)
+box(x1, x1+3.0, 0.0, 0.6, 1.0, 1.6, *BLK)
+box(x1+2.4, x1+3.0, 0.0, 0.6, -6.0, 1.6, *BLK)
+box(x1-2.0, x1+3.0, 0.0, 0.6, -6.6, -6.0, *BLK)
+# plug body (round-ish block 3.6 x 3.6 x 2 cm) lying on the floor, pins pointing forward (-z)
+box(x1-5.6, x1-2.0, 0.0, 2.0, -8.4, -5.0, *BLK)
+box(x1-4.9, x1-4.5, 0.8, 1.2, -10.2, -8.4, *MET)
+box(x1-3.1, x1-2.7, 0.8, 1.2, -10.2, -8.4, *MET)
 verts=[];norms=[];uvs=[];tris=[]
 for vs,n,us in faces:
     b=len(verts); verts+=vs; norms+=[n]*4; uvs+=us

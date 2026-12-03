@@ -53,9 +53,26 @@ for i in range(4):
     d.line(P([p0,p1]),fill=(40,60,50),width=8*S)
 # cable from back
 c0=iso(L,Wd*0.2,Hh*0.5)
-d.line(P([c0,(c0[0]+60,c0[1]+10),(c0[0]+110,c0[1]+90),(c0[0]+90,c0[1]+200),(c0[0]+20,c0[1]+260)]),fill=o,width=9*S,joint="curve")
-T(820,520,"Negro con banda amarilla,",22,(210,210,210))
-T(820,552,"pantalla, 4 ranuras y",22,(210,210,210))
-T(820,584,"aletas de ventilación.",22,(210,210,210))
-T(820,616,"Sin marca real: ZOMBIECELL.",22,(210,210,210))
+pts=[c0,(c0[0]+70,c0[1]+20),(c0[0]+120,c0[1]+100),(c0[0]+100,c0[1]+170),(c0[0]+40,c0[1]+215)]
+d.line(P(pts),fill=(70,72,78),width=13*S,joint="curve")
+d.line(P(pts),fill=(14,14,16),width=8*S,joint="curve")
+k=2.0; px,py=c0[0]+20,c0[1]+222
+def Q(x,y): return (px+x*k,py+y*k)
+# ribbed strain relief
+d.polygon(P([Q(10,-14),Q(26,-2),Q(12,16),Q(-4,4)]),fill=(30,30,33),outline=(90,92,98),width=2*S)
+for j in range(3): d.line(P([Q(2+j*5,-6+j*5),Q(16+j*5,4+j*5)]),fill=(80,82,88),width=2*S)
+# round body
+d.ellipse(P([Q(-46,-6),Q(6,46)]),fill=(30,30,33),outline=(90,92,98),width=3*S)
+d.ellipse(P([Q(-38,2),Q(-2,38)]),fill=(48,49,54),outline=(14,14,16),width=2*S)
+# side earth clips
+d.rectangle(P([Q(-44,16),Q(-37,27)]),fill=(200,200,205),outline=o,width=2*S)
+d.rectangle(P([Q(-3,12),Q(4,23)]),fill=(200,200,205),outline=o,width=2*S)
+# pins
+for (ax,ay) in [(-28,12),(-12,26)]:
+    d.line(P([Q(ax,ay),Q(ax-24,ay+11)]),fill=(205,205,210),width=int(4*k*S))
+    d.ellipse(P([Q(ax-28,ay+7),Q(ax-19,ay+16)]),fill=(235,235,240),outline=o,width=2*S)
+T(880,150,"Negro con banda amarilla,",22,(210,210,210))
+T(880,182,"pantalla, 4 ranuras y",22,(210,210,210))
+T(880,214,"aletas de ventilación.",22,(210,210,210))
+T(880,246,"Sin marca real: ZOMBIECELL.",22,(210,210,210))
 im.resize((W,H),Image.LANCZOS).save('/mnt/user-data/outputs/pilas/cargador_suelo_concepto.png')
