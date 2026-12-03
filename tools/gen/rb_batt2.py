@@ -50,8 +50,9 @@ for n,c in zip(names,cols):
     for j,row in enumerate(R5):
         for i2,ch in enumerate(row):
             if ch=="1": dd.rectangle([rx+i2*s,ry+j*s,rx+i2*s+s-1,ry+j*s+s-1],fill=oo)
-    # lightning bolt in the yellow body
-    bx0=x+2*s; by0=b+3*s
-    bolt=[(bx0+5*s,by0),(bx0+2*s,by0+8*s),(bx0+4.5*s,by0+8*s),(bx0+3*s,by0+16*s),(bx0+7*s,by0+6*s),(bx0+4.5*s,by0+6*s),(bx0+6.5*s,by0)]
-    dd.polygon(bolt,fill=(255,255,255,255),outline=oo)
+    # lightning bolt (classic zig-zag), centred in the yellow body
+    BOLT=[(0.90,0.00),(0.05,0.57),(0.47,0.57),(0.08,1.00),(0.97,0.41),(0.53,0.41)]
+    top,bot=b+2*s,y+h-2*s; bh_=(bot-top); bw_=min(bh_*0.55,w-3*s)
+    ox=x+w/2-bw_/2; oy=top
+    dd.polygon([(ox+px*bw_,oy+py*bh_) for px,py in BOLT],fill=(255,255,255,255))
     ic.resize((32,32),Image.LANCZOS).save(T2+f"Item_RechargeableBattery{n}.png")
