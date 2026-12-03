@@ -1,0 +1,7 @@
+{
+    "UI_RB_ChargerTitle": "Cargador AA",
+    "UI_RB_TakeCharged": "Sacar las cargadas",
+    "UI_RB_NoBatteryToCharge": "No llevo ninguna pila que cargar.",
+    "UI_RB_Powered": "Enchufado: cargando",
+    "UI_RB_NoPower": "Sin corriente"
+}

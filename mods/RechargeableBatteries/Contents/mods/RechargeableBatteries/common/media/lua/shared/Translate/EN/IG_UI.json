@@ -1,0 +1,7 @@
+{
+    "UI_RB_ChargerTitle": "AA charger",
+    "UI_RB_TakeCharged": "Take out charged",
+    "UI_RB_NoBatteryToCharge": "I have no battery that needs charging.",
+    "UI_RB_Powered": "Plugged in: charging",
+    "UI_RB_NoPower": "No power"
+}
