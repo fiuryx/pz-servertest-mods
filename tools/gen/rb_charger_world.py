@@ -39,8 +39,8 @@ for i in range(4):
     poly([(x0,250,Hh),(x0+64,250,Hh),(x0+64,480,Hh),(x0,480,Hh)],(14,14,16))
     if i!=2:
         # battery lying in bay (yellow + silver end)
-        poly([(x0+12,262,Hh),(x0+52,262,Hh),(x0+52,390,Hh),(x0+12,390,Hh)],YEL)
-        poly([(x0+12,390,Hh),(x0+52,390,Hh),(x0+52,468,Hh),(x0+12,468,Hh)],(205,208,214))
+        poly([(x0+12,262,Hh),(x0+52,262,Hh),(x0+52,330,Hh),(x0+12,330,Hh)],(205,208,214))
+        poly([(x0+12,330,Hh),(x0+52,330,Hh),(x0+52,468,Hh),(x0+12,468,Hh)],YEL)
     # LED in LCD area per slot
     led=(70,70,70) if i==2 else ((60,230,80) if i==1 else (255,60,50))
     cx,cy=iso(x0+32,180,Hh); d.ellipse([(cx-7)*S,(cy-5)*S,(cx+7)*S,(cy+5)*S],fill=led,outline=o,width=2*S)
