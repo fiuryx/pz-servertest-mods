@@ -1,0 +1,31 @@
+VERSION = 1,
+
+option RechargeableBatteries.CapacityMah
+{
+    type = integer, min = 500, max = 5000, default = 2000,
+    page = RechargeableBatteries, translation = RechargeableBatteries_CapacityMah,
+}
+
+option RechargeableBatteries.ChargeCurrentMa
+{
+    type = integer, min = 50, max = 3000, default = 500,
+    page = RechargeableBatteries, translation = RechargeableBatteries_ChargeCurrentMa,
+}
+
+option RechargeableBatteries.MaxCycles
+{
+    type = integer, min = 1, max = 2000, default = 50,
+    page = RechargeableBatteries, translation = RechargeableBatteries_MaxCycles,
+}
+
+option RechargeableBatteries.FinalCapacity
+{
+    type = integer, min = 0, max = 100, default = 10,
+    page = RechargeableBatteries, translation = RechargeableBatteries_FinalCapacity,
+}
+
+option RechargeableBatteries.LootRarity
+{
+    type = double, min = 0.0, max = 10.0, default = 1.0,
+    page = RechargeableBatteries, translation = RechargeableBatteries_LootRarity,
+}

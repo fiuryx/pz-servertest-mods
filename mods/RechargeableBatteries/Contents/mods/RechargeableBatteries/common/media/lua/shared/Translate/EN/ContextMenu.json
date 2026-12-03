@@ -1,0 +1,8 @@
+{
+    "ContextMenu_RB_OpenPack": "Open pack",
+    "ContextMenu_RB_MakePack": "Pack 4 batteries",
+    "ContextMenu_RB_BatteryInfo": "Charge %1%% - Capacity %2%% - Cycles %3",
+    "ContextMenu_RB_ChargerSlots": "Charger: %1 of %2 slots in use",
+    "ContextMenu_RB_SlotFull": "Slot %1: full (%2%%)",
+    "ContextMenu_RB_SlotCharging": "Slot %1: %2%% - %3 h left"
+}

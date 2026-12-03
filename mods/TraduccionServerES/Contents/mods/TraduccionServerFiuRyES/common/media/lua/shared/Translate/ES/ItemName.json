@@ -25336,5 +25336,8 @@
     "Base.ClayPlateStirFry": "Plato de barro con salteado",
     "Base.ClayPlateRoasted": "Plato de barro con asado",
     "Base.ClayPlateOmelette": "Plato de barro con tortilla",
-    "Base.AMGTFFireWaterTank_2": "Depósito de agua de bomberos"
+    "Base.AMGTFFireWaterTank_2": "Depósito de agua de bomberos",
+    "Base.RechargeableBattery": "Pila recargable Zombicell",
+    "Base.RechargeableBatteryPack": "Pilas recargables Zombicell (paquete de 4)",
+    "Base.RechargeableBatteryCharger": "Cargador de pilas Zombicell (4 x AA)"
 }

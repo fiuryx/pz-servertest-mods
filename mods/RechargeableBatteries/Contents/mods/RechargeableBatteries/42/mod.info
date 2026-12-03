@@ -1,0 +1,5 @@
+name=Zombicell Rechargeable Batteries (B42)
+id=RechargeableBatteries
+description=Rechargeable AA batteries and a 4-slot charger that works on a powered square. Real charge times, wear with cycles, packs of 4.
+poster=poster.png
+versionMin=42.0

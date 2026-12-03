@@ -1,0 +1,13 @@
+{
+    "Sandbox_RechargeableBatteries": "Pilas recargables",
+    "Sandbox_RechargeableBatteries_CapacityMah": "Capacidad de la pila (mAh)",
+    "Sandbox_RechargeableBatteries_CapacityMah_tooltip": "Capacidad nominal de una pila AA Zombicell nueva. Junto con la corriente de carga, decide cuánto tarda en cargarse.",
+    "Sandbox_RechargeableBatteries_ChargeCurrentMa": "Corriente de carga por ranura (mA)",
+    "Sandbox_RechargeableBatteries_ChargeCurrentMa_tooltip": "Corriente que da el cargador a cada pila. Con 500 mA, una pila de 2000 mAh vacía tarda unas 4,8 horas del juego.",
+    "Sandbox_RechargeableBatteries_MaxCycles": "Ciclos de carga hasta gastarse",
+    "Sandbox_RechargeableBatteries_MaxCycles_tooltip": "Ciclos de carga completos tras los que la pila solo conserva su capacidad final. Las cargas parciales cuentan como parte de un ciclo.",
+    "Sandbox_RechargeableBatteries_FinalCapacity": "Capacidad final (%%)",
+    "Sandbox_RechargeableBatteries_FinalCapacity_tooltip": "Capacidad que le queda, en porcentaje de una pila nueva, cuando ha gastado todos los ciclos.",
+    "Sandbox_RechargeableBatteries_LootRarity": "Multiplicador de botín",
+    "Sandbox_RechargeableBatteries_LootRarity_tooltip": "Multiplica la frecuencia con la que aparecen pilas, paquetes y cargadores. Con 0 no aparecen."
+}

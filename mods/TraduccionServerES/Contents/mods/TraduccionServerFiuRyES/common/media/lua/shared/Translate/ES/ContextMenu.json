@@ -3569,5 +3569,11 @@
     "ContextMenu_Tucked": "Meter en las botas",
     "ContextMenu_Untucked": "Sacar de las botas",
     "ContextMenu_Rolled": "Remangar",
-    "ContextMenu_Unrolled": "Bajar las mangas"
+    "ContextMenu_Unrolled": "Bajar las mangas",
+    "ContextMenu_RB_OpenPack": "Abrir paquete",
+    "ContextMenu_RB_MakePack": "Empaquetar 4 pilas",
+    "ContextMenu_RB_BatteryInfo": "Carga %1%% - Capacidad %2%% - Ciclos %3",
+    "ContextMenu_RB_ChargerSlots": "Cargador: %1 de %2 ranuras ocupadas",
+    "ContextMenu_RB_SlotFull": "Ranura %1: llena (%2%%)",
+    "ContextMenu_RB_SlotCharging": "Ranura %1: %2%% - faltan %3 h"
 }

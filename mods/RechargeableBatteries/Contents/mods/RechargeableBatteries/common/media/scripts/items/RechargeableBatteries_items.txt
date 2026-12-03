@@ -1,0 +1,57 @@
+module Base
+{
+	/* PENDIENTE DE REVISAR con los scripts de 42.22 (Base.Battery): ItemType, Tags y campos de drainable. */
+	item RechargeableBattery
+	{
+		DisplayCategory = Electronics,
+		ItemType = base:drainable,
+		Weight = 0.03,
+		Icon = RechargeableBattery,
+		UseDelta = 0.00001,
+		UseWhileEquipped = FALSE,
+		cantBeConsolided = TRUE,
+		DisplayName = Zombicell Rechargeable Battery,
+	}
+
+	item RechargeableBatteryPack
+	{
+		DisplayCategory = Electronics,
+		ItemType = base:normal,
+		Weight = 0.15,
+		Icon = RechargeableBatteryPack,
+		DisplayName = Zombicell Rechargeable Batteries (Pack of 4),
+	}
+
+	/* Cargador: contenedor de 4 ranuras; se deja en el suelo o encima de un mueble y carga si hay luz. */
+	item RechargeableBatteryCharger
+	{
+		DisplayCategory = Electronics,
+		ItemType = base:container,
+		Weight = 0.4,
+		Capacity = 1,
+		Icon = RechargeableBatteryCharger,
+		AcceptItemFunction = RechargeableBatteries.AcceptItem,
+		DisplayName = Zombicell Battery Charger (4 x AA),
+	}
+
+	/* PENDIENTE: nombres de tags de herramientas y de las piezas en 42.22. */
+	craftRecipe MakeRechargeableBatteryCharger
+	{
+		timedAction = Making,
+		Time = 400,
+		category = Electrical,
+		SkillRequired = Electricity:2,
+		xpAward = Electricity:20,
+		inputs
+		{
+			item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+			item 1 tags[base:pliers] mode:keep flags[MayDegradeLight],
+			item 3 [Base.ElectronicsScrap],
+			item 2 [Base.ElectricWire],
+		}
+		outputs
+		{
+			item 1 Base.RechargeableBatteryCharger,
+		}
+	}
+}

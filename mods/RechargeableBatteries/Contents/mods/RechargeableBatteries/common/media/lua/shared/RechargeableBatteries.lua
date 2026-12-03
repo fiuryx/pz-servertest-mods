@@ -1,0 +1,99 @@
+-- Rechargeable Batteries (B42): shared core.
+-- Zombicell Ni-MH AA batteries, separate from Base.Battery, charged in a 4-slot charger that has to sit on a
+-- square with electricity (grid or generator). Charging time follows a real charger: missing
+-- charge (mAh) / charge current (mA), plus ~20% of losses. Each full charge counts as one cycle and the
+-- battery loses capacity until it reaches the final capacity at MaxCycles.
+--
+-- Battery state lives in the item's modData:
+--   rbCycles : equivalent full cycles (float)
+-- Charge is the drainable's own value (getCurrentUsesFloat / setUsedDelta), 0..1 of the nominal capacity;
+-- a worn battery cannot be charged above its health (e.g. 0.6 = 60% of the nominal capacity).
+
+RechargeableBatteries = RechargeableBatteries or {}
+local RB = RechargeableBatteries
+
+RB.BATTERY = "Base.RechargeableBattery"
+RB.TYPES = { [RB.BATTERY] = true }
+RB.CHARGER = "Base.RechargeableBatteryCharger"
+RB.PACK = "Base.RechargeableBatteryPack"
+RB.SLOTS = 4
+RB.LOSSES = 1.2 -- Ni-MH: ~20% more charge than the capacity has to go in
+
+local function opt(name, default)
+    local t = SandboxVars and SandboxVars.RechargeableBatteries
+    local v = t and t[name]
+    if v == nil then return default end
+    return v
+end
+
+function RB.capacityMah() return opt("CapacityMah", 2000) end
+function RB.chargeCurrentMa() return opt("ChargeCurrentMa", 500) end
+function RB.maxCycles() return math.max(1, opt("MaxCycles", 50)) end
+function RB.finalCapacity() return math.max(0, math.min(100, opt("FinalCapacity", 10))) / 100 end
+function RB.lootRarity() return opt("LootRarity", 1.0) end
+
+function RB.isBattery(item)
+    return item ~= nil and item.getFullType ~= nil and RB.TYPES[item:getFullType()] == true
+end
+
+function RB.isCharger(item)
+    return item ~= nil and item.getFullType ~= nil and item:getFullType() == RB.CHARGER
+end
+
+function RB.getCycles(item)
+    local md = item:getModData()
+    return tonumber(md.rbCycles) or 0
+end
+
+-- Health 1.0 (new) -> FinalCapacity at MaxCycles, linear, and it stays there.
+function RB.getHealth(item)
+    local f = math.min(1, RB.getCycles(item) / RB.maxCycles())
+    return 1 - (1 - RB.finalCapacity()) * f
+end
+
+function RB.getCharge(item)
+    if item.getCurrentUsesFloat then return item:getCurrentUsesFloat() end
+    return item:getUsedDelta()
+end
+
+function RB.setCharge(item, v)
+    v = math.max(0, math.min(1, v))
+    if item.setCurrentUsesFloat then item:setCurrentUsesFloat(v) else item:setUsedDelta(v) end
+end
+
+-- Charges `item` for `hours` of game time. Returns true if something changed.
+function RB.chargeFor(item, hours)
+    if hours <= 0 then return false end
+    local health = RB.getHealth(item)
+    local charge = RB.getCharge(item)
+    if charge >= health - 0.0001 then return false end
+    -- fraction of the nominal capacity that goes in per game hour
+    local perHour = RB.chargeCurrentMa() / (RB.capacityMah() * RB.LOSSES)
+    local added = math.min(health - charge, perHour * hours)
+    RB.setCharge(item, charge + added)
+    item:getModData().rbCycles = RB.getCycles(item) + added
+    return true
+end
+
+-- Hours a battery still needs in the charger (for the tooltip / menu).
+function RB.hoursToFull(item)
+    local missing = math.max(0, RB.getHealth(item) - RB.getCharge(item))
+    return missing * RB.capacityMah() * RB.LOSSES / RB.chargeCurrentMa()
+end
+
+-- Container rule for the charger: only our batteries, at most 4.
+function RB.AcceptItem(container, item)
+    if not RB.isBattery(item) then return false end
+    local items = container:getItems()
+    local n = 0
+    for i = 0, items:size() - 1 do
+        local it = items:get(i)
+        if it ~= item then n = n + 1 end
+    end
+    return n < RB.SLOTS
+end
+
+-- A new battery (loot or pack): no wear.
+function RB.newBattery()
+    return instanceItem(RB.BATTERY)
+end

@@ -1,0 +1,113 @@
+-- Rechargeable Batteries: open a pack of 4 / put 4 batteries back in a pack.
+-- complete() runs on the server in multiplayer (and locally in single player).
+require "TimedActions/ISBaseTimedAction"
+require "RechargeableBatteries"
+local RB = RechargeableBatteries
+
+local NEW_CHARGE = 0.7 -- low self-discharge Ni-MH come about 70% charged from the shop
+
+----------------------------------------------------------------------------- open a pack
+RBUnpackAction = ISBaseTimedAction:derive("RBUnpackAction")
+
+function RBUnpackAction:isValid()
+    return self.item ~= nil and self.character:getInventory():contains(self.item)
+end
+
+function RBUnpackAction:start()
+    self:setActionAnim("Loot")
+    self:setAnimVariable("LootPosition", "")
+end
+
+function RBUnpackAction:perform()
+    ISBaseTimedAction.perform(self)
+end
+
+function RBUnpackAction:complete()
+    local inv = self.character:getInventory()
+    if not inv:contains(self.item) then return false end
+    local saved = self.item:getModData().rbBatteries
+    inv:Remove(self.item)
+    sendRemoveItemFromContainer(inv, self.item)
+    for i = 1, RB.SLOTS do
+        local b = RB.newBattery()
+        local st = type(saved) == "table" and saved[i] or nil
+        if st then
+            b:getModData().rbCycles = tonumber(st.y) or 0
+            RB.setCharge(b, tonumber(st.c) or 0)
+        else
+            RB.setCharge(b, NEW_CHARGE)
+        end
+        inv:AddItem(b)
+        sendAddItemToContainer(inv, b)
+    end
+    return true
+end
+
+function RBUnpackAction:getDuration()
+    if self.character:isTimedActionInstant() then return 1 end
+    return 60
+end
+
+function RBUnpackAction:new(character, item)
+    local o = ISBaseTimedAction.new(self, character)
+    o.item = item
+    o.maxTime = o:getDuration()
+    return o
+end
+
+----------------------------------------------------------------------------- pack 4 batteries
+RBPackAction = ISBaseTimedAction:derive("RBPackAction")
+
+local function findBatteries(inv, first)
+    local list = { first }
+    local items = inv:getItems()
+    for i = 0, items:size() - 1 do
+        local it = items:get(i)
+        if #list >= RB.SLOTS then break end
+        if it ~= first and RB.isBattery(it) then table.insert(list, it) end
+    end
+    return list
+end
+
+function RBPackAction:isValid()
+    local inv = self.character:getInventory()
+    return self.item ~= nil and inv:contains(self.item) and #findBatteries(inv, self.item) >= RB.SLOTS
+end
+
+function RBPackAction:start()
+    self:setActionAnim("Loot")
+    self:setAnimVariable("LootPosition", "")
+end
+
+function RBPackAction:perform()
+    ISBaseTimedAction.perform(self)
+end
+
+function RBPackAction:complete()
+    local inv = self.character:getInventory()
+    local list = findBatteries(inv, self.item)
+    if #list < RB.SLOTS then return false end
+    local pack = instanceItem(RB.PACK)
+    local saved = {}
+    for i, b in ipairs(list) do
+        saved[i] = { c = RB.getCharge(b), y = RB.getCycles(b) }
+        inv:Remove(b)
+        sendRemoveItemFromContainer(inv, b)
+    end
+    pack:getModData().rbBatteries = saved
+    inv:AddItem(pack)
+    sendAddItemToContainer(inv, pack)
+    return true
+end
+
+function RBPackAction:getDuration()
+    if self.character:isTimedActionInstant() then return 1 end
+    return 80
+end
+
+function RBPackAction:new(character, item)
+    local o = ISBaseTimedAction.new(self, character)
+    o.item = item
+    o.maxTime = o:getDuration()
+    return o
+end

@@ -1,0 +1,13 @@
+{
+    "Sandbox_RechargeableBatteries": "Rechargeable Batteries",
+    "Sandbox_RechargeableBatteries_CapacityMah": "Battery capacity (mAh)",
+    "Sandbox_RechargeableBatteries_CapacityMah_tooltip": "Nominal capacity of a new Zombicell AA battery. With the charge current it sets how long a battery takes to charge.",
+    "Sandbox_RechargeableBatteries_ChargeCurrentMa": "Charge current per slot (mA)",
+    "Sandbox_RechargeableBatteries_ChargeCurrentMa_tooltip": "Current the charger gives each battery. 500 mA charges an empty 2000 mAh battery in about 4.8 in-game hours.",
+    "Sandbox_RechargeableBatteries_MaxCycles": "Charge cycles until worn out",
+    "Sandbox_RechargeableBatteries_MaxCycles_tooltip": "Full charge cycles after which a battery only holds its final capacity. Partial charges count as part of a cycle.",
+    "Sandbox_RechargeableBatteries_FinalCapacity": "Final capacity (%%)",
+    "Sandbox_RechargeableBatteries_FinalCapacity_tooltip": "Capacity left, as a percentage of a new battery, once all the cycles are used up.",
+    "Sandbox_RechargeableBatteries_LootRarity": "Loot multiplier",
+    "Sandbox_RechargeableBatteries_LootRarity_tooltip": "Multiplies how often batteries, packs and chargers spawn. 0 turns the loot off."
+}
