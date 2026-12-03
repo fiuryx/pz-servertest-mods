@@ -71,6 +71,43 @@ local function rememberHeadGear(action)
     maskPending = true
 end
 
+-- Wringing: the menu takes the garment off, wrings it and leaves it in the inventory. When the wring
+-- action is created the garment is still worn, so its ID is remembered; once the action queue has stayed
+-- empty for a moment, every remembered garment that is in the inventory and not worn is put on again.
+-- (Looked up by ID: in multiplayer the item object can be replaced when the server syncs the inventory.)
+local wrungState = {}
+local wrungPending = false
+
+local function rememberWrung(character, item)
+    if not character or not item or not character:isEquippedClothing(item) then return end
+    local n = character:getPlayerNum()
+    local st = wrungState[n]
+    if not st then st = { player = character, ids = {}, idle = 0 }; wrungState[n] = st end
+    st.ids[item:getID()] = true
+    st.idle = 0
+    wrungPending = true
+    print("[ReequipAfterActionsFix] wring: will wear again " .. tostring(item:getFullType()))
+end
+
+local function restoreWrung(player)
+    local n = player:getPlayerNum()
+    local st = wrungState[n]
+    if not st or st.player ~= player then return end
+    if queueLength(player) > 0 then st.idle = 0 return end
+    st.idle = st.idle + 1
+    if st.idle < 30 then return end
+    wrungState[n] = nil
+    wrungPending = hasEntries(wrungState)
+    local inv = player:getInventory()
+    for id in pairs(st.ids) do
+        local item = inv:getItemById(id)
+        if item and not player:isEquippedClothing(item) then
+            print("[ReequipAfterActionsFix] wring: wearing again " .. tostring(item:getFullType()))
+            ISInventoryPaneContextMenu.wearItem(item, n)
+        end
+    end
+end
+
 local function restoreHeadGear(player)
     local st = player and maskState[player:getPlayerNum()]
     if not st or st.player ~= player then return end
@@ -158,23 +195,11 @@ local function install()
     -- works whatever menu queued it (vanilla, CleanUI or other mods).
     if ISWringClothing and not ISWringClothing._RAAF then
         ISWringClothing._RAAF = true
-        local origNew, origPerform = ISWringClothing.new, ISWringClothing.perform
+        local origNew = ISWringClothing.new
         ISWringClothing.new = function(self, character, item)
             local o = origNew(self, character, item)
-            pcall(function()
-                if o and character and item and character:isEquippedClothing(item) then o.raafWasWorn = true end
-            end)
+            pcall(rememberWrung, character, item)
             return o
-        end
-        ISWringClothing.perform = function(self, ...)
-            local r = origPerform(self, ...)
-            pcall(function()
-                local p, item = self.character, self.item
-                if self.raafWasWorn and p and item and not p:isEquippedClothing(item) then
-                    ISTimedActionQueue.add(ISWearClothing:new(p, item))
-                end
-            end)
-            return r
         end
     end
     if ISWearClothing and not ISWearClothing._RAAF then
@@ -189,5 +214,7 @@ end
 
 Events.OnGameStart.Add(install)
 Events.OnPlayerUpdate.Add(function(player)
-    if maskPending and player and player:isLocalPlayer() then pcall(restoreHeadGear, player) end
+    if not player or not player:isLocalPlayer() then return end
+    if maskPending then pcall(restoreHeadGear, player) end
+    if wrungPending then pcall(restoreWrung, player) end
 end)
