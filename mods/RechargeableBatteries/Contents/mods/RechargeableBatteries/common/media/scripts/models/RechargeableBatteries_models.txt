@@ -1,0 +1,10 @@
+module Base
+{
+	/* PENDIENTE: comprobar la escala en 42.22 (el modelo está en centímetros). */
+	model RechargeableBatteryCharger_Ground
+	{
+		mesh = WorldItems/RechargeableBatteryCharger,
+		texture = WorldItems/RechargeableBatteryCharger,
+		scale = 0.01,
+	}
+}

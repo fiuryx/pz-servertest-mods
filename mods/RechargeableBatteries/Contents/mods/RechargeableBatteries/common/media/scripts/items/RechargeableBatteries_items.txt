@@ -30,6 +30,7 @@ module Base
 		Weight = 0.4,
 		Capacity = 1,
 		Icon = RechargeableBatteryCharger,
+		WorldStaticModel = RechargeableBatteryCharger_Ground,
 		AcceptItemFunction = RechargeableBatteries.AcceptItem,
 		DisplayName = Zombiecell Battery Charger (4 x AA),
 	}
