@@ -25,6 +25,7 @@
 --        (p. ej. tras morir): se comprueba y rehace el enganche del boton.
 -- v1.14: engranaje propio (en vez del check verde del juego) en los ingredientes de
 --        recetas favoritas, delante del marcapaginas "Ya lo tengo".
+-- v1.18: las pilas recargables (Zombiecell) muestran la carga en una barra que se encoge con el desgaste.
 -- v1.17: barra de estado en las piezas de vehiculo (ruedas, frenos, puertas, depositos...).
 -- Mod propio para el servidor de FiuRy. Solo dibuja: no cambia objetos ni guarda nada.
 -- Se engancha al final de renderdetails() de los dos modos de inventario de CleanUI
@@ -350,8 +351,18 @@ local function getBars(item, cfg)
         if f then table.insert(bars, f) end
     end
     if cfg.contents and not isClothing then
-        local fill = getContents(item)
-        if fill ~= nil then table.insert(bars, { fill, "fill" }) end
+        -- Pilas recargables (Zombiecell Rechargeable Batteries): la barra mide la capacidad que le queda
+        -- (se encoge con los ciclos) y se llena con la carga.
+        local RBm = rawget(_G, "RechargeableBatteries")
+        if RBm and RBm.isBattery and RBm.isBattery(item) then
+            local health = clamp(RBm.getHealth(item))
+            local charge = clamp(RBm.getCharge(item))
+            local ratio = health > 0 and clamp(charge / health) or 0
+            table.insert(bars, { ratio, "fill", { charge = charge, health = health }, health })
+        else
+            local fill = getContents(item)
+            if fill ~= nil then table.insert(bars, { fill, "fill" }) end
+        end
     end
     if cfg.bagItems then
         local bs = getBagSpace(item)
@@ -467,7 +478,20 @@ local function colorFor(r, kind)
 end
 
 -- Barra horizontal (se llena de izquierda a derecha) o vertical (de abajo arriba)
-local function drawBar(pane, x, y, w, h, r, kind, vertical)
+local function drawBar(pane, x, y, w, h, r, kind, vertical, maxLen)
+    if maxLen and maxLen < 1 then
+        -- barra que se encoge (p. ej. pila desgastada): el resto queda como un hueco tenue
+        local m = math.max(0, maxLen)
+        if vertical then
+            local nh = math.max(2, math.floor(h * m + 0.5))
+            pane:drawRect(x, y, w, h - nh, 0.25, 0.05, 0.05, 0.05)
+            y, h = y + (h - nh), nh
+        else
+            local nw = math.max(2, math.floor(w * m + 0.5))
+            pane:drawRect(x + nw, y, w - nw, h, 0.25, 0.05, 0.05, 0.05)
+            w = nw
+        end
+    end
     pane:drawRect(x, y, w, h, 0.75, 0.05, 0.05, 0.05)
     if kind == "rot" then r = 1 end   -- podrida: barra roja entera
     local cr, cg, cb = colorFor(r, kind)
@@ -609,7 +633,10 @@ local function tipLines(info)
         return lines
     end
     local label = getText(KIND_TEXT[kind] or "UI_EOC_Tip_Condition")
-    if kind == "cond" or kind == "head" or kind == "fill" then
+    if kind == "fill" and type(info.extra) == "table" and info.extra.health then
+        table.insert(lines, label .. ": " .. pctText(info.extra.charge * 100))
+        table.insert(lines, getText("UI_EOC_Tip_BatteryCapacity") .. ": " .. pctText(info.extra.health * 100))
+    elseif kind == "cond" or kind == "head" or kind == "fill" then
         table.insert(lines, label .. ": " .. pctText(info.ratio * 100))
     elseif kind == "fresh" or kind == "stale" or kind == "rot" or kind == "frozen" then
         table.insert(lines, label)
@@ -849,7 +876,7 @@ local function drawBars(pane, doDragged)
                             else
                                 bx, by, bw, bh, vert = x, y + iconSize - span + edge + off, iconSize, barH, false
                             end
-                            drawBar(pane, bx, by, bw, bh, bars[i][1], bars[i][2], vert)
+                            drawBar(pane, bx, by, bw, bh, bars[i][1], bars[i][2], vert, bars[i][4])
                             if probe then
                                 hit(bx, by, bw, bh, { kind = bars[i][2], ratio = bars[i][1], extra = bars[i][3], item = item, stack = stacked })
                             end

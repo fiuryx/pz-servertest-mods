@@ -46,6 +46,7 @@ description=[*]1.14: gear icon (instead of the game's green check) on items used
 description=[*]1.15: the capacity bar on the side container buttons went missing on bags equipped again (for example after dying, on the fanny pack or the key ring); the buttons are now checked and hooked again.
 description=[*]1.16: the capacity bar of the main inventory button always uses your carry weight (as the window title does); with a bag selected it used the bag's capacity and showed green even when you were overloaded.
 description=[*]1.17: condition bar on vehicle parts (tires, brakes, doors, windows, tanks, seats...), with its own option.
+description=[*]1.18: Zombiecell rechargeable batteries show their charge in a bar that shrinks as they wear out with charge cycles.
 description=[/list]
 tags=Build 42;Food;Interface;Multiplayer;Weapons
 visibility=public

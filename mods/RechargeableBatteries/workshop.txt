@@ -15,6 +15,7 @@ description=[*]Real charge times: missing charge (mAh) / charge current (mA), pl
 description=[*]They wear out: by default, after 50 full charge cycles they only hold 10%% of their capacity. Partial charges count as part of a cycle.
 description=[*]Found loose or in packs of 4. Open a pack or put 4 batteries back in a pack; the pack keeps their charge and wear.
 description=[*]Uncommon loot.
+description=[*]With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3842038747]Item Status CleanUI[/url] the icon shows the charge in a bar that gets shorter as the battery wears out.
 description=[/list]
 description=[b]Sandbox options[/b]: battery capacity, charge current, cycles until worn out, final capacity, loot multiplier.
 description=
