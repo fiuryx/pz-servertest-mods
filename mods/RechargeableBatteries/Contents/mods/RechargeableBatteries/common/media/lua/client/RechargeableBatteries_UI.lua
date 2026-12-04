@@ -214,7 +214,7 @@ local function onFillWorld(playerNum, context, worldobjects, test)
                 if wo and RB.isCharger(wo:getItem()) then
                     if test then return true end
                     local opt = context:addOption(getText("ContextMenu_RB_OpenCharger"), player, RBChargerWindow.open, wo)
-                    opt.iconTexture = getTexture("Item_RechargeableBatteryCharger")
+                    opt.iconTexture = RB.itemTexture(RB.CHARGER)
                     return
                 end
             end

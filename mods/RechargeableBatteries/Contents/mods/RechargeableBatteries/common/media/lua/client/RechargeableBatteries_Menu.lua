@@ -121,8 +121,8 @@ local function setIcons(context, tex, depth)
 end
 
 Events.OnGameStart.Add(function()
-    local tex = getTexture("Item_RechargeableBattery")
     Events.OnFillInventoryObjectContextMenu.Add(function(playerNum, context)
+        local tex = RB.itemTexture(RB.BATTERY)
         if tex then pcall(setIcons, context, tex, 0) end
     end)
 end)

@@ -17,10 +17,6 @@ local function hasPower(sq)
     return ok and r == true
 end
 
-local function syncWorldItem(obj)
-    if not isServer() then return end
-    pcall(function() obj:transmitCompleteItemToClients() end)
-end
 
 local function updateCharger(obj, sq, now)
     local charger = obj:getItem()
@@ -33,15 +29,13 @@ local function updateCharger(obj, sq, now)
     if hours <= 0 or not hasPower(sq) then return end
     local inv = charger:getItemContainer()
     if not inv then return end
-    local items, changed = inv:getItems(), false
+    local items = inv:getItems()
     for i = 0, items:size() - 1 do
         local b = items:get(i)
-        if RB.isBattery(b) and RB.chargeFor(b, hours) then
-            changed = true
-            if isServer() then pcall(sendItemStats, b) end
-        end
+        -- only the batteries' charge is sent to the clients (sending the whole charger again made
+        -- every client add a copy of it each time: "container already has id")
+        if RB.isBattery(b) and RB.chargeFor(b, hours) and isServer() then pcall(sendItemStats, b) end
     end
-    if changed then syncWorldItem(obj) end
 end
 
 local function scanAround(player, now, seen)

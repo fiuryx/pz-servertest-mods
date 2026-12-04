@@ -120,6 +120,22 @@ function RB.AcceptItem(container, item)
     return n < RB.SLOTS
 end
 
+-- Icon texture of one of our items, for menus. Mod item icons are not always found by their short
+-- name, so try the file path, the short name and the item script.
+local texCache = {}
+function RB.itemTexture(fullType)
+    if texCache[fullType] ~= nil then return texCache[fullType] or nil end
+    local tex
+    pcall(function()
+        local script = getScriptManager():FindItem(fullType)
+        local icon = script and script:getIcon() or fullType:gsub("^.*%.", "")
+        tex = getTexture("media/textures/Item_" .. icon .. ".png") or getTexture("Item_" .. icon)
+        if not tex and script and script.getNormalTexture then tex = script:getNormalTexture() end
+    end)
+    texCache[fullType] = tex or false
+    return tex
+end
+
 -- A new battery (loot or pack): no wear.
 function RB.newBattery()
     return instanceItem(RB.BATTERY)
