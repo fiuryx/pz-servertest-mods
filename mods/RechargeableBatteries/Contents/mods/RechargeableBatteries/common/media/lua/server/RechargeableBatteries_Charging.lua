@@ -36,7 +36,10 @@ local function updateCharger(obj, sq, now)
     local items, changed = inv:getItems(), false
     for i = 0, items:size() - 1 do
         local b = items:get(i)
-        if RB.isBattery(b) and RB.chargeFor(b, hours) then changed = true end
+        if RB.isBattery(b) and RB.chargeFor(b, hours) then
+            changed = true
+            if isServer() then pcall(sendItemStats, b) end
+        end
     end
     if changed then syncWorldItem(obj) end
 end

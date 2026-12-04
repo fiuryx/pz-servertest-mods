@@ -1,17 +1,21 @@
 -- Rechargeable Batteries: loot. Uncommon on purpose; LootRarity (sandbox) scales every chance.
--- PENDIENTE: confirm the list names in ProceduralDistributions of 42.22; missing lists are skipped.
+-- List names checked against ProceduralDistributions of 42.22; a missing list is skipped.
 require "Items/ProceduralDistributions"
 require "RechargeableBatteries"
 local RB = RechargeableBatteries
 
 local LOOT = {
-    -- list name                 battery  pack  charger
+    -- list name (42.22, where Base.Battery / BatteryBox spawn)   battery  pack  charger
     { "ElectronicStoreMisc",       1.0,   0.6,  0.4 },
     { "StoreShelfElectronics",     1.0,   0.6,  0.3 },
-    { "CrateElectronics",          0.6,   0.4,  0.2 },
-    { "GarageTools",               0.2,   0.1,  0.1 },
-    { "DrawerElectronics",         0.3,   0.1,  0.05 },
-    { "BedroomDresser",            0.1,   0.0,  0.0 },
+    { "GigamartHouseElectronics",  0.8,   0.5,  0.3 },
+    { "CrateBatteries",            1.0,   0.8,  0.2 },
+    { "ArmyStorageElectronics",    0.6,   0.3,  0.2 },
+    { "RadioFactoryComponents",    0.4,   0.3,  0.2 },
+    { "ScienceMisc",               0.4,   0.2,  0.1 },
+    { "ToolStoreMisc",             0.3,   0.2,  0.1 },
+    { "GarageMechanics",           0.2,   0.1,  0.05 },
+    { "MechanicShelfElectric",     0.3,   0.1,  0.1 },
     { "KitchenRandom",             0.1,   0.05, 0.0 },
 }
 

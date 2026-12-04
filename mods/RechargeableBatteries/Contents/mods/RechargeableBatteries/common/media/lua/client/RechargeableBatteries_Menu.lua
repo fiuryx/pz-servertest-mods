@@ -67,3 +67,15 @@ local function onFill(playerNum, context, items)
 end
 
 Events.OnFillInventoryObjectContextMenu.Add(onFill)
+
+-- Radios, walkie-talkies and TVs: the battery slot of the device window only accepts Base.Battery.
+local function patchRadioWindow()
+    if not RWMPower or RWMPower._RB then return end
+    RWMPower._RB = true
+    local origVerify = RWMPower.verifyItem
+    RWMPower.verifyItem = function(self, item)
+        if RB.isBattery(item) then return true end
+        return origVerify(self, item)
+    end
+end
+Events.OnGameStart.Add(patchRadioWindow)

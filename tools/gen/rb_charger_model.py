@@ -62,12 +62,20 @@ for vs,n,us in faces:
     b=len(verts); verts+=vs; norms+=[n]*4; uvs+=us
     tris.append((b,b+1,b+2)); tris.append((b,b+2,b+3))
 def fl(v): return ";".join("%.6f"%c for c in v)+";"
-out=["xof 0303txt 0032","","Mesh RechargeableBatteryCharger {", f" {len(verts)};"]
-out.append(",\n".join(" "+fl(v) for v in verts)+";")
+def flm(v): return ";".join("%.6f"%(c/100.0) for c in v)+";"  # cm -> metres (vanilla .X items are in metres, scale 1.0)
+out=["xof 0303txt 0032","","Frame RechargeableBatteryCharger {"," FrameTransformMatrix {","  1.000000,0.000000,0.000000,0.000000,0.000000,1.000000,0.000000,0.000000,0.000000,0.000000,1.000000,0.000000,0.000000,0.000000,0.000000,1.000000;;"," }","Mesh RechargeableBatteryCharger {", f" {len(verts)};"]
+out.append(",\n".join(" "+flm(v) for v in verts)+";")
 out.append(f" {len(tris)};"); out.append(",\n".join(" 3;%d,%d,%d;"%t for t in tris)+";")
 out+=[" MeshNormals {", f"  {len(norms)};", ",\n".join("  "+fl(n) for n in norms)+";", f"  {len(tris)};", ",\n".join("  3;%d,%d,%d;"%t for t in tris)+";"," }"]
 out+=[" MeshTextureCoords {", f"  {len(uvs)};", ",\n".join("  %.6f;%.6f;"%u for u in uvs)+";"," }"]
 out+=[" MeshMaterialList {","  1;",f"  {len(tris)};",",\n".join("  0" for _ in tris)+";",
       "  Material {","   1.000000;1.000000;1.000000;1.000000;;","   0.000000;","   0.000000;0.000000;0.000000;;","   0.000000;0.000000;0.000000;;",
-      '   TextureFilename { "RechargeableBatteryCharger.png"; }',"  }"," }","}"]
-open(M+'models_X/WorldItems/RechargeableBatteryCharger.X','w').write("\n".join(out)+"\n")
+      '   TextureFilename { "RechargeableBatteryCharger.png"; }',"  }"," }","}","}"]
+# same header (templates) as the vanilla .X items
+try:
+    hdr=open('/home/claude/pzrepo/tools/gen/x_templates.txt').read()
+except Exception:
+    hdr=None
+txt="\n".join(out)+"\n"
+if hdr: txt=txt.replace("xof 0303txt 0032\n\n",hdr,1)
+open(M+'models_X/WorldItems/RechargeableBatteryCharger.X','w').write(txt)

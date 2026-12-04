@@ -58,7 +58,7 @@ end
 
 function RB.setCharge(item, v)
     v = math.max(0, math.min(1, v))
-    if item.setCurrentUsesFloat then item:setCurrentUsesFloat(v) else item:setUsedDelta(v) end
+    item:setUsedDelta(v) -- as vanilla (ClientCommands.lua): setUsedDelta + sendItemStats on the server
 end
 
 -- Charges `item` for `hours` of game time. Returns true if something changed.

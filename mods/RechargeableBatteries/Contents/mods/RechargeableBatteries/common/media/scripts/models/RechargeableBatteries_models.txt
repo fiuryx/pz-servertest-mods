@@ -1,10 +1,10 @@
 module Base
 {
-	/* PENDIENTE: comprobar la escala en 42.22 (el modelo está en centímetros). */
+	/* Model in metres like the vanilla .X items (scale 1.0). */
 	model RechargeableBatteryCharger_Ground
 	{
 		mesh = WorldItems/RechargeableBatteryCharger,
 		texture = WorldItems/RechargeableBatteryCharger,
-		scale = 0.01,
+		scale = 1.0,
 	}
 }

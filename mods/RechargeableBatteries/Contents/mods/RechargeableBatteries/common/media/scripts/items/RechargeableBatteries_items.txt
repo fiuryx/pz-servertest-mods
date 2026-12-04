@@ -1,15 +1,18 @@
 module Base
 {
-	/* PENDIENTE DE REVISAR con los scripts de 42.22 (Base.Battery): ItemType, Tags y campos de drainable. */
+	/* Same fields as Base.Battery in 42.22 (drainable.txt), with our icon. */
 	item RechargeableBattery
 	{
 		DisplayCategory = Electronics,
 		ItemType = base:drainable,
 		Weight = 0.03,
 		Icon = RechargeableBattery,
-		UseDelta = 0.00001,
-		UseWhileEquipped = FALSE,
-		cantBeConsolided = TRUE,
+		MetalValue = 1.0,
+		UseDelta = 0.007,
+		UseWhileEquipped = false,
+		cantBeConsolided = true,
+		WorldStaticModel = Battery,
+		Tags = base:hasmetal,
 		DisplayName = Zombiecell Rechargeable Battery,
 	}
 
@@ -35,19 +38,37 @@ module Base
 		DisplayName = Zombiecell Battery Charger (4 x AA),
 	}
 
-	/* PENDIENTE: nombres de tags de herramientas y de las piezas en 42.22. */
-	craftRecipe MakeRechargeableBatteryCharger
+	/* Tags and items checked against 42.22 (recipes use tags[base:screwdriver] / tags[base:pliers]). */
+	craftRecipe InsertRechargeableBattery
 	{
-		timedAction = Making,
-		Time = 400,
+		timedAction = MakingElectrical,
+		time = 30,
+		OnCreate = RecipeCodeOnCreate.torchBatteryInsert,
+		Tags = InHandCraft;CanBeDoneInDark;CanBeDoneWhileWalking,
 		category = Electrical,
-		SkillRequired = Electricity:2,
-		xpAward = Electricity:20,
 		inputs
 		{
-			item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
-			item 1 tags[base:pliers] mode:keep flags[MayDegradeLight],
-			item 3 [Base.ElectronicsScrap],
+			item 1 tags[base:flashlight;base:usesbattery] flags[IsEmpty;AllowFavorite;ItemCount] mode:keep,
+			item 1 [Base.RechargeableBattery] flags[ItemCount] mode:destroy,
+		}
+		outputs
+		{
+		}
+	}
+
+	craftRecipe MakeRechargeableBatteryCharger
+	{
+		timedAction = MakingElectrical,
+		time = 300,
+		SkillRequired = Electricity:2,
+		Tags = AnySurfaceCraft,
+		category = Electrical,
+		xpAward = Electricity:15,
+		inputs
+		{
+			item 1 tags[base:screwdriver] mode:keep flags[Prop1],
+			item 1 tags[base:pliers] mode:keep flags[MayDegradeVeryLight],
+			item 3 [Base.ElectronicsScrap] flags[NoBrokenItems],
 			item 2 [Base.ElectricWire],
 		}
 		outputs

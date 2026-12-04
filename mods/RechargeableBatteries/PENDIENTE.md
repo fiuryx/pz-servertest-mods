@@ -1,22 +1,17 @@
-# Pendiente de revisar con el PC (archivos de 42.22)
+# Revisado con los archivos de 42.22
 
-Borrador escrito sin el juego delante. Antes de subirlo:
+Hecho:
+- Objetos con los mismos campos que `Base.Battery` (drainable, MetalValue, tags, modelo de suelo de la pila).
+- Linternas: receta propia "Poner pila recargable" (como la vanilla InsertBattery, con su OnCreate). La receta
+  vanilla "Quitar pila" devuelve la recargable con su carga y desgaste (se vigila ISHandcraftAction.performRecipe).
+- Radios, walkie-talkies y TV: ISDeviceBatteryAction (la ranura de pila de la ventana del aparato acepta la recargable;
+  al sacarla vuelve la recargable).
+- Receta del cargador con tags[base:screwdriver] / tags[base:pliers], ElectronicsScrap y ElectricWire.
+- Botín en las listas de 42.22 donde salen pilas (tiendas de electrónica, cajas de pilas, almacenes...).
+- Modelo 3D del cargador en metros (como los .X vanilla), escala 1.0.
 
-1. **Compatibilidad con los aparatos que usan pilas** (linternas, radios, walkie-talkies, mandos, etc.).
-   - Ver cómo 42.22 pone y quita la pila de cada aparato (recetas `craftRecipe`, menús Lua, `DeviceData` en Java).
-   - Opción "Poner pila" con la recargable.
-   - Al sacarla, devolver la recargable (con su carga y desgaste) y no una `Base.Battery`: apuntar en el aparato
-     (modData) que lleva una recargable y sustituir el objeto que crea el juego.
-2. **Scripts**: `ItemType`, campos de drainable y tags de `Base.Battery` en 42.22; tags de destornillador y alicates
-   y nombres de `ElectronicsScrap` / `ElectricWire` en la receta.
-3. **Botín**: nombres de las listas de `ProceduralDistributions`; comprobar que `SandboxVars` ya está cargado en
-   `OnPreDistributionMerge` (si no, aplicar el multiplicador de otra forma).
-4. **Carga en MP**: que `IsoWorldInventoryObject:transmitCompleteItemToClients()` exista en 42.22 y actualice las
-   pilas dentro del cargador para los clientes; `haveElectricity()` / red eléctrica.
-5. **Contenedor del cargador**: `AcceptItemFunction` y que el cargador se pueda dejar encima de muebles.
-6. Probar en una partida: cargar, sacar una pila llena, desgaste a los 50 ciclos, abrir y cerrar paquetes.
-7. **Modelo 3D del cargador en el suelo** (`models_X/WorldItems/RechargeableBatteryCharger.X` + textura): comprobar que
-   carga en 42.22, la escala (`scale = 0.01`, el modelo mide 14 x 10 x 3,5 cm) y la orientación de la textura.
-8. **Ventana del cargador** (`RechargeableBatteries_UI.lua`): probar la opción "Abrir cargador AA" al hacer clic
-   derecho sobre el cargador colocado, que las pilas se metan/saquen con `ISInventoryTransferAction` en MP y que la
-   pantalla se actualice cuando el servidor carga las pilas.
+Probar en partida:
+1. Poner/quitar la recargable en una linterna y en una radio (que vuelva la recargable, no una pila normal).
+2. Cargador en el suelo y encima de un mueble: modelo, ventana "Abrir cargador AA", carga con luz/generador.
+3. Desgaste (poner MaxCycles bajo en sandbox para probar rápido), paquetes, botín.
+4. Multijugador: que la carga se vea en otros clientes.

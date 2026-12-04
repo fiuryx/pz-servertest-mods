@@ -7929,5 +7929,7 @@
     "70gmAbodyMakeFrontWindshield": "Fabricar parabrisas GM A-body (1970)",
     "70gmAbodyMakeFrontSideWindow": "Fabricar ventanilla lateral delantera GM A-body (1970)",
     "70gmAbodyMakeRearSideWindow": "Fabricar ventanilla lateral trasera GM A-body (1970)",
-    "70gmAbodyMakeRearWindshield": "Fabricar luneta trasera GM A-body (1970)"
+    "70gmAbodyMakeRearWindshield": "Fabricar luneta trasera GM A-body (1970)",
+    "InsertRechargeableBattery": "Poner pila recargable",
+    "MakeRechargeableBatteryCharger": "Fabricar cargador de pilas"
 }
