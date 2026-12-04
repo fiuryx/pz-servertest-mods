@@ -35,8 +35,8 @@ Cada carpeta de `mods/` es una carpeta de subida al Workshop tal cual (`workshop
 | ServerTranslationsFix | Server Translations Fix (B42) (retirado: unificado en Server Item Name Fix 1.2) | ServerTranslationsFix | [3846021510](https://steamcommunity.com/sharedfiles/filedetails/?id=3846021510) |
 | ManageContainersWidthFix | Manage Containers - Wider Category List (B42) | ManageContainersWidthFix | [3846166847](https://steamcommunity.com/sharedfiles/filedetails/?id=3846166847) |
 | ZombieCorpseLootFix | Zombie Corpse Loot Fix (B42) | ZombieCorpseLootFix | [3846328367](https://steamcommunity.com/sharedfiles/filedetails/?id=3846328367) |
-| CookAndSortRange | AutoCook & Manage Containers - Range (B42) (retirado: dividido en AutoCook - Range & Extras y Manage Containers - Range) | CookAndSortRange | [3846802651](https://steamcommunity.com/sharedfiles/filedetails/?id=3846802651) |
-| AutoCookRange | AutoCook - Range & Extras (B42) | AutoCookRange | (pendiente) |
+| CookAndSortRange | AutoCook & Manage Containers - Range (B42) (retirado: su página de Workshop pasa a ser AutoCook - Range & Extras; Manage Containers - Range es un mod nuevo) | CookAndSortRange | [3846802651](https://steamcommunity.com/sharedfiles/filedetails/?id=3846802651) |
+| AutoCookRange | AutoCook - Range & Extras (B42) (usa la página de Workshop del antiguo AutoCook & Manage Containers - Range) | AutoCookRange | [3846802651](https://steamcommunity.com/sharedfiles/filedetails/?id=3846802651) |
 | ManageContainersRange | Manage Containers - Range (B42) | ManageContainersRange | (pendiente) |
 | DebugMenuMPFixes | Debug Menu - B42 MP Fixes (usa la página de Workshop del antiguo MP Role Fix) | DebugMenuMPFixes | [3844446161](https://steamcommunity.com/sharedfiles/filedetails/?id=3844446161) |
 | DebugMenuRemoveBrushFix | Debug Menu - Remove Brush Fix (B42.22) (retirado: unificado en Debug Menu - B42 MP Fixes) | DebugMenuRemoveBrushFix | [3849195190](https://steamcommunity.com/sharedfiles/filedetails/?id=3849195190) |

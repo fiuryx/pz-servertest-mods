@@ -1,4 +1,5 @@
 version=1
+id=3846802651
 title=AutoCook - Range & Extras (B42)
 description=[h1]AutoCook - Range & Extras (B42)[/h1]
 description=Patch for [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3388721641]AutoCook[/url]. It only used the containers next to you; now it uses every container within a radius (8 tiles by default, same floor) and the character walks to each one. Plus a few extras.
@@ -14,11 +15,11 @@ description=
 description=[b]Sandbox options[/b]: radius (1 to 20 tiles), filling the pot with water, cooking in the oven/microwave.
 description=
 description=Requires AutoCook. Multiplayer safe: the server sets the timer and starts the oven. For Manage Containers there is a separate mod: [i]Manage Containers - Range (B42)[/i].
-description=Replaces the AutoCook part of [i]AutoCook & Manage Containers - Range[/i]: do not use both.
+description=[b]Note:[/b] this page was [i]AutoCook & Manage Containers - Range[/i]. The Manage Containers part is now its own mod, [i]Manage Containers - Range (B42)[/i]: subscribe to it if you used that part. The mod ID changed from CookAndSortRange to [b]AutoCookRange[/b]; servers have to update their Mods= line.
 description=
 description=[b]Changelog[/b]
 description=[list]
-description=[*]1: first version, split from AutoCook & Manage Containers - Range 1.6.1 (same features).
+description=[*]2: AutoCook part only (same features as 1.6.1); Manage Containers moved to its own mod.
 description=[/list]
 tags=Build 42;Multiplayer;Food;Misc
 visibility=public
