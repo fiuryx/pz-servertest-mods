@@ -1,7 +1,0 @@
-name=Debug Menu - Remove Brush Fix (B42.22)
-id=DebugMenuRemoveBrushFix
-require=\QNWDebugMenuB42
-loadModAfter=\QNWDebugMenuB42
-description=Fixes the Debug Menu remove brush in Build 42.22 ("Object tried to call nil in removeEffect"): it removes objects, items and corpses again.
-poster=poster.png
-versionMin=42.0
