@@ -22,6 +22,7 @@ module Base
 		ItemType = base:normal,
 		Weight = 0.15,
 		Icon = RechargeableBatteryPack,
+		WorldStaticModel = RechargeableBatteryPack_Ground,
 		DisplayName = Zombiecell Rechargeable Batteries (Pack of 4),
 	}
 
@@ -32,6 +33,7 @@ module Base
 		ItemType = base:normal,
 		Weight = 2.4,
 		Icon = RechargeableBatteryCarton,
+		WorldStaticModel = RechargeableBatteryCarton_Ground,
 		DisplayName = Zombiecell Rechargeable Batteries (Carton of 15 Packs),
 	}
 

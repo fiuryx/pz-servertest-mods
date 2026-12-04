@@ -7,4 +7,18 @@ module Base
 		texture = WorldItems/RechargeableBatteryCharger,
 		scale = 1.0,
 	}
+
+	model RechargeableBatteryPack_Ground
+	{
+		mesh = WorldItems/RechargeableBatteryPack,
+		texture = WorldItems/RechargeableBatteryPack,
+		scale = 1.0,
+	}
+
+	model RechargeableBatteryCarton_Ground
+	{
+		mesh = WorldItems/RechargeableBatteryCarton,
+		texture = WorldItems/RechargeableBatteryCarton,
+		scale = 1.0,
+	}
 }
