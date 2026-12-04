@@ -53,13 +53,37 @@ function RB.getHealth(item)
     return 1 - (1 - RB.finalCapacity()) * f
 end
 
-function RB.getCharge(item)
+-- The game keeps a drainable's charge in whole "uses" (UseDelta 0.007 = 142 uses): setUsedDelta rounds
+-- it down, so a full battery reads 0.994 and small charge steps would be lost. We keep the exact value
+-- in modData (rbExact) and use it while it matches the game's value to within one use; if the battery
+-- was used in a device since, the game's value wins. Within one use of the target counts as full.
+function RB.useDelta(item)
+    local ok, d = pcall(function() return item:getUseDelta() end)
+    d = ok and tonumber(d) or nil
+    if not d or d <= 0 then d = 0.007 end
+    return d
+end
+
+local function rawCharge(item)
     if item.getCurrentUsesFloat then return item:getCurrentUsesFloat() end
     return item:getUsedDelta()
 end
 
+function RB.getCharge(item)
+    local raw = rawCharge(item)
+    local ud = RB.useDelta(item)
+    local exact = tonumber(item:getModData().rbExact)
+    local v = raw
+    if exact and math.abs(exact - raw) <= ud + 0.0001 then v = exact end
+    -- within one use of the battery's capacity: full (also on clients without rbExact)
+    local health = RB.getHealth(item)
+    if v < health and v >= health - ud then v = health end
+    return math.max(0, math.min(1, v))
+end
+
 function RB.setCharge(item, v)
     v = math.max(0, math.min(1, v))
+    item:getModData().rbExact = v
     item:setUsedDelta(v) -- as vanilla (ClientCommands.lua): setUsedDelta + sendItemStats on the server
 end
 
