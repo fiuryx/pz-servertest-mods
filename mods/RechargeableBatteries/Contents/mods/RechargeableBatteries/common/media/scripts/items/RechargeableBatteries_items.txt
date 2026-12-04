@@ -25,6 +25,16 @@ module Base
 		DisplayName = Zombiecell Rechargeable Batteries (Pack of 4),
 	}
 
+	/* Carton with 15 packs of 4 (60 batteries). */
+	item RechargeableBatteryCarton
+	{
+		DisplayCategory = Electronics,
+		ItemType = base:normal,
+		Weight = 2.4,
+		Icon = RechargeableBatteryCarton,
+		DisplayName = Zombiecell Rechargeable Batteries (Carton of 15 Packs),
+	}
+
 	/* Cargador: contenedor de 4 ranuras; se deja en el suelo o encima de un mueble y carga si hay luz. */
 	item RechargeableBatteryCharger
 	{

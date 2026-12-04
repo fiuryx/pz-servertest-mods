@@ -16,6 +16,8 @@ RB.BATTERY = "Base.RechargeableBattery"
 RB.TYPES = { [RB.BATTERY] = true }
 RB.CHARGER = "Base.RechargeableBatteryCharger"
 RB.PACK = "Base.RechargeableBatteryPack"
+RB.CARTON = "Base.RechargeableBatteryCarton"
+RB.CARTON_PACKS = 15 -- packs of 4 in a carton
 RB.SLOTS = 4
 RB.LOSSES = 1.2 -- Ni-MH: ~20% more charge than the capacity has to go in
 

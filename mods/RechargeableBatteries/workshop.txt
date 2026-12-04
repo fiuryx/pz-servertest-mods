@@ -19,6 +19,7 @@ description=[list]
 description=[*]Real charge times: missing charge (mAh) / charge current (mA), plus charging losses. An empty 2000 mAh battery at 500 mA takes about 4.8 in-game hours; a half-full one takes half.
 description=[*]They wear out: by default, after 50 full charge cycles they only hold 10%% of their capacity. Partial charges count as part of a cycle.
 description=[*]Found loose or in packs of 4. Open a pack or put 4 batteries back in a pack; the pack keeps their charge and wear.
+description=[*]Cartons of 15 packs (60 batteries): open a carton to get its 15 packs, or put 15 packs back in a carton; it keeps every pack as it was.
 description=[*]Uncommon loot.
 description=[*]With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3842038747]Item Status CleanUI[/url] the icon shows the charge in a bar that gets shorter as the battery wears out.
 description=[/list]

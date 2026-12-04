@@ -30,11 +30,22 @@ local function onFill(playerNum, context, items)
     local actual = ISInventoryPane.getActualItems(items)
     local inv = player:getInventory()
     for _, item in ipairs(actual) do
-        if item:getFullType() == RB.PACK then
+        if item:getFullType() == RB.CARTON then
+            context:addOption(getText("ContextMenu_RB_OpenCarton"), item, function(it)
+                ISInventoryPaneContextMenu.transferIfNeeded(player, it)
+                ISTimedActionQueue.add(RBUnpackCartonAction:new(player, it))
+            end)
+            break
+        elseif item:getFullType() == RB.PACK then
             context:addOption(getText("ContextMenu_RB_OpenPack"), item, function(it)
                 ISInventoryPaneContextMenu.transferIfNeeded(player, it)
                 ISTimedActionQueue.add(RBUnpackAction:new(player, it))
             end)
+            if inv:contains(item) and #RB.findPacks(inv, item) >= RB.CARTON_PACKS then
+                context:addOption(getText("ContextMenu_RB_MakeCarton", RB.CARTON_PACKS), item, function(it)
+                    ISTimedActionQueue.add(RBPackCartonAction:new(player, it))
+                end)
+            end
             break
         elseif RB.isBattery(item) then
             info(context, getText("ContextMenu_RB_BatteryInfo", pct(RB.getCharge(item)), pct(RB.getHealth(item)),

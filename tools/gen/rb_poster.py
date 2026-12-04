@@ -44,7 +44,7 @@ src=open('/home/claude/pzrepo/tools/gen/rb_charger_ui.py').read().split("# big U
 ns={}; exec(src,ns)
 cimg=Image.new('RGBA',(360*S,252*S),(0,0,0,0)); ns['draw'](ImageDraw.Draw(cimg),S,0,0,360,252,fill=(0.62,1.0,None,0.35),text=True)
 im.paste(cimg,(int(630*S),int(110*S)),cimg)
-for j,t in enumerate(["Rechargeable AA","4-slot charger","Real charge times","Wear with cycles","Packs of 4"]):
+for j,t in enumerate(["Rechargeable AA","4-slot charger","Real charge times","Wear with cycles","Packs of 4","Cartons of 60"]):
     T(645,440+j*62,"+ "+t,32,(240,240,232))
 d.rectangle(R([0,900,1024,1024]),fill=(240,170,30))
 T(512,962,"RECHARGEABLE BATTERIES",54,(30,30,25),"mm")

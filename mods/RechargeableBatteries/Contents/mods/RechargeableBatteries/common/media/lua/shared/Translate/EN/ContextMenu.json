@@ -5,5 +5,7 @@
     "ContextMenu_RB_ChargerSlots": "Charger: %1 of %2 slots in use",
     "ContextMenu_RB_SlotFull": "Slot %1: full (%2%%)",
     "ContextMenu_RB_SlotCharging": "Slot %1: %2%% - %3 h left",
-    "ContextMenu_RB_OpenCharger": "Open AA charger"
+    "ContextMenu_RB_OpenCharger": "Open AA charger",
+    "ContextMenu_RB_OpenCarton": "Open carton",
+    "ContextMenu_RB_MakeCarton": "Put %1 packs in a carton"
 }

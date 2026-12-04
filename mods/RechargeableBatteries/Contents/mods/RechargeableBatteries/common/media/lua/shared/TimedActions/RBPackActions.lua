@@ -111,3 +111,108 @@ function RBPackAction:new(character, item)
     o.maxTime = o:getDuration()
     return o
 end
+
+----------------------------------------------------------------------------- open a carton (15 packs)
+-- The carton keeps each pack's saved batteries in modData.rbPacks: a table (the pack's rbBatteries)
+-- or 0 for a new pack that was never opened.
+RBUnpackCartonAction = ISBaseTimedAction:derive("RBUnpackCartonAction")
+
+function RBUnpackCartonAction:isValid()
+    return self.item ~= nil and self.character:getInventory():contains(self.item)
+end
+
+function RBUnpackCartonAction:start()
+    self:setActionAnim("Loot")
+    self:setAnimVariable("LootPosition", "")
+end
+
+function RBUnpackCartonAction:perform()
+    ISBaseTimedAction.perform(self)
+end
+
+function RBUnpackCartonAction:complete()
+    local inv = self.character:getInventory()
+    if not inv:contains(self.item) then return false end
+    local saved = self.item:getModData().rbPacks
+    inv:Remove(self.item)
+    sendRemoveItemFromContainer(inv, self.item)
+    for i = 1, RB.CARTON_PACKS do
+        local pack = instanceItem(RB.PACK)
+        local st = type(saved) == "table" and saved[i] or nil
+        if type(st) == "table" then pack:getModData().rbBatteries = st end
+        inv:AddItem(pack)
+        sendAddItemToContainer(inv, pack)
+    end
+    return true
+end
+
+function RBUnpackCartonAction:getDuration()
+    if self.character:isTimedActionInstant() then return 1 end
+    return 120
+end
+
+function RBUnpackCartonAction:new(character, item)
+    local o = ISBaseTimedAction.new(self, character)
+    o.item = item
+    o.maxTime = o:getDuration()
+    return o
+end
+
+----------------------------------------------------------------------------- put 15 packs in a carton
+RBPackCartonAction = ISBaseTimedAction:derive("RBPackCartonAction")
+
+local function findPacks(inv, first)
+    local list = { first }
+    local items = inv:getItems()
+    for i = 0, items:size() - 1 do
+        local it = items:get(i)
+        if #list >= RB.CARTON_PACKS then break end
+        if it ~= first and it:getFullType() == RB.PACK then table.insert(list, it) end
+    end
+    return list
+end
+RB.findPacks = findPacks
+
+function RBPackCartonAction:isValid()
+    local inv = self.character:getInventory()
+    return self.item ~= nil and inv:contains(self.item) and #findPacks(inv, self.item) >= RB.CARTON_PACKS
+end
+
+function RBPackCartonAction:start()
+    self:setActionAnim("Loot")
+    self:setAnimVariable("LootPosition", "")
+end
+
+function RBPackCartonAction:perform()
+    ISBaseTimedAction.perform(self)
+end
+
+function RBPackCartonAction:complete()
+    local inv = self.character:getInventory()
+    local list = findPacks(inv, self.item)
+    if #list < RB.CARTON_PACKS then return false end
+    local carton = instanceItem(RB.CARTON)
+    local saved = {}
+    for i, p in ipairs(list) do
+        local st = p:getModData().rbBatteries
+        saved[i] = type(st) == "table" and st or 0
+        inv:Remove(p)
+        sendRemoveItemFromContainer(inv, p)
+    end
+    carton:getModData().rbPacks = saved
+    inv:AddItem(carton)
+    sendAddItemToContainer(inv, carton)
+    return true
+end
+
+function RBPackCartonAction:getDuration()
+    if self.character:isTimedActionInstant() then return 1 end
+    return 150
+end
+
+function RBPackCartonAction:new(character, item)
+    local o = ISBaseTimedAction.new(self, character)
+    o.item = item
+    o.maxTime = o:getDuration()
+    return o
+end

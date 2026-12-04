@@ -5,5 +5,7 @@
     "ContextMenu_RB_ChargerSlots": "Cargador: %1 de %2 ranuras ocupadas",
     "ContextMenu_RB_SlotFull": "Ranura %1: llena (%2%%)",
     "ContextMenu_RB_SlotCharging": "Ranura %1: %2%% - faltan %3 h",
-    "ContextMenu_RB_OpenCharger": "Abrir cargador AA"
+    "ContextMenu_RB_OpenCharger": "Abrir cargador AA",
+    "ContextMenu_RB_OpenCarton": "Abrir caja",
+    "ContextMenu_RB_MakeCarton": "Meter %1 paquetes en una caja"
 }

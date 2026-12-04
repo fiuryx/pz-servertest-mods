@@ -5,12 +5,12 @@ require "RechargeableBatteries"
 local RB = RechargeableBatteries
 
 local LOOT = {
-    -- list name (42.22, where Base.Battery / BatteryBox spawn)   battery  pack  charger
-    { "ElectronicStoreMisc",       1.0,   0.6,  0.4 },
-    { "StoreShelfElectronics",     1.0,   0.6,  0.3 },
-    { "GigamartHouseElectronics",  0.8,   0.5,  0.3 },
-    { "CrateBatteries",            1.0,   0.8,  0.2 },
-    { "ArmyStorageElectronics",    0.6,   0.3,  0.2 },
+    -- list name (42.22, where Base.Battery / BatteryBox spawn)   battery  pack  charger  carton
+    { "ElectronicStoreMisc",       1.0,   0.6,  0.4,  0.05 },
+    { "StoreShelfElectronics",     1.0,   0.6,  0.3,  0.03 },
+    { "GigamartHouseElectronics",  0.8,   0.5,  0.3,  0.03 },
+    { "CrateBatteries",            1.0,   0.8,  0.2,  0.15 },
+    { "ArmyStorageElectronics",    0.6,   0.3,  0.2,  0.10 },
     { "RadioFactoryComponents",    0.4,   0.3,  0.2 },
     { "ScienceMisc",               0.4,   0.2,  0.1 },
     { "ToolStoreMisc",             0.3,   0.2,  0.1 },
@@ -35,6 +35,7 @@ local function apply()
             add(list, RB.BATTERY, row[2] * r)
             add(list, RB.PACK, row[3] * r)
             add(list, RB.CHARGER, row[4] * r)
+            add(list, RB.CARTON, (row[5] or 0) * r)
         end
     end
 end

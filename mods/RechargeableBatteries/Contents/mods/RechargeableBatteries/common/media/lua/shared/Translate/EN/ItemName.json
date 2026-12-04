@@ -1,5 +1,6 @@
 {
     "Base.RechargeableBattery": "Zombiecell Rechargeable Battery",
     "Base.RechargeableBatteryPack": "Zombiecell Rechargeable Batteries (Pack of 4)",
-    "Base.RechargeableBatteryCharger": "Zombiecell Battery Charger (4 x AA)"
+    "Base.RechargeableBatteryCharger": "Zombiecell Battery Charger (4 x AA)",
+    "Base.RechargeableBatteryCarton": "Zombiecell Rechargeable Batteries (Carton of 15 Packs)"
 }
