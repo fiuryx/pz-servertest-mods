@@ -66,45 +66,70 @@ local function inputItems(action)
     return list
 end
 
+local function split(list)
+    local battery, holders = nil, {}
+    for _, it in ipairs(list) do
+        if RB.isBattery(it) then battery = it else table.insert(holders, it) end
+    end
+    return battery, holders
+end
+
+local function findSaved(holders)
+    for _, it in ipairs(holders) do
+        local st = it:getModData().rbBattery
+        if type(st) == "table" then return { item = it, state = st } end
+    end
+    return nil
+end
+
+local function createdBattery(action)
+    local found
+    pcall(function()
+        local out = ArrayList.new()
+        action.logic:getCreatedOutputItems(out)
+        for i = 0, out:size() - 1 do
+            local it = out:get(i)
+            if it:getFullType() == "Base.Battery" then found = it break end
+        end
+    end)
+    return found
+end
+
 local function installHandcraft()
     if not ISHandcraftAction or ISHandcraftAction._RB then return end
     ISHandcraftAction._RB = true
     local orig = ISHandcraftAction.performRecipe
     ISHandcraftAction.performRecipe = function(self, ...)
-        local inputs = inputItems(self)
-        local battery, holders = nil, {}
-        for _, it in ipairs(inputs) do
-            if RB.isBattery(it) then battery = it else table.insert(holders, it) end
-        end
-        local saved
-        for _, it in ipairs(holders) do
-            local st = it:getModData().rbBattery
-            if type(st) == "table" then saved = { item = it, state = st } break end
-        end
-        if not battery and not saved then return orig(self, ...) end
+        -- Inputs before the recipe runs (the battery is consumed by it) and after (the recipe data is
+        -- only filled while it runs, so a "remove" recipe may show its kept item only then).
+        local battery, holders = split(inputItems(self))
+        local saved = findSaved(holders)
         local cycles = battery and RB.getCycles(battery) or 0
         local r = orig(self, ...)
         local ok, err = pcall(function()
             local name = self.craftRecipe and self.craftRecipe:getName() or "?"
+            local after = inputItems(self)
+            local b2, h2 = split(after)
+            if not battery and b2 then battery = b2; cycles = RB.getCycles(b2) end
+            if #holders == 0 then holders = h2 end
+            if not saved then saved = findSaved(h2) end
             if battery then
                 for _, it in ipairs(holders) do
                     it:getModData().rbBattery = { y = cycles }
                     syncModData(self.character, it)
                 end
-                log("battery put in by recipe " .. name)
+                log("battery put in by recipe " .. name .. " (" .. #holders .. " item)")
+                return
             end
-            if saved then
-                local out = ArrayList.new()
-                self.logic:getCreatedOutputItems(out)
-                for i = 0, out:size() - 1 do
-                    local it = out:get(i)
-                    if it:getFullType() == "Base.Battery" then
-                        saved.item:getModData().rbBattery = nil
-                        syncModData(self.character, saved.item)
-                        swapForRechargeable(self.character, it, saved.state)
-                        log("battery taken out by recipe " .. name)
-                        break
-                    end
+            local created = createdBattery(self)
+            if created then
+                if saved then
+                    saved.item:getModData().rbBattery = nil
+                    syncModData(self.character, saved.item)
+                    swapForRechargeable(self.character, created, saved.state)
+                    log("rechargeable battery taken out by recipe " .. name)
+                else
+                    log("normal battery taken out by recipe " .. name .. " (" .. #after .. " inputs, none had a rechargeable battery)")
                 end
             end
         end)

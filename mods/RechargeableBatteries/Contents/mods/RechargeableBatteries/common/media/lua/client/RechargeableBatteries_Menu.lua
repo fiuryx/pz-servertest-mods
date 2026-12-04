@@ -92,33 +92,35 @@ end
 Events.OnGameStart.Add(patchRadioWindow)
 
 -- Our "Insert rechargeable battery" recipes get the game's default recipe icon: show the battery instead.
+-- The craft options carry their recipe as param1 (ISInventoryPaneContextMenu.addNewCraftingDynamicalContextMenu).
 -- Registered at game start so it runs after the craft options are in the menu.
-local RECIPES = { "InsertRechargeableBattery", "InsertRechargeableBatteryGB", "InsertRechargeableBatteryGG",
-    "InsertRechargeableBatteryLynx" }
-local recipeNames
-local function buildRecipeNames()
-    recipeNames = {}
-    for _, r in ipairs(RECIPES) do
-        pcall(function()
-            local cr = getScriptManager():getCraftRecipe(r)
-            if cr then recipeNames[cr:getTranslationName()] = true end
-        end)
-    end
+local RECIPES = { InsertRechargeableBattery = true, InsertRechargeableBatteryGB = true,
+    InsertRechargeableBatteryGG = true, InsertRechargeableBatteryLynx = true }
+
+local function recipeName(option)
+    local r = option.param1
+    if r == nil or type(r) ~= "userdata" then return nil end
+    local ok, n = pcall(function() return r:getName() end)
+    return ok and n or nil
 end
 
 local function setIcons(context, tex, depth)
     if not context or not context.options or depth > 4 then return end
     for _, option in ipairs(context.options) do
-        if type(option.name) == "string" and recipeNames[option.name] then
+        local n = recipeName(option)
+        if n and RECIPES[n] then
             option.iconTexture = tex
             option.itemForTexture = nil
+            option.color = nil
+            if option.toolTip and option.toolTip.setTextureDirectly then
+                pcall(function() option.toolTip:setTextureDirectly(tex) end)
+            end
         end
         if option.subOption then setIcons(context:getSubMenu(option.subOption), tex, depth + 1) end
     end
 end
 
 Events.OnGameStart.Add(function()
-    buildRecipeNames()
     local tex = getTexture("Item_RechargeableBattery")
     Events.OnFillInventoryObjectContextMenu.Add(function(playerNum, context)
         if tex then pcall(setIcons, context, tex, 0) end
