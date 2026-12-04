@@ -13,7 +13,7 @@ Cada carpeta de `mods/` es una carpeta de subida al Workshop tal cual (`workshop
 | CleanAshesMPFix | Clean Ashes - MP Fix (B42) | CleanAshesMPFix | [3842384884](https://steamcommunity.com/sharedfiles/filedetails/?id=3842384884) |
 | ContainerButtonDrag | Container Button Drag (B42) | ContainerButtonDrag | [3842887376](https://steamcommunity.com/sharedfiles/filedetails/?id=3842887376) |
 | CoolerBackpackMPFix | Cooler Backpack - MP Fix (B42) | CoolerBackpackMPFix | [3842854321](https://steamcommunity.com/sharedfiles/filedetails/?id=3842854321) |
-| DebugMenuMPRoleFix | Debug Menu - MP Role Fix (B42) (retirado: unificado en Debug Menu - B42 MP Fixes) | DebugMenuMPRoleFix | [3844446161](https://steamcommunity.com/sharedfiles/filedetails/?id=3844446161) |
+| DebugMenuMPRoleFix | Debug Menu - MP Role Fix (B42) (retirado: su página de Workshop pasa a ser Debug Menu - B42 MP Fixes) | DebugMenuMPRoleFix | [3844446161](https://steamcommunity.com/sharedfiles/filedetails/?id=3844446161) |
 | DefecationFixes | Defecation Fixes (B42) | DefecationTextFix | [3843220768](https://steamcommunity.com/sharedfiles/filedetails/?id=3843220768) |
 | DynamicTarpsFix | Dynamic Tarp Cover - Server Fix (B42) | DynamicTarpsFix | [3841650817](https://steamcommunity.com/sharedfiles/filedetails/?id=3841650817) |
 | ItemStatusCleanUI | Item Status CleanUI (B42) | EstadoObjetosCleanUI | [3842038747](https://steamcommunity.com/sharedfiles/filedetails/?id=3842038747) |
@@ -38,7 +38,7 @@ Cada carpeta de `mods/` es una carpeta de subida al Workshop tal cual (`workshop
 | CookAndSortRange | AutoCook & Manage Containers - Range (B42) (retirado: dividido en AutoCook - Range & Extras y Manage Containers - Range) | CookAndSortRange | [3846802651](https://steamcommunity.com/sharedfiles/filedetails/?id=3846802651) |
 | AutoCookRange | AutoCook - Range & Extras (B42) | AutoCookRange | (pendiente) |
 | ManageContainersRange | Manage Containers - Range (B42) | ManageContainersRange | (pendiente) |
-| DebugMenuMPFixes | Debug Menu - B42 MP Fixes | DebugMenuMPFixes | (pendiente) |
+| DebugMenuMPFixes | Debug Menu - B42 MP Fixes (usa la página de Workshop del antiguo MP Role Fix) | DebugMenuMPFixes | [3844446161](https://steamcommunity.com/sharedfiles/filedetails/?id=3844446161) |
 | DebugMenuRemoveBrushFix | Debug Menu - Remove Brush Fix (B42.22) (retirado: unificado en Debug Menu - B42 MP Fixes) | DebugMenuRemoveBrushFix | [3849195190](https://steamcommunity.com/sharedfiles/filedetails/?id=3849195190) |
 | HasBeenReadSharedMarks | Has Been Read - Shared Marks (B42) (retirado: sustituido por Item Status CleanUI 1.12) | HasBeenReadSharedMarks | [3845658046](https://steamcommunity.com/sharedfiles/filedetails/?id=3845658046) |
 | ReloadStrapFix | Reload Speed Ammo Strap Fix (B42) | ReloadStrapFix | [3849601049](https://steamcommunity.com/sharedfiles/filedetails/?id=3849601049) |
