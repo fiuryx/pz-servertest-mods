@@ -26,9 +26,11 @@ def draw(d,S,x,y,w,h,fill=(0.62,1.0,None,0.35),text=True):
             d.rounded_rectangle(B(x0+14,214,x0+82,396),int(10*sx*S),fill=YEL,outline=o,width=max(1,int(3*sx*S)))
             d.rounded_rectangle(B(x0+14,214,x0+82,268),int(10*sx*S),fill=SIL,outline=o,width=max(1,int(3*sx*S)))
             d.rectangle(B(x0+17,250,x0+79,268),fill=SIL); d.line(B(x0+14,268,x0+82,268),fill=o,width=max(1,int(3*sx*S)))
-            d.arc(B(x0+34,224,x0+62,254),35,325,fill=o,width=max(1,int(3*sx*S)))
-            if text: d.text(((x+(x0+48)*sx)*S,(y+240*sy)*S),"R",font=font(max(6,int(18*sx*S))),fill=o,anchor="mm")
+            if text: d.text(((x+(x0+48)*sx)*S,(y+240*sy)*S),"R",font=font(max(6,int(26*sx*S))),fill=o,anchor="mm")
             d.rectangle(B(x0+24,278,x0+32,388),fill=(255,214,90))
+            BOLT=[(0.90,0.00),(0.05,0.57),(0.47,0.57),(0.08,1.00),(0.97,0.41),(0.53,0.41)]
+            t0,t1=282,384; hh=t1-t0; ww=hh*0.55; ox=x0+48-ww/2
+            d.polygon([((x+(ox+px_*ww)*sx)*S,(y+(t0+py_*hh)*sy)*S) for px_,py_ in BOLT],fill=(255,255,255))
 # big UI image
 S=3; W,H=1000,640
 im=Image.new('RGB',(W*S,H*S),(34,36,42)); d=ImageDraw.Draw(im)

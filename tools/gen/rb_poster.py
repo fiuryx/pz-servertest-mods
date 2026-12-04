@@ -32,26 +32,18 @@ for i,c in enumerate(cols):
     d.rounded_rectangle(R([x,by+445,x+90,by+bh-70]),18*S,fill=c,outline=o,width=4*S)
     d.rounded_rectangle(R([x,by+445,x+90,by+520]),18*S,fill=(205,208,214),outline=o,width=4*S)
     d.rectangle(R([x+4,by+495,x+86,by+520]),fill=(205,208,214))
-    d.arc(R([x+27,by+462,x+63,by+498]),35,325,fill=o,width=4*S)
-    T(x+45,by+481,"R",20,o,"mm"); d.line(R([x,by+520,x+90,by+520]),fill=o,width=3*S)
+    T(x+45,by+483,"R",30,o,"mm"); d.line(R([x,by+520,x+90,by+520]),fill=o,width=3*S)
     
     d.rectangle(R([x+14,by+515,x+26,by+bh-80]),fill=tuple(min(255,v+60) for v in c))
-    t=Image.new('RGBA',(200*S,60*S),(0,0,0,0)); td=ImageDraw.Draw(t)
-    td.text((0,0),"ZOMBIECELL",font=font(16*S),fill=(255,255,255))
-    t=t.rotate(90,expand=True); im.paste(t,(int((x+38)*S),int((by+470)*S)),t)
+    BOLT=[(0.90,0.00),(0.05,0.57),(0.47,0.57),(0.08,1.00),(0.97,0.41),(0.53,0.41)]
+    top,bot=by+545,by+bh-85; hh=bot-top; ww=hh*0.55; ox=x+45-ww/2
+    d.polygon(R([(ox+px_*ww,top+py_*hh) for px_,py_ in BOLT]),fill=(255,255,255),outline=o,width=2*S)
 # ---- right side: charger + features ----
-cx0,cy0=640,120
-d.rounded_rectangle(R([cx0,cy0,cx0+340,cy0+230]),20*S,fill=(46,50,58),outline=o,width=5*S)
-d.rounded_rectangle(R([cx0+14,cy0+12,cx0+200,cy0+44]),6*S,fill=(140,200,160),outline=o,width=3*S)
-T(cx0+24,cy0+16,"4 x AA Ni-MH",20,(30,60,40))
-for i in range(4):
-    x=cx0+20+i*80
-    d.rounded_rectangle(R([x,cy0+58,x+62,cy0+190]),10*S,fill=(24,26,30),outline=o,width=3*S)
-    if i!=2:
-        d.rounded_rectangle(R([x+10,cy0+66,x+52,cy0+182]),8*S,fill=(240,170,30),outline=o,width=3*S)
-        d.rounded_rectangle(R([x+10,cy0+66,x+52,cy0+106]),8*S,fill=(205,208,214),outline=o,width=3*S)
-    led=(70,70,70) if i==2 else ((60,230,80) if i==1 else (255,60,50))
-    d.ellipse(R([x+24,cy0+200,x+38,cy0+214]),fill=led,outline=o,width=2*S)
+# charger as drawn in rb_charger_ui.py (same look as the 3D model and the window)
+src=open('/home/claude/pzrepo/tools/gen/rb_charger_ui.py').read().split("# big UI image")[0]
+ns={}; exec(src,ns)
+cimg=Image.new('RGBA',(360*S,252*S),(0,0,0,0)); ns['draw'](ImageDraw.Draw(cimg),S,0,0,360,252,fill=(0.62,1.0,None,0.35),text=True)
+im.paste(cimg,(int(630*S),int(110*S)),cimg)
 for j,t in enumerate(["Rechargeable AA","4-slot charger","Real charge times","Wear with cycles","Packs of 4"]):
     T(645,440+j*62,"+ "+t,32,(240,240,232))
 d.rectangle(R([0,900,1024,1024]),fill=(240,170,30))
