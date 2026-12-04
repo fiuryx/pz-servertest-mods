@@ -349,6 +349,16 @@ local MAP = {
     ContextMenu_Climb_Down_Ladder = { "b:ClimbWindow" },
     ContextMenu_Force = { "i:Base.Crowbar", "b:OpenDoor" },
     ContextMenu_Clear_Ashes = { "i:Base.Broom", "t:Item_Shovel2" },
+    -- Zombiecell Rechargeable Batteries
+    ContextMenu_RB_OpenPack = { "b:Unpack" },
+    ContextMenu_RB_OpenCarton = { "b:Unpack" },
+    ContextMenu_RB_MakePack = { "i:Base.RechargeableBatteryPack", "b:PutInContainer" },
+    ContextMenu_RB_MakeCarton = { "i:Base.RechargeableBatteryCarton", "b:PutInContainer" },
+    ContextMenu_RB_OpenCharger = { "i:Base.RechargeableBatteryCharger", "b:OpenDoor" },
+    ContextMenu_RB_BatteryInfo = { "i:Base.RechargeableBattery", "b:Info" },
+    ContextMenu_RB_ChargerSlots = { "i:Base.RechargeableBatteryCharger", "b:Info" },
+    ContextMenu_RB_SlotFull = { "b:Full" },
+    ContextMenu_RB_SlotCharging = { "b:InsertBattery" },
     -- Unified Carts
     ContextMenu_UnifiedCarts_PushCart = { "i:UnifiedCarts.ShoppingCart", "b:Pickup" },
     ContextMenu_UnifiedCarts_PullCart = { "i:UnifiedCarts.ShoppingCart", "b:Pickup" },
