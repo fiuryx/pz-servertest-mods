@@ -63,8 +63,48 @@ local function findWater(worldObjects)
     return nil
 end
 
+-- Soiled clothes: Defecation marks them with modData DOriginalName and renames them "<name> (Defecated)".
+-- Some players' games only get the new name, not the mark (the option then never shows), so the name
+-- is checked too. Before washing, the mark is put back on this game and on the server (the server's wash
+-- reads it to restore the name).
+local function suffixes()
+    local list, seen = {}, {}
+    for _, s in ipairs({ getText("ContextMenu_Defecated"), " (Defecado)", " (Defecated)" }) do
+        if type(s) == "string" and s ~= "" and s ~= "ContextMenu_Defecated" and not seen[s] then
+            seen[s] = true
+            table.insert(list, s)
+        end
+    end
+    return list
+end
+
+local function cleanNameOf(item)
+    local name = item:getName() or ""
+    for _, s in ipairs(suffixes()) do
+        if #name > #s and name:sub(-#s) == s then return name:sub(1, #name - #s) end
+    end
+    return nil
+end
+
+local function isSoiled(item)
+    local md = item:hasModData() and item:getModData() or nil
+    if md and md["DOriginalName"] ~= nil then return true end
+    return instanceof(item, "Clothing") and cleanNameOf(item) ~= nil
+end
+
+local function ensureMark(playerObj, item)
+    local md = item:getModData()
+    local name = md["DOriginalName"] or cleanNameOf(item)
+    if not name then return end
+    if md["DOriginalName"] == nil then md["DOriginalName"] = name end
+    if isClient() then
+        sendClientCommand(playerObj, "DefecationFixes", "markSoiled", { id = item:getID(), name = name })
+    end
+end
+
 local function onWash(playerObj, square, item, cleaner, water, fluidType)
     if not square or not luautils.walkAdj(playerObj, square, true) then return end
+    ensureMark(playerObj, item)
     if item:isWorn() then ISTimedActionQueue.add(ISUnequipAction:new(playerObj, item, 50)) end
     ISInventoryPaneContextMenu.transferIfNeeded(playerObj, item)
     ISInventoryPaneContextMenu.transferIfNeeded(playerObj, cleaner)
@@ -92,8 +132,7 @@ local function onFill(playerNum, context, worldObjects, test)
                 weak = true
             end
         end
-        local md = item:hasModData() and item:getModData() or nil
-        if md and md["DOriginalName"] ~= nil then table.insert(soiled, item) end
+        if isSoiled(item) then table.insert(soiled, item) end
     end
     if #soiled == 0 then return end
 
