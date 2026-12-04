@@ -1,4 +1,5 @@
 version=1
+id=3850793989
 title=Zombiecell Rechargeable Batteries (B42)
 description=[h1]Zombiecell Rechargeable Batteries[/h1]
 description=Ni-MH AA batteries that you can charge again, separate from the normal batteries, and a 4-slot charger.
@@ -31,5 +32,5 @@ description=[b]Changelog[/b]
 description=[list]
 description=[*]1: first version.
 description=[/list]
-tags=Build 42;Multiplayer;Items;Misc
+tags=Build 42;Items;Misc;Multiplayer
 visibility=public

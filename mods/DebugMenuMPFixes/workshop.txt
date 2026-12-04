@@ -22,5 +22,5 @@ description=[b]Changelog[/b]
 description=[list]
 description=[*]2: Debug Menu - MP Role Fix and Debug Menu - Remove Brush Fix together in this one mod (this Workshop page was MP Role Fix).
 description=[/list]
-tags=Build 42;Multiplayer;Misc
+tags=Build 42;Misc;Multiplayer
 visibility=public

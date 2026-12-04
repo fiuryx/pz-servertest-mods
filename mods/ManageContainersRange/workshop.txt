@@ -1,4 +1,5 @@
 version=1
+id=3850793631
 title=Manage Containers - Range (B42)
 description=[h1]Manage Containers - Range (B42)[/h1]
 description=Patch for [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2650547917]Manage Containers[/url]. It only used the containers next to you; now it uses the configured containers within a radius (8 tiles by default, same floor).
@@ -17,5 +18,5 @@ description=[b]Changelog[/b]
 description=[list]
 description=[*]1: first version, split from AutoCook & Manage Containers - Range 1.6.1 (same features).
 description=[/list]
-tags=Build 42;Multiplayer;Misc
+tags=Build 42;Misc;Multiplayer
 visibility=public
