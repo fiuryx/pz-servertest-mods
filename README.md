@@ -37,7 +37,7 @@ Cada carpeta de `mods/` es una carpeta de subida al Workshop tal cual (`workshop
 | ZombieCorpseLootFix | Zombie Corpse Loot Fix (B42) | ZombieCorpseLootFix | [3846328367](https://steamcommunity.com/sharedfiles/filedetails/?id=3846328367) |
 | CookAndSortRange | AutoCook & Manage Containers - Range (B42) (retirado: su página de Workshop pasa a ser AutoCook - Range & Extras; Manage Containers - Range es un mod nuevo) | CookAndSortRange | [3846802651](https://steamcommunity.com/sharedfiles/filedetails/?id=3846802651) |
 | AutoCookRange | AutoCook - Range & Extras (B42) (usa la página de Workshop del antiguo AutoCook & Manage Containers - Range) | AutoCookRange | [3846802651](https://steamcommunity.com/sharedfiles/filedetails/?id=3846802651) |
-| ManageContainersRange | Manage Containers - Range (B42) | ManageContainersRange | (pendiente) |
+| ManageContainersRange | Manage Containers - Range (B42) | ManageContainersRange | [3850793631](https://steamcommunity.com/sharedfiles/filedetails/?id=3850793631) |
 | DebugMenuMPFixes | Debug Menu - B42 MP Fixes (usa la página de Workshop del antiguo MP Role Fix) | DebugMenuMPFixes | [3844446161](https://steamcommunity.com/sharedfiles/filedetails/?id=3844446161) |
 | DebugMenuRemoveBrushFix | Debug Menu - Remove Brush Fix (B42.22) (retirado: unificado en Debug Menu - B42 MP Fixes) | DebugMenuRemoveBrushFix | [3849195190](https://steamcommunity.com/sharedfiles/filedetails/?id=3849195190) |
 | HasBeenReadSharedMarks | Has Been Read - Shared Marks (B42) (retirado: sustituido por Item Status CleanUI 1.12) | HasBeenReadSharedMarks | [3845658046](https://steamcommunity.com/sharedfiles/filedetails/?id=3845658046) |
@@ -46,7 +46,7 @@ Cada carpeta de `mods/` es una carpeta de subida al Workshop tal cual (`workshop
 | WreckerCrane | Wrecker Crane (B42) | M62WreckerCrane | [3849638754](https://steamcommunity.com/sharedfiles/filedetails/?id=3849638754) |
 | FireTruckWaterTanks | Fire Truck Water Tanks (AM General Tanker add-on) | AMGTFFireTrucks | [3849648178](https://steamcommunity.com/sharedfiles/filedetails/?id=3849648178) |
 | M35TrucksSinkFix | M35 Trucks Sinking Fix (B42) | M35TrucksSinkFix | [3849681922](https://steamcommunity.com/sharedfiles/filedetails/?id=3849681922) |
-| RechargeableBatteries | Zombiecell Rechargeable Batteries (B42) | RechargeableBatteries | (borrador, sin subir) |
+| RechargeableBatteries | Zombiecell Rechargeable Batteries (B42) | RechargeableBatteries | [3850793989](https://steamcommunity.com/sharedfiles/filedetails/?id=3850793989) |
 
 KeyRingPlusReborn, LightSwitchBacklightFixed y BCMIExtension parten del código de sus autores originales; el crédito está en su `workshop.txt`.
 
