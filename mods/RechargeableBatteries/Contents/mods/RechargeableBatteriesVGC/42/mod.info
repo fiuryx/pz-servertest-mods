@@ -1,0 +1,6 @@
+name=Zombiecell Rechargeable Batteries - Video Game Consoles
+id=RechargeableBatteriesVGC
+require=\RechargeableBatteries;\Video_Game_Consoles
+description=Lets the Zombiecell rechargeable batteries go in the Game Boy, Game Gear and Atari Lynx of Video Game Consoles. Taking them out gives the rechargeable battery back.
+poster=poster.png
+versionMin=42.0

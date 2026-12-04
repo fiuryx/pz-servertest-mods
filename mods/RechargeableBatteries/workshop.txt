@@ -14,6 +14,7 @@ description=[b]Works where the normal battery works[/b]
 description=[list]
 description=[*]Flashlights and other battery tools: right-click, [b]Insert Rechargeable Battery[/b]. Removing it with the normal "Remove Battery" gives the rechargeable battery back, with its charge and wear.
 description=[*]Radios, walkie-talkies and TVs: drop it in the battery slot of the device window; taking it out gives it back too.
+description=[*]Other mods: any recipe that takes the battery out of an item gives the rechargeable battery back. Included as a second mod in this item: [b]Zombiecell Rechargeable Batteries - Video Game Consoles[/b] (mod ID RechargeableBatteriesVGC), to put it in the Game Boy, Game Gear and Atari Lynx of [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2831786301]Video Game Consoles[/url]. Enable it only if you use that mod.
 description=[/list]
 description=[b]Batteries[/b]
 description=[list]
@@ -31,6 +32,7 @@ description=
 description=[b]Changelog[/b]
 description=[list]
 description=[*]1: first version.
+description=[*]2: rechargeable battery comes back from any item (it did not from some flashlights), battery icon on the insert option, charger window texts translated, Video Game Consoles add-on.
 description=[/list]
 tags=Build 42;Items;Misc;Multiplayer
 visibility=public

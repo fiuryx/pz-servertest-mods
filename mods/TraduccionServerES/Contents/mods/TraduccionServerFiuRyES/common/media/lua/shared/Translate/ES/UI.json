@@ -8109,5 +8109,10 @@
     "UI_MCWF_Width_tooltip": "Ancho de la ventana de gestionar contenedores. Automático se ajusta a la categoría con el nombre más largo (hasta el 45 por ciento de la pantalla). El cambio se aplica la próxima vez que abras la ventana.",
     "UI_MCWF_Auto": "Automático",
     "UI_MCWF_Original": "Original",
-    "UI_EOC_Tip_BatteryCapacity": "Capacidad"
+    "UI_EOC_Tip_BatteryCapacity": "Capacidad",
+    "UI_RB_ChargerTitle": "Cargador AA",
+    "UI_RB_TakeCharged": "Sacar las cargadas",
+    "UI_RB_NoBatteryToCharge": "No llevo ninguna pila que cargar.",
+    "UI_RB_Powered": "Enchufado: cargando",
+    "UI_RB_NoPower": "Sin corriente"
 }

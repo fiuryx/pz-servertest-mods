@@ -1,0 +1,55 @@
+module Base
+{
+	/* Same as Video Game Consoles InsertBatteryGB/GG/Lynx, with the Zombiecell battery. */
+	craftRecipe InsertRechargeableBatteryGB
+	{
+		timedAction = Video_Game_Consoles.GB_Battery,
+		time = 40,
+		OnCreate = RecipeCodeOnCreate.torchBatteryInsert,
+		Tags = InHandCraft;CanBeDoneInDark;Electrical,
+		category = Electrical,
+		inputs
+		{
+			item 1 [Video_Game_Consoles.GameBoy] flags[IsEmpty;AllowFavorite;ItemCount] mode:keep,
+			item 1 [Base.RechargeableBattery] flags[ItemCount] mode:destroy,
+		}
+		outputs
+		{
+		}
+	}
+
+	craftRecipe InsertRechargeableBatteryGG
+	{
+		timedAction = Video_Game_Consoles.GG_Battery,
+		time = 40,
+		OnCreate = RecipeCodeOnCreate.torchBatteryInsert,
+		Tags = InHandCraft;CanBeDoneInDark;Electrical,
+		category = Electrical,
+		inputs
+		{
+			item 1 [Video_Game_Consoles.Game_Gear] flags[IsEmpty;AllowFavorite;ItemCount] mode:keep,
+			item 1 [Base.RechargeableBattery] flags[ItemCount] mode:destroy,
+		}
+		outputs
+		{
+		}
+	}
+
+	craftRecipe InsertRechargeableBatteryLynx
+	{
+		timedAction = Video_Game_Consoles.Lynx_Battery,
+		time = 40,
+		OnCreate = RecipeCodeOnCreate.torchBatteryInsert,
+		Tags = InHandCraft;CanBeDoneInDark;Electrical,
+		category = Electrical,
+		inputs
+		{
+			item 1 [Video_Game_Consoles.Atari_Lynx] flags[IsEmpty;AllowFavorite;ItemCount] mode:keep,
+			item 1 [Base.RechargeableBattery] flags[ItemCount] mode:destroy,
+		}
+		outputs
+		{
+		}
+	}
+
+}

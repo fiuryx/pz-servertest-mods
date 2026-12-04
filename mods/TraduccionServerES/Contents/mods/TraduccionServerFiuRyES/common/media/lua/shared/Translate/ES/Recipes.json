@@ -7931,5 +7931,8 @@
     "70gmAbodyMakeRearSideWindow": "Fabricar ventanilla lateral trasera GM A-body (1970)",
     "70gmAbodyMakeRearWindshield": "Fabricar luneta trasera GM A-body (1970)",
     "InsertRechargeableBattery": "Poner pila recargable",
-    "MakeRechargeableBatteryCharger": "Fabricar cargador de pilas"
+    "MakeRechargeableBatteryCharger": "Fabricar cargador de pilas",
+    "InsertRechargeableBatteryGB": "Poner pila recargable",
+    "InsertRechargeableBatteryGG": "Poner pila recargable",
+    "InsertRechargeableBatteryLynx": "Poner pila recargable"
 }
