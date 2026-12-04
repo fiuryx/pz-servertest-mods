@@ -13,12 +13,12 @@ Cada carpeta de `mods/` es una carpeta de subida al Workshop tal cual (`workshop
 | CleanAshesMPFix | Clean Ashes - MP Fix (B42) | CleanAshesMPFix | [3842384884](https://steamcommunity.com/sharedfiles/filedetails/?id=3842384884) |
 | ContainerButtonDrag | Container Button Drag (B42) | ContainerButtonDrag | [3842887376](https://steamcommunity.com/sharedfiles/filedetails/?id=3842887376) |
 | CoolerBackpackMPFix | Cooler Backpack - MP Fix (B42) | CoolerBackpackMPFix | [3842854321](https://steamcommunity.com/sharedfiles/filedetails/?id=3842854321) |
-| DebugMenuMPRoleFix | Debug Menu - MP Role Fix (B42) | DebugMenuMPRoleFix | [3844446161](https://steamcommunity.com/sharedfiles/filedetails/?id=3844446161) |
+| DebugMenuMPRoleFix | Debug Menu - MP Role Fix (B42) (retirado: unificado en Debug Menu - B42 MP Fixes) | DebugMenuMPRoleFix | [3844446161](https://steamcommunity.com/sharedfiles/filedetails/?id=3844446161) |
 | DefecationFixes | Defecation Fixes (B42) | DefecationTextFix | [3843220768](https://steamcommunity.com/sharedfiles/filedetails/?id=3843220768) |
 | DynamicTarpsFix | Dynamic Tarp Cover - Server Fix (B42) | DynamicTarpsFix | [3841650817](https://steamcommunity.com/sharedfiles/filedetails/?id=3841650817) |
 | ItemStatusCleanUI | Item Status CleanUI (B42) | EstadoObjetosCleanUI | [3842038747](https://steamcommunity.com/sharedfiles/filedetails/?id=3842038747) |
 | ExtraGunSlotMPFix | Extra Gun Slot - Multiplayer Fix (B42) | ExtraGunSlotMPFix | [3836671547](https://steamcommunity.com/sharedfiles/filedetails/?id=3836671547) |
-| FastForwardNetFix | Fast Forward - Network Desync Fix (B42) | FastForwardNetFix | |
+| FastForwardNetFix | Fast Forward - Network Desync Fix (B42) (retirado: sustituido por Fast Forward MP) | FastForwardNetFix | |
 | KeyRingPlusReborn | Key Ring Plus - Reborn (B42) | KeyRingPlusReborn | [3842390664](https://steamcommunity.com/sharedfiles/filedetails/?id=3842390664) |
 | LightSwitchBacklightFixed | Light Switch Backlight - Fixed (B42) | LightSwitchBacklightFixed | [3842415222](https://steamcommunity.com/sharedfiles/filedetails/?id=3842415222) |
 | PlayersOnMapNetFix | Players On Map - Network Fix (B42) | PlayersOnMapNetFix | [3842678948](https://steamcommunity.com/sharedfiles/filedetails/?id=3842678948) |
@@ -35,7 +35,11 @@ Cada carpeta de `mods/` es una carpeta de subida al Workshop tal cual (`workshop
 | ServerTranslationsFix | Server Translations Fix (B42) (retirado: unificado en Server Item Name Fix 1.2) | ServerTranslationsFix | [3846021510](https://steamcommunity.com/sharedfiles/filedetails/?id=3846021510) |
 | ManageContainersWidthFix | Manage Containers - Wider Category List (B42) | ManageContainersWidthFix | [3846166847](https://steamcommunity.com/sharedfiles/filedetails/?id=3846166847) |
 | ZombieCorpseLootFix | Zombie Corpse Loot Fix (B42) | ZombieCorpseLootFix | [3846328367](https://steamcommunity.com/sharedfiles/filedetails/?id=3846328367) |
-| CookAndSortRange | AutoCook & Manage Containers - Range (B42) | CookAndSortRange | [3846802651](https://steamcommunity.com/sharedfiles/filedetails/?id=3846802651) |
+| CookAndSortRange | AutoCook & Manage Containers - Range (B42) (retirado: dividido en AutoCook - Range & Extras y Manage Containers - Range) | CookAndSortRange | [3846802651](https://steamcommunity.com/sharedfiles/filedetails/?id=3846802651) |
+| AutoCookRange | AutoCook - Range & Extras (B42) | AutoCookRange | (pendiente) |
+| ManageContainersRange | Manage Containers - Range (B42) | ManageContainersRange | (pendiente) |
+| DebugMenuMPFixes | Debug Menu - B42 MP Fixes | DebugMenuMPFixes | (pendiente) |
+| DebugMenuRemoveBrushFix | Debug Menu - Remove Brush Fix (B42.22) (retirado: unificado en Debug Menu - B42 MP Fixes) | DebugMenuRemoveBrushFix | [3849195190](https://steamcommunity.com/sharedfiles/filedetails/?id=3849195190) |
 | HasBeenReadSharedMarks | Has Been Read - Shared Marks (B42) (retirado: sustituido por Item Status CleanUI 1.12) | HasBeenReadSharedMarks | [3845658046](https://steamcommunity.com/sharedfiles/filedetails/?id=3845658046) |
 | ReloadStrapFix | Reload Speed Ammo Strap Fix (B42) | ReloadStrapFix | [3849601049](https://steamcommunity.com/sharedfiles/filedetails/?id=3849601049) |
 | ReequipAfterActionsFix | Re-equip After Exercise, Wringing and Welding (B42) | ReequipAfterActionsFix | [3849601243](https://steamcommunity.com/sharedfiles/filedetails/?id=3849601243) |

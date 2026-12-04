@@ -1,0 +1,6 @@
+name=Manage Containers - Range (B42)
+id=ManageContainersRange
+require=\manageContainers
+description=Put in assigned containers uses the configured containers within a radius (8 tiles by default) and the character walks to each one, nearest first. Requires Manage Containers.
+poster=poster.png
+versionMin=42.0

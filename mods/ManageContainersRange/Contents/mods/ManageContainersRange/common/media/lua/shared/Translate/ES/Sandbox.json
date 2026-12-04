@@ -1,0 +1,5 @@
+{
+    "Sandbox_ManageContainersRange": "Manage Containers: alcance",
+    "Sandbox_ManageContainersRange_Radius": "Radio de contenedores (baldosas)",
+    "Sandbox_ManageContainersRange_Radius_tooltip": "«Guardar en contenedores asignados» usa los contenedores configurados que haya a esta distancia en la misma planta. El personaje va hasta cada uno, del más cercano al más lejano, para guardar las cosas."
+}

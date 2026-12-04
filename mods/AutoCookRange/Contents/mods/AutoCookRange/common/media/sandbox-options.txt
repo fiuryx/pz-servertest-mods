@@ -1,0 +1,10 @@
+VERSION = 1,
+
+option AutoCookRange.Radius
+{type = integer, min = 1, max = 20, default = 8, page = AutoCookRange, translation = AutoCookRange_Radius,}
+
+option AutoCookRange.Appliance
+{type = boolean, default = true, page = AutoCookRange, translation = AutoCookRange_Appliance,}
+
+option AutoCookRange.FillWater
+{type = boolean, default = true, page = AutoCookRange, translation = AutoCookRange_FillWater,}

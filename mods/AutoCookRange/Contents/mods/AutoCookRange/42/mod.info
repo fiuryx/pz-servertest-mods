@@ -1,0 +1,6 @@
+name=AutoCook - Range & Extras (B42)
+id=AutoCookRange
+require=\AutoCook
+description=AutoCook uses the containers within a radius (8 tiles by default) and walks to them, fills an empty pot with water, makes pasta and rice in one step and puts the dish in the oven or microwave with the timer set. Requires AutoCook.
+poster=poster.png
+versionMin=42.0

@@ -1,0 +1,24 @@
+version=1
+title=AutoCook - Range & Extras (B42)
+description=[h1]AutoCook - Range & Extras (B42)[/h1]
+description=Patch for [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3388721641]AutoCook[/url]. It only used the containers next to you; now it uses every container within a radius (8 tiles by default, same floor) and the character walks to each one. Plus a few extras.
+description=
+description=[list]
+description=[*]Ingredients are taken from the fridges, cupboards and other containers within the radius. The character walks to each container to take the ingredient, and at the end walks back to put the unused items where they were.
+description=[*]The AutoCook option is enabled when the ingredients are within the radius, not only next to you.
+description=[*][b]Water[/b]: soups, stews and other recipes that need water: if the pot is empty, the character first fills it at the nearest water source within the radius (sink, rain barrel, well, river...). Clean water first, toilets last.
+description=[*][b]Pasta and rice[/b]: on an empty saucepan or pot, AutoCook takes it, fills it with water, puts the pasta or rice in and goes on adding ingredients, all from one option.
+description=[*][b]Oven[/b]: when the dish is finished and needs cooking, the character puts it in the nearest free, powered oven within the radius (or a microwave, never with pots, pans or other metal cookware) and turns it on with the timer set: it turns off by itself once the dish is cooked and before it can burn.
+description=[/list]
+description=
+description=[b]Sandbox options[/b]: radius (1 to 20 tiles), filling the pot with water, cooking in the oven/microwave.
+description=
+description=Requires AutoCook. Multiplayer safe: the server sets the timer and starts the oven. For Manage Containers there is a separate mod: [i]Manage Containers - Range (B42)[/i].
+description=Replaces the AutoCook part of [i]AutoCook & Manage Containers - Range[/i]: do not use both.
+description=
+description=[b]Changelog[/b]
+description=[list]
+description=[*]1: first version, split from AutoCook & Manage Containers - Range 1.6.1 (same features).
+description=[/list]
+tags=Build 42;Multiplayer;Food;Misc
+visibility=public
