@@ -15,7 +15,7 @@ p=Poster(); p.title("SERVER","ITEM NAME FIX",c2=BLUE)
 before_after(p,250,"Bowl of Base.RicePot","Bowl of Rice")
 before_after(p,520,"IGUI_perks_Dancing level up","Dancing level up")
 p.fit(512,770,"Server language: ES · EN · FR · DE ...",38,900,GREY,'ma')
-p.band("NAMES & TRANSLATIONS","Dedicated servers · items, dishes and skills · Build 42",color=BLUE,tc=WHITE)
+p.band("NAMES & TRANSLATIONS","Multiplayer · items, dishes and skills · Build 42",color=BLUE,tc=WHITE)
 p.save(M+'ServerItemNameFix/Contents/mods/ServerItemNameFix/42/poster.png',M+'ServerItemNameFix/preview.png')
 
 # ---- Simple Status Extra Needs
@@ -55,7 +55,7 @@ p.check(800,330,46)
 d.rounded_rectangle([90,730,934,800],12,fill=(60,40,44),outline=O,width=3)
 p.fit(512,765,'no such location "holsterbackb"',36,800,(230,120,110),'mm',bold=False)
 d.line([(150,767),(874,767)],fill=RED,width=4)
-p.band("BACK SLOT WORKS ON SERVERS","Build 42 · dedicated servers",color=ORANGE)
+p.band("BACK SLOT WORKS IN MULTIPLAYER","Build 42 · Multiplayer",color=ORANGE)
 p.save(M+'ExtraGunSlotMPFix/Contents/mods/ExtraGunSlotMPFix/42/poster.png',M+'ExtraGunSlotMPFix/preview.png')
 
 # ---- Dynamic Tarps Fix
@@ -70,7 +70,7 @@ for cx in (290,560,790): d.ellipse([cx-60,550,cx+60,670],fill=(30,30,32),outline
 d.rounded_rectangle([90,730,934,800],12,fill=(60,40,44),outline=O,width=3)
 p.fit(512,765,"attempted index: Add of non-table: null",34,800,(230,120,110),'mm',bold=False)
 d.line([(130,767),(894,767)],fill=RED,width=4)
-p.band("NO MORE SERVER ERROR","Build 42 · dedicated servers",color=ORANGE)
+p.band("NO MORE SERVER ERROR","Build 42 · Multiplayer",color=ORANGE)
 p.save(M+'DynamicTarpsFix/Contents/mods/DynamicTarpsFix/42/poster.png',M+'DynamicTarpsFix/preview.png')
 
 # ---- Take Any Amount Fix
