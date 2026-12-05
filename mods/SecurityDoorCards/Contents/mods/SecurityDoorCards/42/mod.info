@@ -1,0 +1,7 @@
+name=Simple Lockpicking - Security Door Cards (B42)
+id=SecurityDoorCards
+require=\simpleLockpicking
+poster=poster.png
+versionMin=42.13
+modversion=1.0.0
+description=Security doors (military bases, prisons, hospitals) are picked with a credit card or an ID badge instead of a paperclip, with their own sandbox options. Add-on for Simple Lockpicking. Multiplayer ready.

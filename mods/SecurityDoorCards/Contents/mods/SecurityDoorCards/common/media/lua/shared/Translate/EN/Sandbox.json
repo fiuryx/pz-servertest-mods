@@ -1,0 +1,21 @@
+{
+    "Sandbox_SecurityDoorCards": "Security Door Cards",
+    "Sandbox_SecurityDoorCards_Enabled": "Security doors need a card",
+    "Sandbox_SecurityDoorCards_Enabled_tooltip": "Security doors (military bases, prisons, hospitals) are picked with a card instead of a paperclip. Off: Simple Lockpicking works on them as on any door.",
+    "Sandbox_SecurityDoorCards_AllowCreditCard": "Credit card works",
+    "Sandbox_SecurityDoorCards_AllowCreditCard_tooltip": "A credit card can be used to pick security doors.",
+    "Sandbox_SecurityDoorCards_AllowStolenCard": "Stolen credit card works",
+    "Sandbox_SecurityDoorCards_AllowStolenCard_tooltip": "A stolen credit card can be used to pick security doors.",
+    "Sandbox_SecurityDoorCards_AllowBadge": "ID badge works",
+    "Sandbox_SecurityDoorCards_AllowBadge_tooltip": "An ID badge can be used to pick security doors.",
+    "Sandbox_SecurityDoorCards_AllowPaperclip": "Paperclip also works",
+    "Sandbox_SecurityDoorCards_AllowPaperclip_tooltip": "A paperclip can also be used on security doors (only when no card is found).",
+    "Sandbox_SecurityDoorCards_RequireScrewdriver": "Screwdriver needed",
+    "Sandbox_SecurityDoorCards_RequireScrewdriver_tooltip": "A screwdriver is needed too, as with the paperclip.",
+    "Sandbox_SecurityDoorCards_FailChance": "Fail chance (%%)",
+    "Sandbox_SecurityDoorCards_FailChance_tooltip": "Chance that an attempt on a security door fails. Simple Lockpicking's Burglar bonus is taken off.",
+    "Sandbox_SecurityDoorCards_LoseCardOnFail": "Lose the card on a fail",
+    "Sandbox_SecurityDoorCards_LoseCardOnFail_tooltip": "The card breaks and is lost when the attempt fails.",
+    "Sandbox_SecurityDoorCards_TimeMult": "Time multiplier",
+    "Sandbox_SecurityDoorCards_TimeMult_tooltip": "How long picking a security door takes, compared to a normal door (Simple Lockpicking's speed also applies)."
+}

@@ -13768,5 +13768,10 @@
     "IGUI_CSR_PastaFailed": "No se pudo echar en la olla: hace falta una superficie cerca o más cantidad",
     "IGUI_M62Crane_Hook": "Grúa: enganchar %1",
     "IGUI_M62Crane_Flip": "Grúa: poner de pie %1",
-    "IGUI_M62Crane_Release": "Grúa: soltar %1"
+    "IGUI_M62Crane_Release": "Grúa: soltar %1",
+    "IGUI_SDC_NeedCard": "Necesito una tarjeta de crédito o una placa identificativa.",
+    "IGUI_SDC_NeedCardAndScrew": "Necesito una tarjeta y un destornillador.",
+    "IGUI_SDC_Unlocked": "¡Abierta!",
+    "IGUI_SDC_Fail": "La cerradura no ha cedido. Debería intentarlo de nuevo.",
+    "IGUI_SDC_CardBroke": "La tarjeta se ha partido."
 }

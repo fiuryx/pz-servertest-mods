@@ -1,0 +1,7 @@
+{
+    "IGUI_SDC_NeedCard": "I need a credit card or an ID badge.",
+    "IGUI_SDC_NeedCardAndScrew": "I need a card and a screwdriver.",
+    "IGUI_SDC_Unlocked": "It's open!",
+    "IGUI_SDC_Fail": "The lock didn't give. I should try again.",
+    "IGUI_SDC_CardBroke": "The card snapped."
+}

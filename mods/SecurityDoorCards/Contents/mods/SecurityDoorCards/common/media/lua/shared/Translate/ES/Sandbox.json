@@ -1,0 +1,21 @@
+{
+    "Sandbox_SecurityDoorCards": "Tarjetas para puertas de seguridad",
+    "Sandbox_SecurityDoorCards_Enabled": "Las puertas de seguridad necesitan tarjeta",
+    "Sandbox_SecurityDoorCards_Enabled_tooltip": "Las puertas de seguridad (bases militares, prisiones, hospitales) se fuerzan con una tarjeta en vez de con un clip. Desactivado: Simple Lockpicking funciona en ellas como en cualquier puerta.",
+    "Sandbox_SecurityDoorCards_AllowCreditCard": "Sirve la tarjeta de crédito",
+    "Sandbox_SecurityDoorCards_AllowCreditCard_tooltip": "Se puede usar una tarjeta de crédito para forzar puertas de seguridad.",
+    "Sandbox_SecurityDoorCards_AllowStolenCard": "Sirve la tarjeta de crédito robada",
+    "Sandbox_SecurityDoorCards_AllowStolenCard_tooltip": "Se puede usar una tarjeta de crédito robada para forzar puertas de seguridad.",
+    "Sandbox_SecurityDoorCards_AllowBadge": "Sirve la placa identificativa",
+    "Sandbox_SecurityDoorCards_AllowBadge_tooltip": "Se puede usar una placa identificativa para forzar puertas de seguridad.",
+    "Sandbox_SecurityDoorCards_AllowPaperclip": "También sirve el clip",
+    "Sandbox_SecurityDoorCards_AllowPaperclip_tooltip": "También se puede usar un clip en las puertas de seguridad (solo si no hay ninguna tarjeta).",
+    "Sandbox_SecurityDoorCards_RequireScrewdriver": "Hace falta destornillador",
+    "Sandbox_SecurityDoorCards_RequireScrewdriver_tooltip": "También hace falta un destornillador, como con el clip.",
+    "Sandbox_SecurityDoorCards_FailChance": "Probabilidad de fallo (%%)",
+    "Sandbox_SecurityDoorCards_FailChance_tooltip": "Probabilidad de que falle un intento en una puerta de seguridad. Se le resta la bonificación de ladrón de Simple Lockpicking.",
+    "Sandbox_SecurityDoorCards_LoseCardOnFail": "Perder la tarjeta al fallar",
+    "Sandbox_SecurityDoorCards_LoseCardOnFail_tooltip": "La tarjeta se rompe y se pierde si el intento falla.",
+    "Sandbox_SecurityDoorCards_TimeMult": "Multiplicador de tiempo",
+    "Sandbox_SecurityDoorCards_TimeMult_tooltip": "Cuánto tarda forzar una puerta de seguridad comparado con una puerta normal (también se aplica la velocidad de Simple Lockpicking)."
+}

@@ -1,0 +1,55 @@
+VERSION = 1,
+
+option SecurityDoorCards.Enabled
+{
+	type = boolean, default = true,
+	page = SecurityDoorCards, translation = SecurityDoorCards_Enabled,
+}
+
+option SecurityDoorCards.AllowCreditCard
+{
+	type = boolean, default = true,
+	page = SecurityDoorCards, translation = SecurityDoorCards_AllowCreditCard,
+}
+
+option SecurityDoorCards.AllowStolenCard
+{
+	type = boolean, default = true,
+	page = SecurityDoorCards, translation = SecurityDoorCards_AllowStolenCard,
+}
+
+option SecurityDoorCards.AllowBadge
+{
+	type = boolean, default = true,
+	page = SecurityDoorCards, translation = SecurityDoorCards_AllowBadge,
+}
+
+option SecurityDoorCards.AllowPaperclip
+{
+	type = boolean, default = false,
+	page = SecurityDoorCards, translation = SecurityDoorCards_AllowPaperclip,
+}
+
+option SecurityDoorCards.RequireScrewdriver
+{
+	type = boolean, default = true,
+	page = SecurityDoorCards, translation = SecurityDoorCards_RequireScrewdriver,
+}
+
+option SecurityDoorCards.FailChance
+{
+	type = integer, min = 0, max = 100, default = 25,
+	page = SecurityDoorCards, translation = SecurityDoorCards_FailChance,
+}
+
+option SecurityDoorCards.LoseCardOnFail
+{
+	type = boolean, default = true,
+	page = SecurityDoorCards, translation = SecurityDoorCards_LoseCardOnFail,
+}
+
+option SecurityDoorCards.TimeMult
+{
+	type = double, min = 0.1, max = 10.0, default = 1.0,
+	page = SecurityDoorCards, translation = SecurityDoorCards_TimeMult,
+}

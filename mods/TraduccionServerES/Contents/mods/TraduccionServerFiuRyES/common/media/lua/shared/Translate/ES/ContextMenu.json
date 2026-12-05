@@ -3236,7 +3236,7 @@
     "ContextMenu_Disco_Mode_Spots": "Spot\r\n\t\r\n\tContextMenu_Play_DJBooth = ",
     "ContextMenu_03_05_V": "",
     "ContextMenu_05_01_VD": "",
-    "ContextMenu_PickLock": "Cerradura de ganzúa",
+    "ContextMenu_PickLock": "Forzar con ganzúa",
     "ContextMenu_01_01_T": "Twinkle Twinkle Little Star",
     "ContextMenu_05_02_VD": "",
     "ContextMenu_08_02_GAD": "Feels So Good",
@@ -3578,5 +3578,6 @@
     "ContextMenu_RB_SlotCharging": "Ranura %1: %2%% - faltan %3 h",
     "ContextMenu_RB_OpenCharger": "Abrir cargador AA",
     "ContextMenu_RB_OpenCarton": "Abrir caja",
-    "ContextMenu_RB_MakeCarton": "Meter %1 paquetes en una caja"
+    "ContextMenu_RB_MakeCarton": "Meter %1 paquetes en una caja",
+    "ContextMenu_SDC_PickSecurity": "Forzar cerradura de seguridad con tarjeta"
 }
