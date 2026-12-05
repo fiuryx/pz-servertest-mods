@@ -16,7 +16,7 @@ local TITLE_H, FOOT_H = 26, 44
 local K = 0.75 -- the panel art is the 600x420 drawing at 75%
 local SLOT_X = { 62, 192, 322, 452 }
 
-local texPanel, texBattery
+local texPanel, texBattery, texLed
 
 local function slotRect(i) -- bay area, panel coordinates
     local x0 = SLOT_X[i]
@@ -151,7 +151,14 @@ function RBChargerWindow:render()
             end
             if texBattery then self:drawTexture(texBattery, (x0 + 14) * K, oy + 214 * K, 1, 1, 1, 1) end
         end
-        self:drawRect((x0 + 40) * K, oy + 138 * K, 18 * K, 18 * K, 1, r, g, bl)
+        -- LED: a round light (dark ring under it so it also reads on the panel)
+        local lx, ly, ls = (x0 + 40) * K, oy + 138 * K, 18 * K
+        if texLed then
+            self:drawTextureScaled(texLed, lx - 1, ly - 1, ls + 2, ls + 2, 1, 0.08, 0.08, 0.08)
+            self:drawTextureScaled(texLed, lx, ly, ls, ls, 1, r, g, bl)
+        else
+            self:drawRect(lx, ly, ls, ls, 1, r, g, bl)
+        end
     end
     local status = power and getText("UI_RB_Powered") or getText("UI_RB_NoPower")
     local c = power and { 0.5, 0.9, 0.5 } or { 1, 0.45, 0.4 }
@@ -187,6 +194,7 @@ end
 function RBChargerWindow.open(player, worldObj)
     texPanel = texPanel or getTexture("media/ui/RechargeableBatteries/charger_panel.png")
     texBattery = texBattery or getTexture("media/ui/RechargeableBatteries/battery_slot.png")
+    texLed = texLed or getTexture("media/ui/RechargeableBatteries/led.png")
     RBChargerWindow.instances = RBChargerWindow.instances or {}
     local n = player:getPlayerNum()
     local old = RBChargerWindow.instances[n]

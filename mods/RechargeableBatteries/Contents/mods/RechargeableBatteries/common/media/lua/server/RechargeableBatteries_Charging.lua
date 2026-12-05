@@ -30,11 +30,21 @@ local function updateCharger(obj, sq, now)
     local inv = charger:getItemContainer()
     if not inv then return end
     local items = inv:getItems()
+    local state = {}
     for i = 0, items:size() - 1 do
         local b = items:get(i)
-        -- only the batteries' charge is sent to the clients (sending the whole charger again made
-        -- every client add a copy of it each time: "container already has id")
-        if RB.isBattery(b) and RB.chargeFor(b, hours) and isServer() then pcall(sendItemStats, b) end
+        if RB.isBattery(b) and RB.chargeFor(b, hours) and isServer() then
+            pcall(sendItemStats, b)
+            local md = b:getModData()
+            table.insert(state, { id = b:getID(), c = md.rbCycles, e = md.rbExact })
+        end
+    end
+    -- The batteries' wear and exact charge are in their modData, which sendItemStats does not send (and
+    -- sending the whole charger again made every client add a copy of it: "container already has id"),
+    -- so the clients get them with a command.
+    if isServer() and #state > 0 then
+        sendServerCommand("RechargeableBatteries", "chargerState",
+            { x = sq:getX(), y = sq:getY(), z = sq:getZ(), charger = charger:getID(), b = state })
     end
 end
 
