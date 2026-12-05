@@ -188,6 +188,24 @@ local function saveHolder(action, holder)
     end
 end
 
+-- state of a device: an item (walkie-talkie, radio in hand) is also looked up by ID (see remember)
+local function holderState(holder)
+    local st = holder:getModData().rbBattery
+    if type(st) ~= "table" and instanceof(holder, "InventoryItem") then
+        local id = idOf(holder)
+        st = id and devices()[id] or nil
+    end
+    return type(st) == "table" and st or nil
+end
+
+local function setHolderState(holder, state)
+    if instanceof(holder, "InventoryItem") then
+        if state then remember(holder, state) else forget(holder) end
+    else
+        holder:getModData().rbBattery = state
+    end
+end
+
 local function installDevices()
     if not ISDeviceBatteryAction or ISDeviceBatteryAction._RB then return end
     ISDeviceBatteryAction._RB = true
@@ -207,14 +225,14 @@ local function installDevices()
             if not inv:contains(temp) then -- the device took it
                 inv:Remove(rb)
                 sync(inv, rb, false)
-                if holder then holder:getModData().rbBattery = { y = cycles }; saveHolder(self, holder) end
+                if holder then setHolderState(holder, { y = cycles }); saveHolder(self, holder) end
             else
                 inv:Remove(temp) -- not taken: undo
             end
             self.secondaryItem = rb
             return r
-        elseif self.isRemove and holder and holder:getModData().rbBattery then
-            local state = holder:getModData().rbBattery
+        elseif self.isRemove and holder and holderState(holder) then
+            local state = holderState(holder)
             local inv = self.character:getInventory()
             local before = {}
             local list = inv:getItems()
@@ -225,7 +243,7 @@ local function installDevices()
                 local it = list:get(i)
                 if not before[it] and it:getFullType() == "Base.Battery" then
                     swapForRechargeable(self.character, it, state)
-                    holder:getModData().rbBattery = nil
+                    setHolderState(holder, nil)
                     saveHolder(self, holder)
                     break
                 end
