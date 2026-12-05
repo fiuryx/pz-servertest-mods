@@ -31,6 +31,10 @@ local EXTRA = {
     ["Base.LighterDisposable"] = true,
     ["Base.Lighter_Battery"] = true,
     ["Base.Thread"] = true,
+    -- cards: they open security doors (Security Door Cards, with Simple Lockpicking)
+    ["Base.CreditCard"] = true,
+    ["Base.CreditCard_Stolen"] = true,
+    ["Base.Badge"] = true,
 }
 
 function AcceptItemFunction.KeyRingPlus(container, item)
