@@ -126,3 +126,40 @@ Events.OnGameStart.Add(function()
         if tex then pcall(setIcons, context, tex, 0) end
     end)
 end)
+
+-- The charger holds at most RB.SLOTS batteries, also when many are moved at once from the inventory.
+-- The game moves small items in batches (up to 20 per action) and, in multiplayer, the charger only
+-- shows the new batteries once the server has moved them, so the accept function alone let a whole
+-- batch in. Here each batch going into a charger is cut to the free slots.
+local function isChargerContainer(container)
+    local ok, r = pcall(function()
+        local item = container and container:getContainingItem()
+        return item and item:getFullType() == RB.CHARGER
+    end)
+    return ok and r == true
+end
+
+local function limitChargerTransfers()
+    if not ISInventoryTransferAction or ISInventoryTransferAction._RB then return end
+    ISInventoryTransferAction._RB = true
+    local orig = ISInventoryTransferAction.perform
+    ISInventoryTransferAction.perform = function(self, ...)
+        pcall(function()
+            local dest = self.destContainer
+            if not isChargerContainer(dest) then return end
+            local now = dest:getItems():size()
+            if self._rbBase == nil then self._rbBase = now end
+            self._rbSent = self._rbSent or 0
+            local used = math.max(now, self._rbBase + self._rbSent)
+            local free = math.max(0, RB.SLOTS - used)
+            local q = self.queueList and self.queueList[1]
+            if q and q.items then
+                while #q.items > free do table.remove(q.items) end
+                self._rbSent = self._rbSent + #q.items
+                if free <= 0 then self.queueList = {} end
+            end
+        end)
+        return orig(self, ...)
+    end
+end
+Events.OnGameStart.Add(limitChargerTransfers)
