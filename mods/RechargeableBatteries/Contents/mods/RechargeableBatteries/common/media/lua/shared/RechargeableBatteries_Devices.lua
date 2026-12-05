@@ -74,9 +74,37 @@ local function split(list)
     return battery, holders
 end
 
+-- Which items hold a rechargeable battery is also kept by item ID in the server's global mod data: in
+-- multiplayer the item a recipe works on may not keep the modData set by an earlier recipe.
+local function devices()
+    local ok, t = pcall(function() return ModData.getOrCreate("RechargeableBatteries_Devices") end)
+    return ok and t or {}
+end
+
+local function idOf(item)
+    local ok, id = pcall(function() return item:getID() end)
+    return ok and id and tostring(id) or nil
+end
+
+local function remember(item, state)
+    item:getModData().rbBattery = state
+    local id = idOf(item)
+    if id then devices()[id] = state end
+end
+
+local function forget(item)
+    item:getModData().rbBattery = nil
+    local id = idOf(item)
+    if id then devices()[id] = nil end
+end
+
 local function findSaved(holders)
     for _, it in ipairs(holders) do
         local st = it:getModData().rbBattery
+        if type(st) ~= "table" then
+            local id = idOf(it)
+            st = id and devices()[id] or nil
+        end
         if type(st) == "table" then return { item = it, state = st } end
     end
     return nil
@@ -115,21 +143,21 @@ local function installHandcraft()
             if not saved then saved = findSaved(h2) end
             if battery then
                 for _, it in ipairs(holders) do
-                    it:getModData().rbBattery = { y = cycles }
+                    remember(it, { y = cycles })
                     syncModData(self.character, it)
                 end
-                log("battery put in by recipe " .. name .. " (" .. #holders .. " item)")
+                log("battery put in by recipe " .. name .. " (item " .. tostring(holders[1] and idOf(holders[1])) .. ")")
                 return
             end
             local created = createdBattery(self)
             if created then
                 if saved then
-                    saved.item:getModData().rbBattery = nil
+                    forget(saved.item)
                     syncModData(self.character, saved.item)
                     swapForRechargeable(self.character, created, saved.state)
                     log("rechargeable battery taken out by recipe " .. name)
                 else
-                    log("normal battery taken out by recipe " .. name .. " (" .. #after .. " inputs, none had a rechargeable battery)")
+                    log("normal battery taken out by recipe " .. name .. " (item " .. tostring(h2[1] and idOf(h2[1]) or (holders[1] and idOf(holders[1]))) .. ", no rechargeable battery recorded)")
                 end
             end
         end)
