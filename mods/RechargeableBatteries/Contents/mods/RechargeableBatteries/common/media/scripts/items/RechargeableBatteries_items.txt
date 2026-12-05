@@ -11,7 +11,7 @@ module Base
 		UseDelta = 0.007,
 		UseWhileEquipped = false,
 		cantBeConsolided = true,
-		WorldStaticModel = Battery,
+		WorldStaticModel = RechargeableBattery_Ground,
 		Tags = base:hasmetal,
 		DisplayName = Zombiecell Rechargeable Battery,
 	}

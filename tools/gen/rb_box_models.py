@@ -57,6 +57,8 @@ def mesh(name,L,W,H,texname):
            ([(x0,y0,z0),(x1,y0,z0),(x1,y0,z1),(x0,y0,z1)],(0,-1,0),SD)]
     verts=[];norms=[];uvs=[];tris=[]
     for vs,n,us in faces:
+        # the game shows our textures mirrored left/right on these boxes: mirror the UVs back
+        us=[us[1],us[0],us[3],us[2]]
         b=len(verts); verts+=vs; norms+=[n]*4; uvs+=us
         tris.append((b,b+1,b+2)); tris.append((b,b+2,b+3))
     fl=lambda v:";".join("%.6f"%c for c in v)+";"
