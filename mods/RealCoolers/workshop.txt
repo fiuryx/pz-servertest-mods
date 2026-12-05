@@ -1,4 +1,5 @@
 version=1
+id=3851449620
 title=Real Coolers - Cold Packs and Car Adapter (B42)
 description=[h1]Real Coolers - Cold Packs and Car Adapter (B42)[/h1]
 description=Add-on for [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3682702613]Sunshi's Cooler System[/url] (required): coolers work like real ones.
@@ -33,5 +34,5 @@ description=[h2]Changelog[/h2]
 description=[list]
 description=[*]1: first version.
 description=[/list]
-tags=Build 42;Multiplayer;Food;Misc
+tags=Build 42;Food;Misc;Multiplayer
 visibility=public
