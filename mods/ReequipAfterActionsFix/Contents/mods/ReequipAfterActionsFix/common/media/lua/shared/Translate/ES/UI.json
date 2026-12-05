@@ -1,0 +1,9 @@
+{
+    "UI_RAAF_Title": "Reequipar tras ejercicio y escurrir",
+    "UI_RAAF_Exercise": "Después de hacer ejercicio",
+    "UI_RAAF_Exercise_tooltip": "Vuelve a ponerte las mochilas, chalecos y objetos de las manos que te quitó el ejercicio.",
+    "UI_RAAF_Wring": "Después de escurrir ropa",
+    "UI_RAAF_Wring_tooltip": "Vuelve a ponerte la ropa que llevabas puesta al escurrirla.",
+    "UI_RAAF_Mask": "Después de usar la máscara de soldar",
+    "UI_RAAF_Mask_tooltip": "Te quita la máscara de soldar y te vuelve a poner lo que llevabas en la cabeza."
+}

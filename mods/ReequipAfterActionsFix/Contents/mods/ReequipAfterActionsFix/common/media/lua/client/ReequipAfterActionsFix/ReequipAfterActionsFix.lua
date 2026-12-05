@@ -1,4 +1,5 @@
 -- Re-equip After Exercise and Wringing
+-- Each part can be turned off in Options > Mods.
 --
 -- Exercise: the fitness window takes your bags off (and the items in your hands) and should put them back when
 -- the exercise ends. But its check runs every frame from the moment you press OK, before the exercise has even
@@ -10,6 +11,24 @@
 -- Here it is worn again after wringing (whatever menu started it).
 
 local PRIMARY_ITEM, SECONDARY_ITEM, TWO_HANDS_ITEM = "primary", "secondary", "twohands"
+
+-- Options (Options > Mods), each player chooses: exercise, wringing, welding mask. All on by default.
+local MOD = "ReequipAfterActionsFix"
+local opts
+local function initOptions()
+    if opts or not (PZAPI and PZAPI.ModOptions) then return end
+    opts = PZAPI.ModOptions:create(MOD, getText("UI_RAAF_Title"))
+    opts:addTickBox("exercise", getText("UI_RAAF_Exercise"), true, getText("UI_RAAF_Exercise_tooltip"))
+    opts:addTickBox("wring", getText("UI_RAAF_Wring"), true, getText("UI_RAAF_Wring_tooltip"))
+    opts:addTickBox("mask", getText("UI_RAAF_Mask"), true, getText("UI_RAAF_Mask_tooltip"))
+end
+initOptions()
+
+local function enabled(id)
+    local ok, v = pcall(function() return opts:getOption(id):getValue() end)
+    if not ok or v == nil then return true end
+    return v == true
+end
 
 -- Kahlua (the game's Lua) has no next(), so tables are checked with pairs.
 local function hasEntries(t)
@@ -55,6 +74,10 @@ local function reequipList(player, list, why)
 end
 
 local function reequip(ui, why)
+    if not enabled("exercise") then
+        if ui then ui.itemsToReequip = {} ui.currentExercice = nil end
+        return
+    end
     if not ui or type(ui.itemsToReequip) ~= "table" or not hasEntries(ui.itemsToReequip) then return end
     local list = ui.itemsToReequip
     ui.itemsToReequip = {}
@@ -79,6 +102,7 @@ end
 local function pollExercise(player)
     local st = fitPending[player:getPlayerNum()]
     if not st then return end
+    if not enabled("exercise") then fitPending[player:getPlayerNum()] = nil return end
     if isExercising(player) then st.started = true st.idle = 0 return end
     local q = ISTimedActionQueue.getTimedActionQueue(player)
     if q and q.queue and #q.queue > 0 then st.idle = 0 return end
@@ -109,6 +133,7 @@ local function queueLength(player)
 end
 
 local function rememberHeadGear(action)
+    if not enabled("mask") then return end
     local player = action.character
     if not player or not isWeldingMask(action.item) or player:isEquippedClothing(action.item) then return end
     local n = player:getPlayerNum()
@@ -130,6 +155,7 @@ local wrungState = {}
 local wrungPending = false
 
 local function rememberWrung(character, item)
+    if not enabled("wring") then return end
     if not character or not item or not character:isEquippedClothing(item) then return end
     local n = character:getPlayerNum()
     local st = wrungState[n]
