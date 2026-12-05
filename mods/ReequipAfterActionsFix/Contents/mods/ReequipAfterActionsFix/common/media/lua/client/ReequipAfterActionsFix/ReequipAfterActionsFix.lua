@@ -17,25 +17,76 @@ local function hasEntries(t)
     return false
 end
 
-local function reequip(ui)
-    if not ui or type(ui.itemsToReequip) ~= "table" or not hasEntries(ui.itemsToReequip) then return end
-    local player = ui.player
-    local list = ui.itemsToReequip
-    ui.itemsToReequip = {}
-    ui.currentExercice = nil
+local fitPending = {}       -- per player: { list = items taken off, started = bool, idle = ticks }
+
+local function log(msg) print("[ReequipAfterActionsFix] " .. msg) end
+
+-- Puts back what is not back yet (items already worn or in the hands are skipped), so it can run more
+-- than once for the same list.
+local function reequipList(player, list, why)
+    if not player or type(list) ~= "table" or not hasEntries(list) then return 0 end
+    local n = 0
     local inv = player:getInventory()
     for kind, item in pairs(list) do
         if item and inv:contains(item, true) then
             if kind == PRIMARY_ITEM then
-                ISWorldObjectContextMenu.equip(player, player:getPrimaryHandItem(), item, true, false)
+                if player:getPrimaryHandItem() ~= item then
+                    ISWorldObjectContextMenu.equip(player, player:getPrimaryHandItem(), item, true, false)
+                    n = n + 1
+                end
             elseif kind == SECONDARY_ITEM then
-                ISWorldObjectContextMenu.equip(player, player:getSecondaryHandItem(), item, false, false)
+                if player:getSecondaryHandItem() ~= item then
+                    ISWorldObjectContextMenu.equip(player, player:getSecondaryHandItem(), item, false, false)
+                    n = n + 1
+                end
             elseif kind == TWO_HANDS_ITEM then
-                ISWorldObjectContextMenu.equip(player, player:getPrimaryHandItem(), item, true, true)
+                if player:getPrimaryHandItem() ~= item then
+                    ISWorldObjectContextMenu.equip(player, player:getPrimaryHandItem(), item, true, true)
+                    n = n + 1
+                end
             elseif not player:isEquippedClothing(item) then
                 ISInventoryPaneContextMenu.wearItem(item, player:getPlayerNum())
+                n = n + 1
             end
         end
+    end
+    if n > 0 then log("exercise: putting back " .. n .. " item(s) (" .. why .. ")") end
+    return n
+end
+
+local function reequip(ui, why)
+    if not ui or type(ui.itemsToReequip) ~= "table" or not hasEntries(ui.itemsToReequip) then return end
+    local list = ui.itemsToReequip
+    ui.itemsToReequip = {}
+    ui.currentExercice = nil
+    reequipList(ui.player, list, why or "exercise ended")
+end
+
+-- Fallback that does not depend on the fitness window or on other mods' action code: once the exercise has
+-- started, wait until the player is no longer exercising and the action queue has been empty for a moment.
+local function isExercising(player)
+    local ok, r = pcall(function() return player:getFitness():getCurrentExe() end)
+    if ok and r then return true end
+    local q = ISTimedActionQueue.getTimedActionQueue(player)
+    if q and q.queue then
+        for _, a in ipairs(q.queue) do
+            if a and a.Type == "ISFitnessAction" then return true end
+        end
+    end
+    return false
+end
+
+local function pollExercise(player)
+    local st = fitPending[player:getPlayerNum()]
+    if not st then return end
+    if isExercising(player) then st.started = true st.idle = 0 return end
+    local q = ISTimedActionQueue.getTimedActionQueue(player)
+    if q and q.queue and #q.queue > 0 then st.idle = 0 return end
+    st.idle = (st.idle or 0) + 1
+    -- not started after a long while: the exercise was cancelled before it began
+    if (st.started and st.idle >= 30) or (not st.started and st.idle >= 300) then
+        fitPending[player:getPlayerNum()] = nil
+        reequipList(player, st.list, st.started and "exercise over" or "exercise cancelled")
     end
 end
 
@@ -142,7 +193,7 @@ local function install()
         ISFitnessUI.update = function(self)
             if self.currentExercice and not self.player:getFitness():getCurrentExe() and queueEmpty(self.player) then
                 -- exercise cancelled before it started (or already over): put things back
-                pcall(reequip, self)
+                pcall(reequip, self, "window")
             end
         end
     end
@@ -173,7 +224,16 @@ local function install()
                 end
                 self.itemsToReequip = list
             end)
-            return origEquip(self, ...)
+            local r = origEquip(self, ...)
+            pcall(function()
+                if r ~= false and type(self.itemsToReequip) == "table" and hasEntries(self.itemsToReequip) then
+                    fitPending[self.player:getPlayerNum()] = { list = self.itemsToReequip, started = false, idle = 0 }
+                    local n = 0
+                    for _ in pairs(self.itemsToReequip) do n = n + 1 end
+                    log("exercise: took off " .. n .. " item(s), will put them back")
+                end
+            end)
+            return r
         end
     end
     if ISFitnessAction and not ISFitnessAction._RAAF then
@@ -181,12 +241,12 @@ local function install()
         local origStop, origPerform = ISFitnessAction.stop, ISFitnessAction.perform
         ISFitnessAction.stop = function(self, ...)
             local r = origStop(self, ...)
-            pcall(reequip, self.fitnessUI)
+            pcall(reequip, self.fitnessUI, "exercise stopped")
             return r
         end
         ISFitnessAction.perform = function(self, ...)
             local r = origPerform(self, ...)
-            pcall(reequip, self.fitnessUI)
+            pcall(reequip, self.fitnessUI, "exercise finished")
             return r
         end
     end
@@ -215,6 +275,7 @@ end
 Events.OnGameStart.Add(install)
 Events.OnPlayerUpdate.Add(function(player)
     if not player or not player:isLocalPlayer() then return end
+    if fitPending[player:getPlayerNum()] then pcall(pollExercise, player) end
     if maskPending then pcall(restoreHeadGear, player) end
     if wrungPending then pcall(restoreWrung, player) end
 end)

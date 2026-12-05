@@ -1,4 +1,4 @@
-version=6
+version=1
 id=3849601243
 title=Re-equip After Exercise, Wringing and Welding (B42)
 description=[h1]Re-equip After Exercise, Wringing and Welding (B42)[/h1]
@@ -22,6 +22,7 @@ description=[*]3: head gear goes back on after jobs that put the welding mask on
 description=[*]4: wrung clothes (pants too) are worn again whatever menu started the wringing.
 description=[*]5: fixed an error repeated every frame (and gear not put back after exercising): the game's Lua has no next().
 description=[*]6: wrung clothes are put back on once the wringing is over, found by item ID (multiplayer could replace the item object).
+description=[*]7: after exercising, a last check once you stop exercising puts back any bag or vest that is still off (whatever ended the exercise).
 description=[/list]
 tags=Build 42;Clothing/Armor;Misc;Multiplayer
 visibility=public
