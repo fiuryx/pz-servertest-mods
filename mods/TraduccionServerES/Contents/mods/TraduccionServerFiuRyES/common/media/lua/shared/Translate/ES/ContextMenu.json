@@ -3579,5 +3579,7 @@
     "ContextMenu_RB_OpenCharger": "Abrir cargador AA",
     "ContextMenu_RB_OpenCarton": "Abrir caja",
     "ContextMenu_RB_MakeCarton": "Meter %1 paquetes en una caja",
-    "ContextMenu_SDC_PickSecurity": "Forzar cerradura de seguridad con tarjeta"
+    "ContextMenu_SDC_PickSecurity": "Forzar cerradura de seguridad con tarjeta",
+    "ContextMenu_RC_InstallAdapter": "Poner adaptador de coche de 12 V",
+    "ContextMenu_RC_RemoveAdapter": "Quitar adaptador de coche de 12 V"
 }

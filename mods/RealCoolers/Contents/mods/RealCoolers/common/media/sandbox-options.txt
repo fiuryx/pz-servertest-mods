@@ -1,0 +1,55 @@
+VERSION = 1,
+
+option RealCoolers.PacksToCool
+{
+	type = double, min = 0.5, max = 30.0, default = 2.0,
+	page = RealCoolers, translation = RealCoolers_PacksToCool,
+}
+
+option RealCoolers.PacksToFreeze
+{
+	type = double, min = 0.0, max = 30.0, default = 6.0,
+	page = RealCoolers, translation = RealCoolers_PacksToFreeze,
+}
+
+option RealCoolers.CoolerHours
+{
+	type = double, min = 1.0, max = 240.0, default = 12.0,
+	page = RealCoolers, translation = RealCoolers_CoolerHours,
+}
+
+option RealCoolers.AmbientHours
+{
+	type = double, min = 0.5, max = 48.0, default = 2.0,
+	page = RealCoolers, translation = RealCoolers_AmbientHours,
+}
+
+option RealCoolers.FreezeHours
+{
+	type = double, min = 0.5, max = 48.0, default = 6.0,
+	page = RealCoolers, translation = RealCoolers_FreezeHours,
+}
+
+option RealCoolers.FoodLoad
+{
+	type = integer, min = 0, max = 100, default = 5,
+	page = RealCoolers, translation = RealCoolers_FoodLoad,
+}
+
+option RealCoolers.UseWeather
+{
+	type = boolean, default = true,
+	page = RealCoolers, translation = RealCoolers_UseWeather,
+}
+
+option RealCoolers.AdapterNeedsEngine
+{
+	type = boolean, default = false,
+	page = RealCoolers, translation = RealCoolers_AdapterNeedsEngine,
+}
+
+option RealCoolers.AdapterDrain
+{
+	type = double, min = 0.0, max = 50.0, default = 2.0,
+	page = RealCoolers, translation = RealCoolers_AdapterDrain,
+}

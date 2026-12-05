@@ -1,0 +1,21 @@
+{
+    "Sandbox_RealCoolers": "Neveras realistas",
+    "Sandbox_RealCoolers_PacksToCool": "Acumuladores congelados para enfriar",
+    "Sandbox_RealCoolers_PacksToCool_tooltip": "Cuántos acumuladores de frío totalmente congelados (sumados) necesita una nevera para mantener la comida fría como un frigorífico. Un acumulador industrial cuenta como 3.",
+    "Sandbox_RealCoolers_PacksToFreeze": "Acumuladores congelados para congelar",
+    "Sandbox_RealCoolers_PacksToFreeze_tooltip": "A partir de este número de acumuladores congelados (sumados) la nevera congela la comida. 0 = nunca.",
+    "Sandbox_RealCoolers_CoolerHours": "Horas que dura un acumulador en la nevera",
+    "Sandbox_RealCoolers_CoolerHours_tooltip": "Horas que mantiene el frío un acumulador congelado dentro de una nevera vacía a 20 C. Con más acumuladores dura más; la comida y el calor hacen que se descongelen antes.",
+    "Sandbox_RealCoolers_AmbientHours": "Horas que dura un acumulador fuera de la nevera",
+    "Sandbox_RealCoolers_AmbientHours_tooltip": "Horas que tarda en calentarse un acumulador congelado fuera de una nevera, frigorífico o congelador (a 20 C).",
+    "Sandbox_RealCoolers_FreezeHours": "Horas para congelar un acumulador",
+    "Sandbox_RealCoolers_FreezeHours_tooltip": "Horas que necesita un acumulador caliente en un congelador con corriente para congelarse del todo. En un frigorífico solo se enfría a medias.",
+    "Sandbox_RealCoolers_FoodLoad": "Descongelación extra por cada comida (%%)",
+    "Sandbox_RealCoolers_FoodLoad_tooltip": "Cada comida dentro de la nevera hace que los acumuladores se descongelen este porcentaje más rápido.",
+    "Sandbox_RealCoolers_UseWeather": "Influye la temperatura del tiempo",
+    "Sandbox_RealCoolers_UseWeather_tooltip": "Los acumuladores se descongelan antes con calor y más despacio con frío.",
+    "Sandbox_RealCoolers_AdapterNeedsEngine": "El adaptador de coche necesita el motor encendido",
+    "Sandbox_RealCoolers_AdapterNeedsEngine_tooltip": "Desactivado: con el motor apagado el adaptador funciona con la batería del coche (y la gasta).",
+    "Sandbox_RealCoolers_AdapterDrain": "Batería del coche gastada por hora (%%)",
+    "Sandbox_RealCoolers_AdapterDrain_tooltip": "Carga de la batería del coche que gasta el adaptador por hora con el motor apagado."
+}

@@ -1,0 +1,37 @@
+version=1
+title=Real Coolers - Cold Packs and Car Adapter (B42)
+description=[h1]Real Coolers - Cold Packs and Car Adapter (B42)[/h1]
+description=Add-on for [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3682702613]Sunshi's Cooler System[/url] (required): coolers work like real ones.
+description=
+description=[h2]Cold packs[/h2]
+description=[list]
+description=[*]Cold packs have to be frozen first: a few hours in a powered freezer (a fridge only gets them half cold).
+description=[*]Out of a cooler they thaw in a couple of hours. Inside a cooler they last many hours; the packs of a cooler share the work, so more packs last longer.
+description=[*]Food in the cooler and hot weather make them thaw faster; cold weather slower.
+description=[*]Enough frozen packs keep the food cold like a fridge; many of them freeze it. When they thaw, the cooler stops cooling.
+description=[*]Right-click a cold pack to see how cold it is, and a cooler to see if it is cooling and for about how long.
+description=[/list]
+description=
+description=[h2]12 V car adapter[/h2]
+description=[list]
+description=[*]Crafted with a screwdriver and pliers, 2 electronics scrap and 2 electric wires (Electricity 2).
+description=[*]Fit it on a cooler (right-click the cooler). While the cooler is in a vehicle (seat, trunk, glove box) it cools without packs, and its packs slowly get cold.
+description=[*]With the engine off it runs from the car battery and drains it (or only with the engine on, as you choose).
+description=[/list]
+description=
+description=[h2]Sandbox options (Real Coolers page)[/h2]
+description=[list]
+description=[*]Frozen packs needed to keep food cold (2) and to freeze it (6, 0 = never). An industrial cold pack counts as 3.
+description=[*]Hours a frozen pack lasts in a cooler (12) and outside one (2), hours to freeze it (6).
+description=[*]Extra thaw per food item, weather temperature on/off.
+description=[*]Car adapter: engine needed or not, car battery used per hour.
+description=[/list]
+description=
+description=Everything is worked out by the server: multiplayer ready. English and Spanish.
+description=
+description=[h2]Changelog[/h2]
+description=[list]
+description=[*]1: first version.
+description=[/list]
+tags=Build 42;Multiplayer;Food;Misc
+visibility=public

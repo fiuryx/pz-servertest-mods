@@ -1,0 +1,21 @@
+{
+    "Sandbox_RealCoolers": "Real Coolers",
+    "Sandbox_RealCoolers_PacksToCool": "Frozen packs to keep food cold",
+    "Sandbox_RealCoolers_PacksToCool_tooltip": "How many fully frozen cold packs (added up) a cooler needs to keep food cold like a fridge. An industrial cold pack counts as 3.",
+    "Sandbox_RealCoolers_PacksToFreeze": "Frozen packs to freeze food",
+    "Sandbox_RealCoolers_PacksToFreeze_tooltip": "From this many frozen cold packs (added up) the cooler freezes the food. 0 = never.",
+    "Sandbox_RealCoolers_CoolerHours": "Hours a frozen pack lasts in a cooler",
+    "Sandbox_RealCoolers_CoolerHours_tooltip": "Hours one frozen cold pack keeps cold inside an empty cooler at 20 C. More packs last longer; food and heat make them thaw faster.",
+    "Sandbox_RealCoolers_AmbientHours": "Hours a frozen pack lasts outside a cooler",
+    "Sandbox_RealCoolers_AmbientHours_tooltip": "Hours a frozen cold pack takes to warm up when it is not in a cooler, fridge or freezer (at 20 C).",
+    "Sandbox_RealCoolers_FreezeHours": "Hours to freeze a pack",
+    "Sandbox_RealCoolers_FreezeHours_tooltip": "Hours a warm cold pack needs in a powered freezer to freeze solid. In a fridge it only gets half cold.",
+    "Sandbox_RealCoolers_FoodLoad": "Extra thaw per food item (%%)",
+    "Sandbox_RealCoolers_FoodLoad_tooltip": "Each food item in the cooler makes the packs thaw this much faster.",
+    "Sandbox_RealCoolers_UseWeather": "Weather temperature matters",
+    "Sandbox_RealCoolers_UseWeather_tooltip": "Packs thaw faster in hot weather and slower in cold weather.",
+    "Sandbox_RealCoolers_AdapterNeedsEngine": "Car adapter needs the engine on",
+    "Sandbox_RealCoolers_AdapterNeedsEngine_tooltip": "Off: with the engine off the adapter runs from the car battery (and drains it).",
+    "Sandbox_RealCoolers_AdapterDrain": "Car battery used per hour (%%)",
+    "Sandbox_RealCoolers_AdapterDrain_tooltip": "Car battery charge the adapter uses per hour while the engine is off."
+}

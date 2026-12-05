@@ -13773,5 +13773,17 @@
     "IGUI_SDC_NeedCardAndScrew": "Necesito una tarjeta y un destornillador.",
     "IGUI_SDC_Unlocked": "¡Abierta!",
     "IGUI_SDC_Fail": "La cerradura no ha cedido. Debería intentarlo de nuevo.",
-    "IGUI_SDC_CardBroke": "La tarjeta se ha partido."
+    "IGUI_SDC_CardBroke": "La tarjeta se ha partido.",
+    "IGUI_RC_PackInfo": "Acumulador de frío: %1%% (%2)",
+    "IGUI_RC_Frozen": "congelado",
+    "IGUI_RC_Icy": "helado",
+    "IGUI_RC_Cool": "fresco",
+    "IGUI_RC_AlmostWarm": "casi caliente",
+    "IGUI_RC_Warm": "caliente",
+    "IGUI_RC_CoolerCooling": "Enfriando: %1 acumuladores congelados, unas %2 h",
+    "IGUI_RC_CoolerFreezing": "Congelando: %1 acumuladores congelados, unas %2 h",
+    "IGUI_RC_CoolerAdapter": "Enfriando con el adaptador de coche",
+    "IGUI_RC_CoolerOff": "No enfría: %1 acumuladores congelados (necesita %2)",
+    "IGUI_RC_CoolerUnknown": "Nevera: mete acumuladores congelados para enfriar",
+    "IGUI_RC_HasAdapter": "Tiene adaptador de coche de 12 V"
 }

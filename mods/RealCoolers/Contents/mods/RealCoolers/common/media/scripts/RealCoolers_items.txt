@@ -1,0 +1,35 @@
+module Base
+{
+	/* 12 V car adapter for the portable cooler: installed on a cooler, it cools while the cooler is in a
+	   vehicle (seat, trunk, glove box). */
+	item CoolerCarAdapter
+	{
+		DisplayCategory = Electronics,
+		ItemType = base:normal,
+		Weight = 0.3,
+		Icon = CoolerCarAdapter,
+		WorldStaticModel = CarBatteryCharger,
+		DisplayName = 12 V Cooler Car Adapter,
+	}
+
+	craftRecipe MakeCoolerCarAdapter
+	{
+		timedAction = MakingElectrical,
+		time = 200,
+		SkillRequired = Electricity:2,
+		Tags = AnySurfaceCraft,
+		category = Electrical,
+		xpAward = Electricity:10,
+		inputs
+		{
+			item 1 tags[base:screwdriver] mode:keep flags[Prop1],
+			item 1 tags[base:pliers] mode:keep flags[MayDegradeVeryLight],
+			item 2 [Base.ElectronicsScrap] flags[NoBrokenItems],
+			item 2 [Base.ElectricWire],
+		}
+		outputs
+		{
+			item 1 Base.CoolerCarAdapter,
+		}
+	}
+}

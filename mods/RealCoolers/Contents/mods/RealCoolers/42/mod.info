@@ -1,0 +1,7 @@
+name=Real Coolers - Cold Packs and Car Adapter (B42)
+id=RealCoolers
+require=\SunshiCS
+poster=poster.png
+versionMin=42.20
+modversion=1.0.0
+description=Coolers work like real ones: cold packs must be frozen first and thaw over the hours (faster with more food and in hot weather). Enough frozen packs keep food cold, many freeze it. A 12 V car adapter lets a cooler run from a vehicle. Add-on for Sunshi's Cooler System. Multiplayer ready.

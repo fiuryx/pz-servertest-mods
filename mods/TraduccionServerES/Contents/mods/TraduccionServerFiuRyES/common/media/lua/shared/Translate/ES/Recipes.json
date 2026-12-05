@@ -7934,5 +7934,6 @@
     "MakeRechargeableBatteryCharger": "Fabricar cargador de pilas",
     "InsertRechargeableBatteryGB": "Poner pila recargable",
     "InsertRechargeableBatteryGG": "Poner pila recargable",
-    "InsertRechargeableBatteryLynx": "Poner pila recargable"
+    "InsertRechargeableBatteryLynx": "Poner pila recargable",
+    "MakeCoolerCarAdapter": "Fabricar adaptador de coche de 12 V para nevera"
 }

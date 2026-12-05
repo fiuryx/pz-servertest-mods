@@ -1,0 +1,14 @@
+{
+    "IGUI_RC_PackInfo": "Cold pack: %1%% (%2)",
+    "IGUI_RC_Frozen": "frozen",
+    "IGUI_RC_Icy": "icy",
+    "IGUI_RC_Cool": "cool",
+    "IGUI_RC_AlmostWarm": "almost warm",
+    "IGUI_RC_Warm": "warm",
+    "IGUI_RC_CoolerCooling": "Cooling: %1 frozen packs, about %2 h left",
+    "IGUI_RC_CoolerFreezing": "Freezing: %1 frozen packs, about %2 h left",
+    "IGUI_RC_CoolerAdapter": "Cooling with the car adapter",
+    "IGUI_RC_CoolerOff": "Not cooling: %1 frozen packs (needs %2)",
+    "IGUI_RC_CoolerUnknown": "Cooler: put frozen cold packs in it to cool",
+    "IGUI_RC_HasAdapter": "Has a 12 V car adapter"
+}

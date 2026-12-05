@@ -25340,5 +25340,6 @@
     "Base.RechargeableBattery": "Pila recargable Zombiecell",
     "Base.RechargeableBatteryPack": "Pilas recargables Zombiecell (paquete de 4)",
     "Base.RechargeableBatteryCharger": "Cargador de pilas Zombiecell (4 x AA)",
-    "Base.RechargeableBatteryCarton": "Pilas recargables Zombiecell (caja de 15 paquetes)"
+    "Base.RechargeableBatteryCarton": "Pilas recargables Zombiecell (caja de 15 paquetes)",
+    "Base.CoolerCarAdapter": "Adaptador de coche de 12 V para nevera"
 }
