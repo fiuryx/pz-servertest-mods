@@ -37,7 +37,22 @@ local origValid = ISInventoryTransferAction.isValid
 function ISInventoryTransferAction:isValid(...)
     local r = origValid(self, ...)
     if not r and isBinder(self.destContainer) then
-        print("[BookBinders] isValid=false item=" .. tostring(self.item and self.item:getFullType()))
+        local info = {}
+        pcall(function()
+            local it, src, dst = self.item, self.srcContainer, self.destContainer
+            info[#info + 1] = "item=" .. tostring(it and it:getFullType())
+            info[#info + 1] = "srcHas=" .. tostring(src and it and src:contains(it))
+            info[#info + 1] = "started=" .. tostring(self.started)
+            info[#info + 1] = "dontAdd=" .. tostring(self.dontAdd)
+            info[#info + 1] = "consumed=" .. tostring(it and it:getIsCraftingConsumed())
+            info[#info + 1] = "seat=" .. tostring(self.isTransferIntoVehicleSeatFromOutside)
+            info[#info + 1] = "allowed=" .. tostring(dst and it and dst:isItemAllowed(it))
+            info[#info + 1] = "room=" .. tostring(dst and it and dst:hasRoomFor(self.character, it))
+            info[#info + 1] = "consistent=" .. tostring(isItemTransactionConsistent(it, src, dst, nil, self.character))
+            info[#info + 1] = "exists=" .. tostring(dst:isExistYet()) .. "/" .. tostring(src:isExistYet())
+            info[#info + 1] = "orig=" .. tostring(getFilenameOfClosure and getFilenameOfClosure(origValid))
+        end)
+        print("[BookBinders] isValid=false " .. table.concat(info, " "))
     end
     return r
 end
