@@ -128,10 +128,10 @@ if (-not (Test-Path $SteamCmd)) {
     Remove-Item $zip
 }
 
-if (Test-Path $UserFile) { $usuario = (Get-Content $UserFile -Raw).Trim() }
+if (Test-Path $UserFile) { $usuario = ([IO.File]::ReadAllText($UserFile)).Trim([char]0xFEFF, ' ', "`r", "`n") }
 if (-not $usuario) {
     $usuario = Read-Host 'Tu usuario de Steam (el de iniciar sesion, no el apodo)'
-    Set-Content -Path $UserFile -Value $usuario -Encoding UTF8
+    [IO.File]::WriteAllText($UserFile, $usuario, (New-Object System.Text.UTF8Encoding($false)))
 }
 
 # --- Ficheros .vdf de cada mod ---
@@ -170,5 +170,6 @@ if ($code -eq 0) {
     Write-Host 'reinicia el servidor para que la cargue.' -ForegroundColor Green
 } else {
     Write-Host "SteamCMD termino con codigo $code. Mira los mensajes de arriba." -ForegroundColor Red
+    Write-Host "Si el usuario era incorrecto, borra $UserFile y vuelve a lanzarlo." -ForegroundColor Red
 }
 Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue
