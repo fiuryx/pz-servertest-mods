@@ -1,4 +1,5 @@
 version=1
+id=3851730522
 title=Book Binders - 4x Books per Shelf (B42)
 description=[h1]Book Binders - 4x Books per Shelf (B42)[/h1]
 description=Ring binders to keep your library tidy and fit about [b]four times as many books[/b] on a shelf.
@@ -21,5 +22,5 @@ description=[h2]Changelog[/h2]
 description=[list]
 description=[*]1: first version.
 description=[/list]
-tags=Build 42;Multiplayer;Misc
+tags=Build 42;Misc;Multiplayer
 visibility=public
