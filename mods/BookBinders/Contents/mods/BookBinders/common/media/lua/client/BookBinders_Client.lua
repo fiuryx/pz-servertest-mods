@@ -2,6 +2,8 @@
 -- the cover of the icon (IconColorMask) and is saved and sent to everyone like a rename (item colour +
 -- syncItemFields). Renaming is the game's own "Rename" (More > Rename), as for any bag.
 require "BookBinders_Accept"
+require "ISUI/ISButton"
+require "ISUI/ISInventoryPage"
 
 BookBinders.COLORS = {
     { key = "Red",       r = 178, g = 44,  b = 44  },
@@ -48,3 +50,46 @@ Events.OnFillInventoryObjectContextMenu.Add(function(playerNum, context, items)
         o.color = swatch(c)
     end
 end)
+
+-- The container buttons down the side of the inventory window show the bag's plain icon, without the
+-- colour mask. For a binder, draw the cover mask on top in the binder's colour, like the item list does.
+local maskTex
+local function getMask()
+    if maskTex == nil then
+        maskTex = getTexture("media/textures/Item_BookBinder_Mask.png") or false
+    end
+    return maskTex or nil
+end
+
+local function renderWithMask(self)
+    ISButton.render(self)
+    local item = self.bbBinder
+    local mask = item and self.image and getMask()
+    if not mask then return end
+    local r, g, b = item:getColorRed(), item:getColorGreen(), item:getColorBlue()
+    local alpha = self.textureColor and self.textureColor.a or 1
+    if self.forcedWidthImage and self.forcedHeightImage then
+        self:drawTextureScaledAspect(mask, (self.width / 2) - (self.forcedWidthImage / 2),
+            (self.height / 2) - (self.forcedHeightImage / 2), self.forcedWidthImage, self.forcedHeightImage, alpha, r, g, b)
+    elseif self.image:getWidthOrig() <= self.width and self.image:getHeightOrig() <= self.height then
+        self:drawTextureScaled(mask, (self.width / 2) - (self.image:getWidthOrig() / 2),
+            (self.height / 2) - (self.image:getHeightOrig() / 2), self.image:getWidthOrig(), self.image:getHeightOrig(), alpha, r, g, b)
+    else
+        self:drawTextureScaledAspect(mask, 0, 0, self.width, self.height, alpha, r, g, b)
+    end
+end
+
+local origAddContainerButton = ISInventoryPage.addContainerButton
+function ISInventoryPage:addContainerButton(container, texture, name, tooltip)
+    local button = origAddContainerButton(self, container, texture, name, tooltip)
+    if button then
+        local item = container and container:getContainingItem()
+        if item and item:getFullType() == "Base.BookBinder" then
+            button.bbBinder = item
+            button.render = renderWithMask
+        else
+            button.bbBinder = nil
+        end
+    end
+    return button
+end
