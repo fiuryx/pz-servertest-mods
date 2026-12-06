@@ -1,0 +1,7 @@
+name=Nested Containers B42 - Multi-move Fix
+id=NestedContainersMultiMoveFix
+require=\NestedContainersB42
+loadModAfter=\NestedContainersB42
+description=Moving several items into or out of a bag inside a shelf, crate, trunk or another bag now moves all of them, instead of stopping after the first with "Take it out of the bag first". Requires Nested Containers B42.
+poster=poster.png
+versionMin=42.0

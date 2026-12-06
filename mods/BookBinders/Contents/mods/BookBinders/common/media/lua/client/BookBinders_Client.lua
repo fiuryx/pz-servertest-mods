@@ -94,25 +94,3 @@ function ISInventoryPage:addContainerButton(container, texture, name, tooltip)
     return button
 end
 
--- Moving several items into a binder at once: after the first one, another mod's check on the move
--- says the next items are not valid (every vanilla check passes: the item is still in its source, the
--- binder takes it and has room, and the server would accept the move), so only one item was moved.
--- For a binder, accept the move when those vanilla checks pass. The server still checks every move.
-require "TimedActions/ISInventoryTransferAction"
-local origIsValid = ISInventoryTransferAction.isValid
-function ISInventoryTransferAction:isValid(...)
-    if origIsValid(self, ...) then return true end
-    local item, src, dst = self.item, self.srcContainer, self.destContainer
-    if not item or not src or not dst or not self.started then return false end
-    local bag = dst:getContainingItem()
-    if not bag or bag:getFullType() ~= BookBinders.TYPE then return false end
-    local ok = false
-    pcall(function()
-        ok = src:contains(item) and not item:getIsCraftingConsumed()
-            and dst:isItemAllowed(item) and dst:hasRoomFor(self.character, item)
-            and isItemTransactionConsistent(item, src, dst, nil, self.character)
-            and not self.isTransferIntoVehicleSeatFromOutside
-    end)
-    if ok then self.dontAdd = false end
-    return ok
-end
