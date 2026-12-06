@@ -1,0 +1,8 @@
+{
+    "UI_NCBG_Title": "Nested Containers - Bag Groups",
+    "UI_NCBG_Threshold": "Group the bags of a container from",
+    "UI_NCBG_Threshold_tip": "When a container holds at least this many bags, their buttons are folded under a small +N button. Click it to show or hide them.",
+    "UI_NCBG_Never": "Never",
+    "UI_NCBG_Show": "Show %1 bags",
+    "UI_NCBG_Hide": "Hide %1 bags"
+}

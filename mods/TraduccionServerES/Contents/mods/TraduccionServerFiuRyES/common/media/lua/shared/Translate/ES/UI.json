@@ -8121,5 +8121,11 @@
     "UI_RAAF_Wring": "Después de escurrir ropa",
     "UI_RAAF_Wring_tooltip": "Vuelve a ponerte la ropa que llevabas puesta al escurrirla.",
     "UI_RAAF_Mask": "Después de usar la máscara de soldar",
-    "UI_RAAF_Mask_tooltip": "Te quita la máscara de soldar y te vuelve a poner lo que llevabas en la cabeza."
+    "UI_RAAF_Mask_tooltip": "Te quita la máscara de soldar y te vuelve a poner lo que llevabas en la cabeza.",
+    "UI_NCBG_Title": "Nested Containers - Grupos de bolsas",
+    "UI_NCBG_Threshold": "Agrupar las bolsas de un contenedor a partir de",
+    "UI_NCBG_Threshold_tip": "Cuando un contenedor tiene al menos este número de bolsas, sus botones se recogen bajo un pequeño botón +N. Púlsalo para mostrarlas u ocultarlas.",
+    "UI_NCBG_Never": "Nunca",
+    "UI_NCBG_Show": "Mostrar %1 bolsas",
+    "UI_NCBG_Hide": "Ocultar %1 bolsas"
 }
