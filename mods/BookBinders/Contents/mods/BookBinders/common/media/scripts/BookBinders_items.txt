@@ -1,0 +1,70 @@
+module Base
+{
+	/* Ring binder for books: holds 5 skill books (or 10 magazines / recipe magazines) and counts 80 %%
+	   less of their weight, so a bookshelf (40) fits about 160 books instead of 40. */
+	item BookBinder
+	{
+		DisplayCategory = Literature,
+		ItemType = base:container,
+		Weight = 0.25,
+		Capacity = 5,
+		WeightReduction = 80,
+		Icon = BookBinder,
+		IconColorMask = BookBinder_Mask,
+		ColorRed = 52,
+		ColorGreen = 86,
+		ColorBlue = 150,
+		OpenSound = OpenBag,
+		CloseSound = CloseBag,
+		PutInSound = PutItemInBag,
+		AcceptItemFunction = BookBinders.AcceptItem,
+		WorldStaticModel = BookBinder_Ground,
+		DisplayName = Book Binder,
+		Tooltip = Tooltip_BookBinder,
+	}
+
+	model BookBinder_Ground
+	{
+		mesh = WorldItems/BookBinder,
+		texture = WorldItems/BookBinder,
+		scale = 1.0,
+	}
+
+	craftRecipe MakeBookBinder
+	{
+		timedAction = Making,
+		time = 150,
+		Tags = AnySurfaceCraft,
+		category = Miscellaneous,
+		inputs
+		{
+			item 10 [Base.SheetPaper2] flags[IsExclusive],
+			item 1 [Base.Stapler] mode:keep,
+			item 2 [Base.Staples],
+			item 1 [Base.HolePuncher] mode:keep,
+		}
+		outputs
+		{
+			item 1 Base.BookBinder,
+		}
+	}
+
+	craftRecipe MakeBookBinderFromMagazines
+	{
+		timedAction = Making,
+		time = 150,
+		Tags = AnySurfaceCraft,
+		category = Miscellaneous,
+		inputs
+		{
+			item 10 [Base.Magazine;Base.MagazineCrossword;Base.MagazineWordsearch;Base.TVMagazine;Base.Newspaper;Base.Magazine_Art;Base.Magazine_Business;Base.Magazine_Car;Base.Magazine_Childs;Base.Magazine_Cinema;Base.Magazine_Crime;Base.Magazine_Fashion;Base.Magazine_Firearm;Base.Magazine_Gaming;Base.Magazine_Golf;Base.Magazine_Health;Base.Magazine_Hobby;Base.Magazine_Horror;Base.Magazine_Humor;Base.Magazine_Military;Base.Magazine_Music;Base.Magazine_Outdoors;Base.Magazine_Police;Base.Magazine_Popular;Base.Magazine_Rich;Base.Magazine_Science;Base.Magazine_Sports;Base.Magazine_Tech;Base.Magazine_Teens],
+			item 1 [Base.Stapler] mode:keep,
+			item 2 [Base.Staples],
+			item 1 [Base.HolePuncher] mode:keep,
+		}
+		outputs
+		{
+			item 1 Base.BookBinder,
+		}
+	}
+}

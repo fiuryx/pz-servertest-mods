@@ -1,0 +1,50 @@
+-- Book Binders: colour of the binder. Right-click a binder > Binder colour > pick one. The colour goes on
+-- the cover of the icon (IconColorMask) and is saved and sent to everyone like a rename (item colour +
+-- syncItemFields). Renaming is the game's own "Rename" (More > Rename), as for any bag.
+require "BookBinders_Accept"
+
+BookBinders.COLORS = {
+    { key = "Red",       r = 178, g = 44,  b = 44  },
+    { key = "Orange",    r = 214, g = 112, b = 34  },
+    { key = "Yellow",    r = 222, g = 186, b = 46  },
+    { key = "Green",     r = 62,  g = 140, b = 70  },
+    { key = "Teal",      r = 42,  g = 128, b = 128 },
+    { key = "Blue",      r = 52,  g = 86,  b = 150 },
+    { key = "Purple",    r = 110, g = 64,  b = 150 },
+    { key = "Pink",      r = 206, g = 98,  b = 150 },
+    { key = "Brown",     r = 118, g = 78,  b = 44  },
+    { key = "Grey",      r = 120, g = 124, b = 130 },
+    { key = "Black",     r = 40,  g = 40,  b = 44  },
+    { key = "White",     r = 225, g = 225, b = 220 },
+}
+
+local function setColor(item, c, playerNum)
+    item:setColorRed(c.r / 255)
+    item:setColorGreen(c.g / 255)
+    item:setColorBlue(c.b / 255)
+    pcall(function() item:setColor(Color.new(c.r / 255, c.g / 255, c.b / 255, 1)) end)
+    item:setCustomColor(true)
+    item:syncItemFields()
+    local pdata = getPlayerData(playerNum)
+    if pdata then
+        pdata.playerInventory:refreshBackpacks()
+        pdata.lootInventory:refreshBackpacks()
+    end
+end
+
+local function swatch(c)
+    return { r = c.r / 255, g = c.g / 255, b = c.b / 255, a = 1 }
+end
+
+Events.OnFillInventoryObjectContextMenu.Add(function(playerNum, context, items)
+    local item = items and items[1]
+    if item and not instanceof(item, "InventoryItem") then item = item.items and item.items[1] end
+    if not item or item:getFullType() ~= "Base.BookBinder" then return end
+    local parent = context:addOption(getText("ContextMenu_BookBinder_Color"))
+    local sub = ISContextMenu:getNew(context)
+    context:addSubMenu(parent, sub)
+    for _, c in ipairs(BookBinders.COLORS) do
+        local o = sub:addOption(getText("ContextMenu_BookBinder_Color_" .. c.key), item, setColor, c, playerNum)
+        o.color = swatch(c)
+    end
+end)

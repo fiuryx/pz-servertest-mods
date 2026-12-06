@@ -3581,5 +3581,18 @@
     "ContextMenu_RB_MakeCarton": "Meter %1 paquetes en una caja",
     "ContextMenu_SDC_PickSecurity": "Forzar cerradura de seguridad con tarjeta",
     "ContextMenu_RC_InstallAdapter": "Poner adaptador de coche de 12 V",
-    "ContextMenu_RC_RemoveAdapter": "Quitar adaptador de coche de 12 V"
+    "ContextMenu_RC_RemoveAdapter": "Quitar adaptador de coche de 12 V",
+    "ContextMenu_BookBinder_Color": "Color del archivador",
+    "ContextMenu_BookBinder_Color_Red": "Rojo",
+    "ContextMenu_BookBinder_Color_Orange": "Naranja",
+    "ContextMenu_BookBinder_Color_Yellow": "Amarillo",
+    "ContextMenu_BookBinder_Color_Green": "Verde",
+    "ContextMenu_BookBinder_Color_Teal": "Verde azulado",
+    "ContextMenu_BookBinder_Color_Blue": "Azul",
+    "ContextMenu_BookBinder_Color_Purple": "Morado",
+    "ContextMenu_BookBinder_Color_Pink": "Rosa",
+    "ContextMenu_BookBinder_Color_Brown": "Marrón",
+    "ContextMenu_BookBinder_Color_Grey": "Gris",
+    "ContextMenu_BookBinder_Color_Black": "Negro",
+    "ContextMenu_BookBinder_Color_White": "Blanco"
 }
