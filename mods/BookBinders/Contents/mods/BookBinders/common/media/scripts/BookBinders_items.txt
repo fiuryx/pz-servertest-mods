@@ -1,14 +1,15 @@
 module Base
 {
-	/* Ring binder for books: holds 5 skill books (or 10 magazines / recipe magazines) and counts 80 %%
-	   less of their weight, so a bookshelf (40) fits about 160 books instead of 40. */
+	/* Ring binder for books: holds 5 skill books (or 10 magazines / recipe magazines). The paper inside
+	   weighs a fifth (BookBinders_Weight.lua; the game's WeightReduction only works on equipped bags), so a
+	   bookshelf (40) fits about 160 books instead of 40. The 5 limit is checked in BookBinders_Accept.lua. */
 	item BookBinder
 	{
 		DisplayCategory = Literature,
 		ItemType = base:container,
 		Weight = 0.25,
 		Capacity = 5,
-		WeightReduction = 80,
+		WeightReduction = 0,
 		Icon = BookBinder,
 		IconColorMask = BookBinder_Mask,
 		ColorRed = 52,
