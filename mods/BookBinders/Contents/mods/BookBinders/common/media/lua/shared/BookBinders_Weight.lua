@@ -34,7 +34,9 @@ local function processContainer(container, inBinder, depth)
         if item:IsLiterature() then
             apply(item, inBinder and BookBinders.isPaper(item))
         elseif instanceof(item, "InventoryContainer") then
-            processContainer(item:getInventory(), item:getFullType() == BookBinders.TYPE, depth + 1)
+            local isBinder = item:getFullType() == BookBinders.TYPE
+            if isBinder and isServer() and BookBinders.checkColor(item) then item:syncItemFields() end
+            processContainer(item:getInventory(), isBinder, depth + 1)
         end
     end
 end
@@ -47,7 +49,9 @@ local function processSquare(sq)
             if item:IsLiterature() then
                 apply(item, false)
             elseif instanceof(item, "InventoryContainer") then
-                processContainer(item:getInventory(), item:getFullType() == BookBinders.TYPE, 1)
+                local isBinder = item:getFullType() == BookBinders.TYPE
+                if isBinder and isServer() and BookBinders.checkColor(item) then item:syncItemFields() end
+                processContainer(item:getInventory(), isBinder, 1)
             end
         end
     end

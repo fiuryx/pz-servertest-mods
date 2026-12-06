@@ -1,6 +1,6 @@
 -- Book Binders: colour of the binder. Right-click a binder > Binder colour > pick one. The colour goes on
--- the cover of the icon (IconColorMask) and is saved and sent to everyone like a rename (item colour +
--- syncItemFields). Renaming is the game's own "Rename" (More > Rename), as for any bag.
+-- the cover of the icon (IconColorMask). In multiplayer the server sets it (the colour sent by
+-- syncItemFields from a client is not the one the game saves) and sends it to everyone. Renaming is the game's own "Rename" (More > Rename), as for any bag.
 require "BookBinders_Accept"
 require "ISUI/ISButton"
 require "ISUI/ISInventoryPage"
@@ -21,12 +21,12 @@ BookBinders.COLORS = {
 }
 
 local function setColor(item, c, playerNum)
-    item:setColorRed(c.r / 255)
-    item:setColorGreen(c.g / 255)
-    item:setColorBlue(c.b / 255)
-    pcall(function() item:setColor(Color.new(c.r / 255, c.g / 255, c.b / 255, 1)) end)
-    item:setCustomColor(true)
-    item:syncItemFields()
+    local r, g, b = c.r / 255, c.g / 255, c.b / 255
+    BookBinders.applyColor(item, r, g, b)
+    if isClient() then
+        -- The server sets and saves the colour and sends it to everyone (BookBinders_Server.lua).
+        sendClientCommand(getSpecificPlayer(playerNum), "BookBinders", "setColor", { id = item:getID(), r = r, g = g, b = b })
+    end
     local pdata = getPlayerData(playerNum)
     if pdata then
         pdata.playerInventory:refreshBackpacks()
