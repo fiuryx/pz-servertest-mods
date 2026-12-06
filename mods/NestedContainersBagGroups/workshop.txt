@@ -1,4 +1,5 @@
 version=1
+id=3852102393
 title=Nested Containers B42 - Bag Groups
 description=[h1]Nested Containers B42 - Bag Groups[/h1]
 description=Add-on for [b]Nested Containers B42[/b] (required). Singleplayer and Multiplayer.

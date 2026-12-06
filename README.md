@@ -45,7 +45,7 @@ Cada carpeta de `mods/` es una carpeta de subida al Workshop tal cual (`workshop
 | RealCoolers | Real Coolers - Cold Packs and Car Adapter (B42) | RealCoolers | [3851449620](https://steamcommunity.com/sharedfiles/filedetails/?id=3851449620) |
 | BookBinders | Book Binders - 4x Books per Shelf (B42) | BookBinders | [3851730522](https://steamcommunity.com/sharedfiles/filedetails/?id=3851730522) |
 | NestedContainersMultiMoveFix | Nested Containers B42 - Multi-move Fix | NestedContainersMultiMoveFix | [3852097057](https://steamcommunity.com/sharedfiles/filedetails/?id=3852097057) |
-| NestedContainersBagGroups | Nested Containers B42 - Bag Groups | NestedContainersBagGroups | (pendiente) |
+| NestedContainersBagGroups | Nested Containers B42 - Bag Groups | NestedContainersBagGroups | [3852102393](https://steamcommunity.com/sharedfiles/filedetails/?id=3852102393) |
 
 KeyRingPlusReborn, LightSwitchBacklightFixed y BCMIExtension parten del código de sus autores originales; el crédito está en su `workshop.txt`.
 
