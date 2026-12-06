@@ -44,7 +44,7 @@ Cada carpeta de `mods/` es una carpeta de subida al Workshop tal cual (`workshop
 | SecurityDoorCards | Simple Lockpicking - Security Door Cards (B42) | SecurityDoorCards | [3851401234](https://steamcommunity.com/sharedfiles/filedetails/?id=3851401234) |
 | RealCoolers | Real Coolers - Cold Packs and Car Adapter (B42) | RealCoolers | [3851449620](https://steamcommunity.com/sharedfiles/filedetails/?id=3851449620) |
 | BookBinders | Book Binders - 4x Books per Shelf (B42) | BookBinders | [3851730522](https://steamcommunity.com/sharedfiles/filedetails/?id=3851730522) |
-| NestedContainersMultiMoveFix | Nested Containers B42 - Multi-move Fix | NestedContainersMultiMoveFix | (pendiente) |
+| NestedContainersMultiMoveFix | Nested Containers B42 - Multi-move Fix | NestedContainersMultiMoveFix | [3852097057](https://steamcommunity.com/sharedfiles/filedetails/?id=3852097057) |
 
 KeyRingPlusReborn, LightSwitchBacklightFixed y BCMIExtension parten del código de sus autores originales; el crédito está en su `workshop.txt`.
 
