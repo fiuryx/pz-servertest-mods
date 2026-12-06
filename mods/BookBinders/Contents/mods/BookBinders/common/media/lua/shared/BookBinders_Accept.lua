@@ -14,10 +14,38 @@ local NOT_BOOKS = {
     ["Base.BookBinder"] = true,
 }
 
-function BookBinders.AcceptItem(container, item)
-    if not item or not instanceof(item, "Literature") then return false end
-    local t = item:getFullType()
-    if NOT_BOOKS[t] then return false end
+local function categoryOf(item)
     local cat = item:getDisplayCategory()
-    return cat ~= nil and CATEGORIES[cat] == true
+    if (cat == nil or cat == "") and item:getScriptItem() then
+        cat = item:getScriptItem():getDisplayCategory()
+    end
+    return cat
+end
+
+local lastLog = {}
+local function log(item, ok, why)
+    local t = item and item:getFullType() or "nil"
+    local key = t .. tostring(ok)
+    local now = getTimestampMs()
+    if lastLog[key] and now - lastLog[key] < 2000 then return end
+    lastLog[key] = now
+    print("[BookBinders] " .. t .. " -> " .. tostring(ok) .. " (" .. tostring(why) .. ")")
+end
+
+function BookBinders.AcceptItem(container, item)
+    if not item then return false end
+    local ok, res, why = pcall(function()
+        if not item:IsLiterature() then return false, "not literature" end
+        local t = item:getFullType()
+        if NOT_BOOKS[t] then return false, "excluded" end
+        local cat = categoryOf(item)
+        if cat ~= nil and CATEGORIES[cat] == true then return true, cat end
+        return false, "category " .. tostring(cat)
+    end)
+    if not ok then
+        print("[BookBinders] AcceptItem error: " .. tostring(res))
+        return false
+    end
+    log(item, res, why)
+    return res == true
 end
