@@ -99,7 +99,9 @@ local RECIPES = { InsertRechargeableBattery = true, InsertRechargeableBatteryGB 
 
 local function recipeName(option)
     local r = option.param1
-    if r == nil or type(r) ~= "userdata" then return nil end
+    -- Other options carry other objects as param1 (items, players...). Calling getName on one without
+    -- that method is logged as an error even inside pcall, so only ask craft recipes.
+    if r == nil or type(r) ~= "userdata" or not instanceof(r, "CraftRecipe") then return nil end
     local ok, n = pcall(function() return r:getName() end)
     return ok and n or nil
 end

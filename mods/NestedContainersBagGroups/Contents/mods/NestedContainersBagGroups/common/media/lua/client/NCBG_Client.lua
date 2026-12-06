@@ -1,10 +1,10 @@
 -----------------------------------------------------------------------------------------------
 -- Nested Containers B42 - Bag Groups
 -- When a container holds many bags, Nested Containers adds a button for each one and the column
--- of container buttons gets very long. With this, the bags inside a container are folded under a
--- small "+N" button once there are at least X of them (Options > Mods, default 4). Click it to
--- show them, click it again to fold them. Each container remembers whether you opened it (until
--- you quit the game).
+-- of container buttons gets very long. With this, once a container holds at least X bags (Options >
+-- Mods, default 4) only its first bag stays in the column, with a "+N" badge: click it to show the
+-- others, click the "-" badge corner to fold them again. Each container remembers whether you
+-- opened it (until you quit the game).
 --
 -- The bag buttons are only hidden, never removed: crafting, "loot all", Proximity Inventory and
 -- the other mods that read the list of containers still see every bag. If the container you have
@@ -89,44 +89,102 @@ local function depthOf(button)
     return button.ncb42Depth or 0
 end
 
--- Small "+N" / "-" button under a container whose bags are grouped. Not part of page.backpacks.
-local function onToggle(page, button)
+-- The first bag of a group stays in the column and carries a badge: "+N" when the group is folded
+-- (click it to open the group), "-" when it is open (click the badge corner to fold it again).
+-- Using a real bag button keeps the group working with CleanUI's grid and with mods that reorder
+-- the column.
+local BADGE_W = 0.62   -- part of the button the badge covers (bottom-right corner)
+
+local function renderBadge(self)
+    local prev = self.ncbgPrevRender
+    if prev == nil then
+        local cls = getmetatable(self)
+        prev = cls and cls.render or ISButton.render
+    end
+    prev(self)
+    local text = self.ncbgBadge
+    if not text then return end
+    local font = UIFont.Small
+    local tw = getTextManager():MeasureStringX(font, text) + 6
+    local th = getTextManager():getFontHeight(font)
+    local x, y = self.width - tw - 1, self.height - th - 1
+    self:drawRect(x, y, tw, th, 0.85, 0.12, 0.22, 0.42)
+    self:drawRectBorder(x, y, tw, th, 1, 0.55, 0.7, 1)
+    self:drawText(text, x + 3, y, 1, 1, 1, 1, font)
+end
+
+local function clearBadge(button)
+    if button.ncbgWrapped then
+        button.render = button.ncbgPrevRender
+        button.ncbgPrevRender = nil
+        button.ncbgWrapped = nil
+    end
+    button.ncbgBadge = nil
+    button.ncbgKey = nil
+    if button.ncbgBaseTip ~= nil then
+        button:setTooltip(button.ncbgBaseTip ~= false and button.ncbgBaseTip or nil)
+        button.ncbgBaseTip = nil
+    end
+    if button.ncbgOrigClick then
+        button.onclick = button.ncbgOrigClick
+        button.ncbgOrigClick = nil
+    end
+end
+
+local function onGroupClick(target, button, ...)
     local key = button.ncbgKey
-    if key == nil then return end
-    if NCBG.expanded[key] then NCBG.expanded[key] = nil else NCBG.expanded[key] = true end
-    NCBG.layout(page)
+    local page = button.ncbgPage
+    local orig = button.ncbgOrigClick or ISInventoryPage.onBackpackClick
+    if key and page then
+        if not NCBG.expanded[key] then
+            NCBG.expanded[key] = true
+        else
+            local mx, my = button:getMouseX(), button:getMouseY()
+            if mx >= button.width * (1 - BADGE_W) and my >= button.height * (1 - BADGE_W) then
+                NCBG.expanded[key] = nil
+            end
+        end
+    end
+    local r = orig(target, button, ...)
+    if page then NCBG.layout(page) end
+    return r
 end
 
-local function getToggle(page, i)
-    page.ncbgToggles = page.ncbgToggles or {}
-    local t = page.ncbgToggles[i]
-    if t == nil then
-        t = ISButton:new(0, 0, page.buttonSize, math.floor(page.buttonSize / 2), "", page, nil)
-        t.anchorLeft = false
-        t.anchorRight = true
-        t:initialise()
-        t:setFont(UIFont.Small)
-        t.onclick = function(target, b) onToggle(page, b) end
-        page.ncbgToggles[i] = t
+local function setBadge(page, button, key, text, tip)
+    if not button.ncbgWrapped then
+        button.ncbgPrevRender = rawget(button, "render")
+        button.render = renderBadge
+        button.ncbgWrapped = true
     end
-    if t:getParent() ~= page.containerButtonPanel then
-        page.containerButtonPanel:addChild(t)
+    button.ncbgBadge = text
+    button.ncbgKey = key
+    button.ncbgPage = page
+    if button.onclick ~= onGroupClick then
+        button.ncbgOrigClick = button.onclick
+        button.onclick = onGroupClick
     end
-    t:setWidth(page.buttonSize)
-    t:setHeight(math.max(14, math.floor(page.buttonSize / 2)))
-    t:setVisible(true)
-    return t
+    if button.ncbgBaseTip == nil then button.ncbgBaseTip = button.tooltip or false end
+    local base = button.ncbgBaseTip ~= false and button.ncbgBaseTip or ""
+    button:setTooltip(base .. " <LINE> <RGB:0.6,0.75,1> " .. tip)
 end
 
--- Hides the bags of folded groups and puts the buttons one under the other again.
+-- Position of the n-th visible button: CleanUI's grid if it is there, else the vanilla column.
+local function positionOf(page, n)
+    if page.cleanUIGetContainerButtonPosition then
+        return page:cleanUIGetContainerButtonPosition(n)
+    end
+    return 0, (n - 1) * page.buttonSize - 1
+end
+
+-- Hides the bags of folded groups and puts the buttons one after the other again.
 function NCBG.layout(page)
     if page == nil or page.backpacks == nil or page.containerButtonPanel == nil then return end
     local list = page.backpacks
     local n = #list
     local limit = threshold()
 
-    -- which buttons start a group, and how far it goes
-    local groups = {}         -- index of parent -> { last = index, count = bags directly inside, key = key }
+    -- which buttons hold a group, and how far it goes
+    local groups = {}
     if limit > 0 then
         for i = 1, n do
             local d = depthOf(list[i])
@@ -137,57 +195,58 @@ function NCBG.layout(page)
                 if dj == d + 1 then count = count + 1 end
                 last = j
             end
-            if count >= limit then
+            if count >= limit and last > i + 1 then
                 local key = keyOf(list[i].inventory)
                 local open = key ~= nil and NCBG.expanded[key] == true
-                -- the container on screen is inside this group: open it
                 if not open then
-                    for j = i + 1, last do
+                    -- the container on screen is inside this group (not the first bag): open it
+                    for j = i + 2, last do
                         if list[j].inventory == page.inventory then open = true; break end
                     end
                 end
-                groups[i] = { last = last, count = last - i, direct = count, key = key, open = open }
+                groups[i] = { last = last, direct = count, key = key, open = open }
             end
         end
     end
 
-    -- hide / show and stack them again
+    for i = 1, n do clearBadge(list[i]) end
+
     local hiddenUntil = 0
-    local y = -1
-    local used = 0
+    local visible = 0
+    local lastBottom = 0
     for i = 1, n do
         local b = list[i]
         local hidden = i <= hiddenUntil
         b:setVisible(not hidden)
         if not hidden then
+            visible = visible + 1
+            local x, y = positionOf(page, visible)
+            b:setX(x)
             b:setY(y)
-            y = y + page.buttonSize
+            lastBottom = math.max(lastBottom, b:getBottom())
             local g = groups[i]
-            if g then
-                used = used + 1
-                local t = getToggle(page, used)
-                t.ncbgKey = g.key
-                t:setY(y)
+            if g and g.key then
+                local first = list[i + 1]
                 if g.open then
-                    t:setTitle("-")
-                    t:setTooltip(getText("UI_NCBG_Hide", g.direct))
+                    setBadge(page, first, g.key, "-", getText("UI_NCBG_Hide", g.direct))
                 else
-                    t:setTitle("+" .. tostring(g.direct))
-                    t:setTooltip(getText("UI_NCBG_Show", g.direct))
+                    setBadge(page, first, g.key, "+" .. tostring(g.direct - 1), getText("UI_NCBG_Show", g.direct))
+                    -- the first bag stays, the rest of the group is folded
+                    -- show the first bag (and nothing below it), hide the rest of the group
+                    visible = visible + 1
+                    local fx, fy = positionOf(page, visible)
+                    first:setVisible(true)
+                    first:setX(fx)
+                    first:setY(fy)
+                    lastBottom = math.max(lastBottom, first:getBottom())
+                    for j = i + 2, g.last do list[j]:setVisible(false) end
                     hiddenUntil = g.last
                 end
-                y = y + t:getHeight()
             end
         end
     end
-    -- toggles not used this time
-    for i = used + 1, #(page.ncbgToggles or {}) do
-        local t = page.ncbgToggles[i]
-        t:setVisible(false)
-        if t:getParent() == page.containerButtonPanel then page.containerButtonPanel:removeChild(t) end
-    end
     if n > 0 then
-        page.containerButtonPanel:setScrollHeight(math.max(y, 0))
+        page.containerButtonPanel:setScrollHeight(lastBottom + (page.padding or 0))
     end
 end
 
@@ -200,18 +259,22 @@ Events.OnRefreshInventoryWindowContainers.Add(function(page, state)
     if state == "end" then safeLayout(page) end
 end)
 
-local origSizeChanged = ISInventoryPage.onInventoryContainerSizeChanged
-function ISInventoryPage:onInventoryContainerSizeChanged(...)
-    local r = origSizeChanged(self, ...)
-    for _, t in ipairs(self.ncbgToggles or {}) do t:setWidth(self.buttonSize) end
-    safeLayout(self)
-    return r
+-- Wrapped when the game starts, after CleanUI and the other inventory mods have set up their versions.
+local function wrap(name, after)
+    local orig = ISInventoryPage[name]
+    if type(orig) ~= "function" then return end
+    ISInventoryPage[name] = function(self, ...)
+        local r = orig(self, ...)
+        after(self, ...)
+        return r
+    end
 end
 
--- Selecting a container (click, keys, mouse wheel) also opens the group it is in.
-local origSelect = ISInventoryPage.selectContainer
-function ISInventoryPage:selectContainer(button, ...)
-    local r = origSelect(self, button, ...)
-    if button and not button:isVisible() then safeLayout(self) end
-    return r
-end
+Events.OnGameStart.Add(function()
+    wrap("onInventoryContainerSizeChanged", function(self) safeLayout(self) end)
+    wrap("cleanUIApplyScaleSettings", function(self) safeLayout(self) end)
+    -- selecting a container that is folded away (keys, mouse wheel) opens its group
+    wrap("selectContainer", function(self, button)
+        if button and button.getIsVisible and not button:getIsVisible() then safeLayout(self) end
+    end)
+end)

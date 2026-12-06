@@ -33,6 +33,7 @@ description=[b]Changelog[/b]
 description=[list]
 description=[*]1: first version.
 description=[*]2: rechargeable battery comes back from any item (it did not from some flashlights), battery icon on the insert option, charger window texts translated, Video Game Consoles add-on.
+description=[*]3: no more Lua errors when opening the right-click menu on items.
 description=[/list]
 tags=Build 42;Items;Misc;Multiplayer
 visibility=public
