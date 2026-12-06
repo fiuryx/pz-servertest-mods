@@ -1,15 +1,8 @@
 {
     "ContextMenu_BookBinder_Color": "Binder colour",
     "ContextMenu_BookBinder_Color_Red": "Red",
-    "ContextMenu_BookBinder_Color_Orange": "Orange",
-    "ContextMenu_BookBinder_Color_Yellow": "Yellow",
-    "ContextMenu_BookBinder_Color_Green": "Green",
-    "ContextMenu_BookBinder_Color_Teal": "Teal",
-    "ContextMenu_BookBinder_Color_Blue": "Blue",
-    "ContextMenu_BookBinder_Color_Purple": "Purple",
-    "ContextMenu_BookBinder_Color_Pink": "Pink",
-    "ContextMenu_BookBinder_Color_Brown": "Brown",
     "ContextMenu_BookBinder_Color_Grey": "Grey",
     "ContextMenu_BookBinder_Color_Black": "Black",
-    "ContextMenu_BookBinder_Color_White": "White"
+    "ContextMenu_BookBinder_Color_White": "White",
+    "ContextMenu_BookBinder_Color_Books": "%1 books"
 }

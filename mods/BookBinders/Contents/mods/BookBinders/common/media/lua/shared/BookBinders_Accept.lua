@@ -13,14 +13,6 @@ BookBinders.TYPE = "Base.BookBinder"
 BookBinders.LIMIT = 5
 BookBinders.FACTOR = 0.2
 
--- Temporary diagnostic log (throttled), to find why several books are not moved at once.
-local lastDebug = {}
-function BookBinders.debug(msg)
-    local now = getTimestampMs()
-    if lastDebug[msg] and now - lastDebug[msg] < 3000 then return end
-    lastDebug[msg] = now
-    print("[BookBinders] " .. (isServer() and "server " or "client ") .. msg)
-end
 
 local CATEGORIES = { Literature = true, SkillBook = true, RecipeResource = true }
 
@@ -59,19 +51,14 @@ function BookBinders.isPaper(item)
 end
 
 local function check(container, item)
-    if not BookBinders.isPaper(item) then
-        BookBinders.debug("reject " .. item:getFullType() .. ": not paper")
-        return false
-    end
+    if not BookBinders.isPaper(item) then return false end
     local total = BookBinders.baseWeight(item)
     local items = container:getItems()
     for i = 0, items:size() - 1 do
         local it = items:get(i)
         if it ~= item then total = total + BookBinders.baseWeight(it) end
     end
-    local ok = total <= BookBinders.LIMIT + 0.001
-    if not ok then BookBinders.debug("reject " .. item:getFullType() .. ": full (" .. tostring(total) .. ")") end
-    return ok
+    return total <= BookBinders.LIMIT + 0.001
 end
 
 function BookBinders.AcceptItem(container, item)
