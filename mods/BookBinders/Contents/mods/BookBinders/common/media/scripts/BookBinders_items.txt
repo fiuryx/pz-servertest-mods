@@ -30,6 +30,8 @@ module Base
 		scale = 1.0,
 	}
 
+	/* 10 of any paper (sheets, magazines, comics, newspapers, recipe magazines, brochures, fliers, mail,
+	   cards...), mixed as you like; never books, paperbacks or ID documents. 30 staples (a box has 32). */
 	craftRecipe MakeBookBinder
 	{
 		timedAction = Making,
@@ -38,28 +40,9 @@ module Base
 		category = Miscellaneous,
 		inputs
 		{
-			item 10 [Base.SheetPaper2] flags[IsExclusive],
+			item 10 [Base.SmithingMag1;Base.SmithingMag2;Base.SmithingMag3;Base.SmithingMag4;Base.SmithingMag5;Base.SmithingMag6;Base.SmithingMag7;Base.SmithingMag8;Base.SmithingMag9;Base.SmithingMag10;Base.SmithingMag11;Base.RoseBagSeed_Empty;Base.PoppyBagSeed_Empty;Base.LavenderBagSeed_Empty;Base.CarrotBagSeed2_Empty;Base.BroccoliBagSeed2_Empty;Base.RedRadishBagSeed2_Empty;Base.StrewberrieBagSeed2_Empty;Base.TomatoBagSeed2_Empty;Base.PotatoBagSeed2_Empty;Base.CabbageBagSeed2_Empty;Base.BarleyBagSeed_Empty;Base.KaleBagSeed_Empty;Base.RyeBagSeed_Empty;Base.SweetPotatoBagSeed_Empty;Base.GreenpeasBagSeed_Empty;Base.OnionBagSeed_Empty;Base.GarlicBagSeed_Empty;Base.SoybeansBagSeed_Empty;Base.SugarBeetBagSeed_Empty;Base.WheatBagSeed_Empty;Base.BasilBagSeed_Empty;Base.ChamomileBagSeed_Empty;Base.ChivesBagSeed_Empty;Base.CilantroBagSeed_Empty;Base.MarigoldBagSeed_Empty;Base.OreganoBagSeed_Empty;Base.ParsleyBagSeed_Empty;Base.SageBagSeed_Empty;Base.RosemaryBagSeed_Empty;Base.ThymeBagSeed_Empty;Base.LettuceBagSeed_Empty;Base.BellPepperBagSeed_Empty;Base.CauliflowerBagSeed_Empty;Base.CucumberBagSeed_Empty;Base.LeekBagSeed_Empty;Base.LemonGrassBagSeed_Empty;Base.ZucchiniBagSeed_Empty;Base.WatermelonBagSeed_Empty;Base.HabaneroBagSeed_Empty;Base.JalapenoBagSeed_Empty;Base.BlackSageBagSeed_Empty;Base.BroadleafPlantainBagSeed_Empty;Base.ComfreyBagSeed_Empty;Base.CommonMallowBagSeed_Empty;Base.HempBagSeed_Empty;Base.HopsBagSeed_Empty;Base.MintBagSeed_Empty;Base.TurnipBagSeed_Empty;Base.WatermelonBagSeed_Empty;Base.WildGarlicBagSeed_Empty;Base.PumpkinBagSeed_Empty;Base.FlaxBagSeed_Empty;Base.SpinachBagSeed_Empty;Base.TobaccoBagSeed_Empty;Base.SunflowerBagSeed_Empty;Base.MagazineCrossword;Base.MagazineWordsearch;Base.ComicBook;Base.HottieZ;Base.Magazine;Base.Newspaper;Base.SheetPaper2;Base.TVMagazine;Base.Brochure;Base.BusinessCard;Base.BusinessCard_Personal;Base.BusinessCard_Nolans;Base.Catalog;Base.Flier;Base.Flier_Nolans;Base.IndexCard;Base.Magazine_Art;Base.Magazine_Business;Base.Magazine_Car;Base.Magazine_Childs;Base.Magazine_Cinema;Base.Magazine_Crime;Base.Magazine_Fashion;Base.Magazine_Firearm;Base.Magazine_Gaming;Base.Magazine_Golf;Base.Magazine_Health;Base.Magazine_Hobby;Base.Magazine_Horror;Base.Magazine_Humor;Base.Magazine_Military;Base.Magazine_Music;Base.Magazine_Outdoors;Base.Magazine_Police;Base.Magazine_Popular;Base.Magazine_Rich;Base.Magazine_Science;Base.Magazine_Sports;Base.Magazine_Tech;Base.Magazine_Teens;Base.MenuCard;Base.Receipt;Base.GraphPaper;Base.Note;Base.ScratchTicket;Base.ScratchTicket_Loser;Base.ScratchTicket_Winner;Base.Notepad;Base.Newspaper_Recent;Base.Newspaper_New;Base.Newspaper_Dispatch_New;Base.Newspaper_Herald_New;Base.Newspaper_Knews_New;Base.Newspaper_Times_New;Base.Magazine_New;Base.Magazine_Art_New;Base.Magazine_Business_New;Base.Magazine_Car_New;Base.Magazine_Childs_New;Base.Magazine_Cinema_New;Base.Magazine_Crime_New;Base.Magazine_Fashion_New;Base.Magazine_Firearm_New;Base.Magazine_Gaming_New;Base.Magazine_Golf_New;Base.Magazine_Health_New;Base.Magazine_Hobby_New;Base.Magazine_Horror_New;Base.Magazine_Humor_New;Base.Magazine_Military_New;Base.Magazine_Music_New;Base.Magazine_Outdoors_New;Base.Magazine_Police_New;Base.Magazine_Popular_New;Base.Magazine_Rich_New;Base.Magazine_Science_New;Base.Magazine_Sports_New;Base.Magazine_Tech_New;Base.Magazine_Teens_New;Base.TVMagazine_New;Base.HottieZ_New;Base.GenericMail;Base.LetterHandwritten;Base.Paperwork;Base.ArmorMag1;Base.ArmorMag2;Base.ArmorMag3;Base.ArmorMag4;Base.ArmorMag5;Base.ArmorMag6;Base.ArmorMag7;Base.CookingMag1;Base.CookingMag2;Base.CookingMag3;Base.CookingMag4;Base.CookingMag5;Base.CookingMag6;Base.ElectronicsMag1;Base.ElectronicsMag2;Base.ElectronicsMag3;Base.ElectronicsMag4;Base.ElectronicsMag5;Base.EngineerMagazine1;Base.EngineerMagazine2;Base.EngineerMagazine3;Base.FarmingMag1;Base.FarmingMag2;Base.FarmingMag3;Base.FarmingMag4;Base.FarmingMag5;Base.FarmingMag6;Base.FarmingMag7;Base.FarmingMag8;Base.FarmingMag9;Base.FishingMag1;Base.FishingMag2;Base.GlassmakingMag1;Base.GlassmakingMag2;Base.GlassmakingMag3;Base.HempMag1;Base.HerbalistMag;Base.HuntingMag1;Base.HuntingMag2;Base.HuntingMag3;Base.HuntingMag4;Base.KeyMag1;Base.KnittingMag1;Base.KnittingMag2;Base.MechanicMag1;Base.MechanicMag2;Base.MechanicMag3;Base.MetalworkMag1;Base.MetalworkMag2;Base.MetalworkMag3;Base.MetalworkMag4;Base.PrimitiveToolMag1;Base.PrimitiveToolMag2;Base.PrimitiveToolMag3;Base.TailoringMag1;Base.TailoringMag2;Base.TailoringMag3;Base.TailoringMag4;Base.TailoringMag5;Base.TailoringMag6;Base.TailoringMag7;Base.TailoringMag8;Base.TailoringMag9;Base.TailoringMag10;Base.TrickMag1;Base.TrickMag2;Base.WeaponMag1;Base.WeaponMag2;Base.WeaponMag3;Base.WeaponMag4;Base.WeaponMag5;Base.WeaponMag6;Base.WeaponMag7;Base.ArmorSchematic;Base.BSToolsSchematic;Base.CookwareSchematic;Base.ExplosiveSchematic;Base.MeleeWeaponSchematic;Base.SurvivalSchematic;Base.RecipeClipping;Base.SewingPattern;Base.ParkingTicket;Base.SpeedingTicket;Base.RadioMag1;Base.RadioMag2;Base.RadioMag3],
 			item 1 [Base.Stapler] mode:keep,
-			item 2 [Base.Staples],
-			item 1 [Base.HolePuncher] mode:keep,
-		}
-		outputs
-		{
-			item 1 Base.BookBinder,
-		}
-	}
-
-	craftRecipe MakeBookBinderFromMagazines
-	{
-		timedAction = Making,
-		time = 150,
-		Tags = AnySurfaceCraft,
-		category = Miscellaneous,
-		inputs
-		{
-			item 10 [Base.Magazine;Base.MagazineCrossword;Base.MagazineWordsearch;Base.TVMagazine;Base.Newspaper;Base.Magazine_Art;Base.Magazine_Business;Base.Magazine_Car;Base.Magazine_Childs;Base.Magazine_Cinema;Base.Magazine_Crime;Base.Magazine_Fashion;Base.Magazine_Firearm;Base.Magazine_Gaming;Base.Magazine_Golf;Base.Magazine_Health;Base.Magazine_Hobby;Base.Magazine_Horror;Base.Magazine_Humor;Base.Magazine_Military;Base.Magazine_Music;Base.Magazine_Outdoors;Base.Magazine_Police;Base.Magazine_Popular;Base.Magazine_Rich;Base.Magazine_Science;Base.Magazine_Sports;Base.Magazine_Tech;Base.Magazine_Teens],
-			item 1 [Base.Stapler] mode:keep,
-			item 2 [Base.Staples],
+			item 30 [Base.Staples],
 			item 1 [Base.HolePuncher] mode:keep,
 		}
 		outputs
