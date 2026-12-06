@@ -35,6 +35,13 @@ local EXTRA = {
     ["Base.CreditCard"] = true,
     ["Base.CreditCard_Stolen"] = true,
     ["Base.Badge"] = true,
+    -- ID cards (driver's licence, stolen and blank ones, press pass)
+    ["Base.IDcard"] = true,
+    ["Base.IDcard_Stolen"] = true,
+    ["Base.IDcard_Blank"] = true,
+    ["Base.IDcard_Female"] = true,
+    ["Base.IDcard_Male"] = true,
+    ["Base.PressID"] = true,
 }
 
 function AcceptItemFunction.KeyRingPlus(container, item)
