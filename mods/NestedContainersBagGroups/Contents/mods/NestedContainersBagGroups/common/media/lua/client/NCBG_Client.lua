@@ -188,6 +188,7 @@ function NCBG.layout(page)
 
     -- which buttons hold a group, and how far it goes
     local groups = {}
+    local anyGroup = false
     if limit > 0 then
         for i = 1, n do
             local d = depthOf(list[i])
@@ -208,6 +209,7 @@ function NCBG.layout(page)
                     end
                 end
                 groups[i] = { last = last, direct = count, key = key, open = open }
+                anyGroup = true
             end
         end
     end
@@ -219,7 +221,7 @@ function NCBG.layout(page)
         captureSlots(page)
         slots = page.ncbgSlots
     end
-    if next(groups) == nil then
+    if not anyGroup then
         -- nothing to fold: every button visible, in the place the column gave it
         for i = 1, n do
             list[i]:setVisible(true)
