@@ -296,13 +296,25 @@ local function readStatus(item, player, cfg)
     return { 1, "unread", ex }
 end
 
+-- Peso que llena un contenedor. Los archivadores de Book Binders reducen el peso del papel que
+-- guardan, asi que su llenado se cuenta con el peso normal del papel (lleno = 5 / 5).
+local function fillWeight(c)
+    local it = c and call(c, "getContainingItem")
+    if it and BookBinders and BookBinders.paperWeight and BookBinders.TYPE
+            and call(it, "getFullType") == BookBinders.TYPE then
+        local ok, w = pcall(BookBinders.paperWeight, c)
+        if ok and w then return w end
+    end
+    return c:getCapacityWeight()
+end
+
 -- Espacio ocupado de un contenedor que esta en la lista (mochilas, bolsas, carritos de
 -- Unified Carts...): { ratio, "capacity", { peso, capacidad } }. Vacio: sin barra.
 local function getBagSpace(item)
     if not instanceof(item, "InventoryContainer") then return nil end
     local c = call(item, "getItemContainer")
     if not c then return nil end
-    local okW, w = pcall(function() return c:getCapacityWeight() end)
+    local okW, w = pcall(function() return fillWeight(c) end)
     if not okW or not w or w <= 0 then return nil end
     local cap = nil
     local player = getSpecificPlayer(0)
@@ -907,7 +919,7 @@ local function drawContainerBar(button)
     if not button._EOC_t or now - button._EOC_t > CAP_TTL or button._EOC_inv ~= inv then
         button._EOC_t = now
         button._EOC_inv = inv
-        local okW, w = pcall(function() return inv:getCapacityWeight() end)
+        local okW, w = pcall(function() return fillWeight(inv) end)
         local cap = button.capacity
         -- inventario principal: el juego le pone al boton la capacidad del contenedor que
         -- estuviera seleccionado al refrescar (la de la mochila si pinchas en ella), asi que

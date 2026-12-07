@@ -284,3 +284,49 @@ Events.OnGameStart.Add(function()
         return button
     end
 end)
+
+-- The tooltip of a container shows the icons of what is inside, but without their colour: the newer
+-- skill books (carving, glassmaking...) share one white icon that the game tints. For a binder, the
+-- colour mask of each of those icons is drawn again on top, in the colour of the book. The icons
+-- follow the game's own layout: a row at the bottom, last item first, one icon per name.
+require "ISUI/ISToolTipInv"
+
+local function drawContentColours(self)
+    local item, tip = self.item, self.tooltip
+    if not item or not tip or item:getFullType() ~= BookBinders.TYPE then return end
+    local inv = item:getItemContainer()
+    if not inv or inv:getItems():isEmpty() then return end
+    local pad = 5
+    local size = math.max(16, getTextManager():getFontHeight(tip:getFont()))
+    local tx, ty = tip:getX(), tip:getY()
+    local y = ty + tip:getHeight() - pad - size
+    local x = tx + pad
+    local maxX = tx + tip:getWidth() - pad
+    local ox, oy = self:getAbsoluteX(), self:getAbsoluteY()
+    local seen = {}
+    local items = inv:getItems()
+    for i = items:size() - 1, 0, -1 do
+        local it = items:get(i)
+        local name = it:getName()
+        if name == nil or not seen[name] then
+            if name then seen[name] = true end
+            local mask = it:getTextureColorMask()
+            if mask then
+                self:drawTextureScaledAspect(mask, x - ox, y - oy, size, size, 1,
+                    it:getColorRed(), it:getColorGreen(), it:getColorBlue())
+            end
+            x = x + size + 1
+            if x + size > maxX then break end
+        end
+    end
+end
+
+-- wrapped when the game starts, after other UI mods have set up their tooltip
+Events.OnGameStart.Add(function()
+    local origTipRender = ISToolTipInv.render
+    function ISToolTipInv:render(...)
+        local r = origTipRender(self, ...)
+        pcall(drawContentColours, self)
+        return r
+    end
+end)

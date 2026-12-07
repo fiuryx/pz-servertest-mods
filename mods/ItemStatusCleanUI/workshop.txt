@@ -1,7 +1,7 @@
 version=1
 id=3842038747
-title=Item Status CleanUI (B42)
-description=[h1]Item Status CleanUI (B42)[/h1]
+title=Item Status (B42) [CleanUI Compatible]
+description=[h1]Item Status(B42) CleanUI Compatible[/h1]
 description=Shows coloured bars under the item icon in the CleanUI inventory and loot windows: condition of weapons and tools, remaining contents of consumables and freshness of food.
 description=
 description=[b]Features[/b]
@@ -47,6 +47,7 @@ description=[*]1.15: the capacity bar on the side container buttons went missing
 description=[*]1.16: the capacity bar of the main inventory button always uses your carry weight (as the window title does); with a bag selected it used the bag's capacity and showed green even when you were overloaded.
 description=[*]1.17: condition bar on vehicle parts (tires, brakes, doors, windows, tanks, seats...), with its own option.
 description=[*]1.18: Zombiecell rechargeable batteries show their charge in a bar that shrinks as they wear out with charge cycles.
+description=[*]1.19: Book Binders binders show how full they are with the normal weight of the paper inside (a full binder is a full bar).
 description=[/list]
 tags=Build 42;Food;Interface;Multiplayer;Weapons
 visibility=public
