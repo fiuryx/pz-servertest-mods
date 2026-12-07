@@ -168,29 +168,52 @@ local function setBadge(page, button, key, text, tip)
     button:setTooltip(base .. " <LINE> <RGB:0.6,0.75,1> " .. tip)
 end
 
--- Where CleanUI / the game put each button (in list order) right after building the column. Folded
--- buttons are taken out and the visible ones move up into these same places, so whatever layout the
--- column uses (vanilla, CleanUI grid, other mods) is kept.
-local function captureSlots(page)
-    local slots = {}
+-- The column as the game and the other mods left it after a refresh (CleanUI may sort it, put the
+-- floor last, use two columns...): every button visible, in the order it is seen, and the place of
+-- each. Folding only takes buttons out; the visible ones move up into these same places, in this
+-- same order, so the column keeps whatever look and order it had.
+local function rowTolerance(page)
+    return math.max(2, (page.buttonSize or 32) * 0.35)
+end
+
+local function captureColumn(page)
+    local seen = {}
     for i, b in ipairs(page.backpacks or {}) do
-        slots[i] = { x = b:getX(), y = b:getY() }
+        b:setVisible(true)
+        seen[#seen + 1] = { button = b, index = i, x = b:getX(), y = b:getY() }
     end
+    local tol = rowTolerance(page)
+    table.sort(seen, function(a, b)
+        if math.abs(a.y - b.y) > tol then return a.y < b.y end
+        if a.x ~= b.x then return a.x < b.x end
+        return a.index < b.index
+    end)
+    local order, slots = {}, {}
+    for k, e in ipairs(seen) do
+        order[k] = e.button
+        slots[k] = { x = e.x, y = e.y }
+    end
+    page.ncbgOrder = order
     page.ncbgSlots = slots
 end
 
--- Hides the bags of folded groups and puts the buttons one after the other again.
+-- Hides the bags of folded groups and moves the other buttons up.
 function NCBG.layout(page)
     if page == nil or page.backpacks == nil or page.containerButtonPanel == nil then return end
     local list = page.backpacks
     local n = #list
+    if page.ncbgOrder == nil or #page.ncbgOrder ~= n then captureColumn(page) end
+    local order, slots = page.ncbgOrder, page.ncbgSlots
     local limit = threshold()
 
-    -- which buttons hold a group, and how far it goes
-    local groups = {}
+    for i = 1, n do clearBadge(list[i]) end
+
+    -- groups follow the list order (a container, then the bags inside it)
+    local hide = {}
     local anyGroup = false
     if limit > 0 then
-        for i = 1, n do
+        local i = 1
+        while i <= n do
             local d = depthOf(list[i])
             local count, last = 0, i
             for j = i + 1, n do
@@ -208,68 +231,37 @@ function NCBG.layout(page)
                         if list[j].inventory == page.inventory then open = true; break end
                     end
                 end
-                groups[i] = { last = last, direct = count, key = key, open = open }
-                anyGroup = true
-            end
-        end
-    end
-
-    for i = 1, n do clearBadge(list[i]) end
-
-    local slots = page.ncbgSlots
-    if slots == nil or #slots ~= n then
-        captureSlots(page)
-        slots = page.ncbgSlots
-    end
-    if not anyGroup then
-        -- nothing to fold: every button visible, in the place the column gave it
-        for i = 1, n do
-            list[i]:setVisible(true)
-            list[i]:setX(slots[i].x)
-            list[i]:setY(slots[i].y)
-        end
-        return
-    end
-
-    local hiddenUntil = 0
-    local shown = {}          -- first bag of a folded group: already placed, keep it visible
-    local visible = 0
-    local lastBottom = 0
-    for i = 1, n do
-        local b = list[i]
-        local hidden = i <= hiddenUntil
-        if shown[i] then
-            b:setVisible(true)
-        else
-            b:setVisible(not hidden)
-        end
-        if not hidden then
-            visible = visible + 1
-            b:setX(slots[visible].x)
-            b:setY(slots[visible].y)
-            lastBottom = math.max(lastBottom, b:getBottom())
-            local g = groups[i]
-            if g and g.key then
-                local first = list[i + 1]
-                if g.open then
-                    setBadge(page, first, g.key, "-", getText("UI_NCBG_Hide", g.direct))
-                else
-                    setBadge(page, first, g.key, "+" .. tostring(g.direct - 1), getText("UI_NCBG_Show", g.direct))
-                    -- the first bag stays, the rest of the group is folded
-                    -- show the first bag (and nothing below it), hide the rest of the group
-                    visible = visible + 1
-                    first:setVisible(true)
-                    first:setX(slots[visible].x)
-                    first:setY(slots[visible].y)
-                    lastBottom = math.max(lastBottom, first:getBottom())
-                    for j = i + 2, g.last do list[j]:setVisible(false) end
-                    shown[i + 1] = true
-                    hiddenUntil = g.last
+                if key then
+                    anyGroup = true
+                    local first = list[i + 1]
+                    if open then
+                        setBadge(page, first, key, "-", getText("UI_NCBG_Hide", count))
+                    else
+                        setBadge(page, first, key, "+" .. tostring(count - 1), getText("UI_NCBG_Show", count))
+                        for j = i + 2, last do hide[list[j]] = true end
+                        i = last -- nothing inside a folded group is looked at again
+                    end
                 end
             end
+            i = i + 1
         end
     end
-    if n > 0 then
+
+    -- visible buttons take the places in the order the column showed them
+    local k = 0
+    local lastBottom = 0
+    for _, b in ipairs(order) do
+        if hide[b] then
+            b:setVisible(false)
+        else
+            k = k + 1
+            b:setVisible(true)
+            b:setX(slots[k].x)
+            b:setY(slots[k].y)
+            lastBottom = math.max(lastBottom, slots[k].y + b:getHeight())
+        end
+    end
+    if anyGroup then
         page.containerButtonPanel:setScrollHeight(lastBottom + (page.padding or 0))
     end
 end
@@ -279,16 +271,16 @@ local function safeLayout(page)
     if not ok then print("[NestedContainersBagGroups] " .. tostring(err)) end
 end
 
-Events.OnRefreshInventoryWindowContainers.Add(function(page, state)
-    if state == "end" then
-        -- buttons come from a pool: one hidden here before may now be another container
-        for _, b in ipairs(page.backpacks or {}) do b:setVisible(true) end
-        pcall(captureSlots, page)
-        safeLayout(page)
-    end
-end)
+local function freshLayout(page)
+    local ok, err = pcall(function()
+        captureColumn(page)
+        NCBG.layout(page)
+    end)
+    if not ok then print("[NestedContainersBagGroups] " .. tostring(err)) end
+end
 
--- Wrapped when the game starts, after CleanUI and the other inventory mods have set up their versions.
+-- Wrapped when the game starts, so it runs after CleanUI and the other inventory mods have
+-- finished building and sorting the column.
 local function wrap(name, after)
     local orig = ISInventoryPage[name]
     if type(orig) ~= "function" then return end
@@ -299,14 +291,18 @@ local function wrap(name, after)
     end
 end
 
-Events.OnGameStart.Add(function()
-    local function relayout(self)
-        for _, b in ipairs(self.backpacks or {}) do b:setVisible(true) end
-        self.ncbgSlots = nil   -- the column placed every button again: take the new places
-        safeLayout(self)
+-- Buttons come from a pool: one folded away before may now be another container. Show them all
+-- again before the other mods sort the column (CleanUI only sorts the visible ones).
+Events.OnRefreshInventoryWindowContainers.Add(function(page, state)
+    if state == "end" then
+        for _, b in ipairs(page.backpacks or {}) do b:setVisible(true) end
     end
-    wrap("onInventoryContainerSizeChanged", relayout)
-    wrap("cleanUIApplyScaleSettings", relayout)
+end)
+
+Events.OnGameStart.Add(function()
+    wrap("refreshBackpacks", freshLayout)
+    wrap("onInventoryContainerSizeChanged", freshLayout)
+    wrap("cleanUIApplyScaleSettings", freshLayout)
     -- selecting a container that is folded away (keys, mouse wheel) opens its group
     wrap("selectContainer", function(self, button)
         if button and button.getIsVisible and not button:getIsVisible() then safeLayout(self) end
