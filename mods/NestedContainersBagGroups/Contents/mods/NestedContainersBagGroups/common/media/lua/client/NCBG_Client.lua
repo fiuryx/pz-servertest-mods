@@ -2,8 +2,8 @@
 -- Nested Containers B42 - Bag Groups
 -- When a container holds many bags, Nested Containers adds a button for each one and the column
 -- of container buttons gets very long. With this, once a container holds at least X bags (Options >
--- Mods, default 4) only its first bag stays in the column, with a "+N" badge: click it to show the
--- others, click the "-" badge corner to fold them again. Each container remembers whether you
+-- Mods, default 4) only its first bag stays in the column, with a "+N" badge: click the badge to
+-- show the others, click the "-" badge to fold them again (the rest of the button selects the bag). Each container remembers whether you
 -- opened it (until you quit the game).
 --
 -- The bag buttons are only hidden, never removed: crafting, "loot all", Proximity Inventory and
@@ -90,10 +90,10 @@ local function depthOf(button)
 end
 
 -- The first bag of a group stays in the column and carries a badge: "+N" when the group is folded
--- (click it to open the group), "-" when it is open (click the badge corner to fold it again).
+-- (click the badge to open the group), "-" when it is open (click the badge to fold it again).
+-- Clicking the rest of the button selects that bag as usual.
 -- Using a real bag button keeps the group working with CleanUI's grid and with mods that reorder
 -- the column.
-local BADGE_W = 0.62   -- part of the button the badge covers (bottom-right corner)
 
 local function renderBadge(self)
     local prev = self.ncbgPrevRender
@@ -108,6 +108,7 @@ local function renderBadge(self)
     local tw = getTextManager():MeasureStringX(font, text) + 6
     local th = getTextManager():getFontHeight(font)
     local x, y = self.width - tw - 1, self.height - th - 1
+    self.ncbgBadgeRect = { x = x, y = y, w = tw, h = th }
     self:drawRect(x, y, tw, th, 0.85, 0.12, 0.22, 0.42)
     self:drawRectBorder(x, y, tw, th, 1, 0.55, 0.7, 1)
     self:drawText(text, x + 3, y, 1, 1, 1, 1, font)
@@ -120,6 +121,7 @@ local function clearBadge(button)
         button.ncbgWrapped = nil
     end
     button.ncbgBadge = nil
+    button.ncbgBadgeRect = nil
     button.ncbgKey = nil
     if button.ncbgBaseTip ~= nil then
         button:setTooltip(button.ncbgBaseTip ~= false and button.ncbgBaseTip or nil)
@@ -131,19 +133,23 @@ local function clearBadge(button)
     end
 end
 
+-- Only the badge itself opens or folds the group; the rest of the button selects that bag as usual.
+local function onBadge(button)
+    local r = button.ncbgBadgeRect
+    if r == nil then return false end
+    local mx, my = button:getMouseX(), button:getMouseY()
+    local m = 2
+    return mx >= r.x - m and mx <= r.x + r.w + m and my >= r.y - m and my <= r.y + r.h + m
+end
+
 local function onGroupClick(target, button, ...)
     local key = button.ncbgKey
     local page = button.ncbgPage
     local orig = button.ncbgOrigClick or ISInventoryPage.onBackpackClick
-    if key and page then
-        if not NCBG.expanded[key] then
-            NCBG.expanded[key] = true
-        else
-            local mx, my = button:getMouseX(), button:getMouseY()
-            if mx >= button.width * (1 - BADGE_W) and my >= button.height * (1 - BADGE_W) then
-                NCBG.expanded[key] = nil
-            end
-        end
+    if key and page and onBadge(button) then
+        if NCBG.expanded[key] then NCBG.expanded[key] = nil else NCBG.expanded[key] = true end
+        NCBG.layout(page)
+        return
     end
     local r = orig(target, button, ...)
     if page then NCBG.layout(page) end
