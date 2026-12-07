@@ -200,12 +200,19 @@ local function captureColumn(page)
         slots[k] = { x = e.x, y = e.y }
     end
     -- the places themselves come from the column layout when it can tell them (CleanUI), so a
-    -- button left out of place by another mod does not shift the others
-    if page.cleanUIGetContainerButtonPosition then
+    -- button left out of place by another mod does not shift the others. The grid may start a few
+    -- places down (CleanUI's own buttons above, e.g. "Equipped"): start where the first button is.
+    if page.cleanUIGetContainerButtonPosition and #seen > 0 then
         local ok = pcall(function()
             if page.cleanUIUpdateContainerPanelMetrics then page:cleanUIUpdateContainerPanelMetrics() end
+            local base = nil
+            for b = 1, #seen + 8 do
+                local x, y = page:cleanUIGetContainerButtonPosition(b)
+                if math.abs(x - seen[1].x) < 2 and math.abs(y - seen[1].y) < 2 then base = b; break end
+            end
+            if base == nil then return end
             for k = 1, #order do
-                local x, y = page:cleanUIGetContainerButtonPosition(k)
+                local x, y = page:cleanUIGetContainerButtonPosition(base + k - 1)
                 slots[k] = { x = x, y = y }
             end
         end)
@@ -213,6 +220,9 @@ local function captureColumn(page)
             for k, e in ipairs(seen) do slots[k] = { x = e.x, y = e.y } end
         end
     end
+    local orig = {}
+    for _, e in ipairs(seen) do orig[e.button] = { x = e.x, y = e.y } end
+    page.ncbgOrigPos = orig
     page.ncbgOrder = order
     page.ncbgSlots = slots
 end
@@ -265,6 +275,17 @@ function NCBG.layout(page)
             end
             i = i + 1
         end
+    end
+
+    if not anyGroup then
+        -- nothing folded: leave the column exactly as the game and the other mods built it
+        local orig = page.ncbgOrigPos or {}
+        for _, b in ipairs(order) do
+            b:setVisible(true)
+            local p = orig[b]
+            if p then b:setX(p.x); b:setY(p.y) end
+        end
+        return
     end
 
     -- visible buttons take the places in the order the column showed them
