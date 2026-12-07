@@ -246,3 +246,41 @@ function ISInventoryPage:addContainerButton(container, texture, name, tooltip)
     return button
 end
 
+
+-- How full a binder is, shown with the normal weight of the paper inside: the game counts the
+-- reduced weight, so a full binder (5 books) showed "1 / 5". The window title and the tooltip
+-- of the container button show "5 / 5" instead.
+local function isBinderContainer(inv)
+    local it = inv and inv.getContainingItem and inv:getContainingItem()
+    return it ~= nil and it:getFullType() == BookBinders.TYPE
+end
+
+local function round2(v)
+    return math.floor(v * 100 + 0.5) / 100
+end
+
+Events.OnGameStart.Add(function()
+    local origLoad = ISInventoryPage.loadWeight
+    if type(origLoad) == "function" then
+        ISInventoryPage.loadWeight = function(inv, ...)
+            if isBinderContainer(inv) then
+                local ok, w = pcall(BookBinders.paperWeight, inv)
+                if ok then return w end
+            end
+            return origLoad(inv, ...)
+        end
+    end
+    local origAdd = ISInventoryPage.addContainerButton
+    ISInventoryPage.addContainerButton = function(self, container, texture, name, tooltip, ...)
+        local button = origAdd(self, container, texture, name, tooltip, ...)
+        if button and isBinderContainer(container) and type(button.tooltip) == "string" then
+            pcall(function()
+                -- the tooltip ends with "<weight> / <capacity>"
+                local real = round2(BookBinders.paperWeight(container))
+                local text, n = string.gsub(button.tooltip, "([\n ])[%d%.]+ / ([%d%.]+)$", "%1" .. tostring(real) .. " / %2")
+                if n > 0 then button.tooltip = text end
+            end)
+        end
+        return button
+    end
+end)

@@ -44,6 +44,14 @@ function BookBinders.baseWeight(item)
     return w
 end
 
+-- How full a binder is: the paper inside at its normal weight (the real weight is a fifth of it).
+function BookBinders.paperWeight(container)
+    local total = 0
+    local items = container:getItems()
+    for i = 0, items:size() - 1 do total = total + BookBinders.baseWeight(items:get(i)) end
+    return total
+end
+
 function BookBinders.isPaper(item)
     if not item or not item:IsLiterature() then return false end
     if NOT_BOOKS[item:getFullType()] then return false end
