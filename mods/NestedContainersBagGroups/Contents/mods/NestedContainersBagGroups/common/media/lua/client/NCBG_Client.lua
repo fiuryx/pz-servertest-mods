@@ -168,12 +168,15 @@ local function setBadge(page, button, key, text, tip)
     button:setTooltip(base .. " <LINE> <RGB:0.6,0.75,1> " .. tip)
 end
 
--- Position of the n-th visible button: CleanUI's grid if it is there, else the vanilla column.
-local function positionOf(page, n)
-    if page.cleanUIGetContainerButtonPosition then
-        return page:cleanUIGetContainerButtonPosition(n)
+-- Where CleanUI / the game put each button (in list order) right after building the column. Folded
+-- buttons are taken out and the visible ones move up into these same places, so whatever layout the
+-- column uses (vanilla, CleanUI grid, other mods) is kept.
+local function captureSlots(page)
+    local slots = {}
+    for i, b in ipairs(page.backpacks or {}) do
+        slots[i] = { x = b:getX(), y = b:getY() }
     end
-    return 0, (n - 1) * page.buttonSize - 1
+    page.ncbgSlots = slots
 end
 
 -- Hides the bags of folded groups and puts the buttons one after the other again.
@@ -211,6 +214,21 @@ function NCBG.layout(page)
 
     for i = 1, n do clearBadge(list[i]) end
 
+    local slots = page.ncbgSlots
+    if slots == nil or #slots ~= n then
+        captureSlots(page)
+        slots = page.ncbgSlots
+    end
+    if next(groups) == nil then
+        -- nothing to fold: every button visible, in the place the column gave it
+        for i = 1, n do
+            list[i]:setVisible(true)
+            list[i]:setX(slots[i].x)
+            list[i]:setY(slots[i].y)
+        end
+        return
+    end
+
     local hiddenUntil = 0
     local shown = {}          -- first bag of a folded group: already placed, keep it visible
     local visible = 0
@@ -225,9 +243,8 @@ function NCBG.layout(page)
         end
         if not hidden then
             visible = visible + 1
-            local x, y = positionOf(page, visible)
-            b:setX(x)
-            b:setY(y)
+            b:setX(slots[visible].x)
+            b:setY(slots[visible].y)
             lastBottom = math.max(lastBottom, b:getBottom())
             local g = groups[i]
             if g and g.key then
@@ -239,10 +256,9 @@ function NCBG.layout(page)
                     -- the first bag stays, the rest of the group is folded
                     -- show the first bag (and nothing below it), hide the rest of the group
                     visible = visible + 1
-                    local fx, fy = positionOf(page, visible)
                     first:setVisible(true)
-                    first:setX(fx)
-                    first:setY(fy)
+                    first:setX(slots[visible].x)
+                    first:setY(slots[visible].y)
                     lastBottom = math.max(lastBottom, first:getBottom())
                     for j = i + 2, g.last do list[j]:setVisible(false) end
                     shown[i + 1] = true
@@ -262,7 +278,12 @@ local function safeLayout(page)
 end
 
 Events.OnRefreshInventoryWindowContainers.Add(function(page, state)
-    if state == "end" then safeLayout(page) end
+    if state == "end" then
+        -- buttons come from a pool: one hidden here before may now be another container
+        for _, b in ipairs(page.backpacks or {}) do b:setVisible(true) end
+        pcall(captureSlots, page)
+        safeLayout(page)
+    end
 end)
 
 -- Wrapped when the game starts, after CleanUI and the other inventory mods have set up their versions.
@@ -277,8 +298,13 @@ local function wrap(name, after)
 end
 
 Events.OnGameStart.Add(function()
-    wrap("onInventoryContainerSizeChanged", function(self) safeLayout(self) end)
-    wrap("cleanUIApplyScaleSettings", function(self) safeLayout(self) end)
+    local function relayout(self)
+        for _, b in ipairs(self.backpacks or {}) do b:setVisible(true) end
+        self.ncbgSlots = nil   -- the column placed every button again: take the new places
+        safeLayout(self)
+    end
+    wrap("onInventoryContainerSizeChanged", relayout)
+    wrap("cleanUIApplyScaleSettings", relayout)
     -- selecting a container that is folded away (keys, mouse wheel) opens its group
     wrap("selectContainer", function(self, button)
         if button and button.getIsVisible and not button:getIsVisible() then safeLayout(self) end
