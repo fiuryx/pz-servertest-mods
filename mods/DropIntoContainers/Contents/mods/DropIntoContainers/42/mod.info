@@ -1,0 +1,5 @@
+name=Drop Into Containers (B42)
+id=DropIntoContainers
+description=Drag items onto a bag, binder or any container shown in the item list and they go inside it, without selecting that container in the side column. Works with Nested Containers B42 and Book Binders. Compatible with CleanUI.
+poster=poster.png
+versionMin=42.0
