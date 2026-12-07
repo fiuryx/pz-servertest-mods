@@ -46,7 +46,7 @@ Cada carpeta de `mods/` es una carpeta de subida al Workshop tal cual (`workshop
 | BookBinders | Book Binders - 4x Books per Shelf (B42) | BookBinders | [3851730522](https://steamcommunity.com/sharedfiles/filedetails/?id=3851730522) |
 | NestedContainersMultiMoveFix | Nested Containers B42 - Multi-move Fix | NestedContainersMultiMoveFix | [3852097057](https://steamcommunity.com/sharedfiles/filedetails/?id=3852097057) |
 | NestedContainersBagGroups | Nested Containers B42 - Bag Groups | NestedContainersBagGroups | [3852102393](https://steamcommunity.com/sharedfiles/filedetails/?id=3852102393) |
-| DropIntoContainers | Drop Into Containers (B42) | DropIntoContainers | pendiente de subir |
+| DropIntoContainers | Drop Into Containers (B42) | DropIntoContainers | [3852455039](https://steamcommunity.com/sharedfiles/filedetails/?id=3852455039) |
 
 KeyRingPlusReborn, LightSwitchBacklightFixed y BCMIExtension parten del código de sus autores originales; el crédito está en su `workshop.txt`.
 
