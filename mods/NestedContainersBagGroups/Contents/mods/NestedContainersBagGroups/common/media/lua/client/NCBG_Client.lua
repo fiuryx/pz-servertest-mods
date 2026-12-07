@@ -212,12 +212,17 @@ function NCBG.layout(page)
     for i = 1, n do clearBadge(list[i]) end
 
     local hiddenUntil = 0
+    local shown = {}          -- first bag of a folded group: already placed, keep it visible
     local visible = 0
     local lastBottom = 0
     for i = 1, n do
         local b = list[i]
         local hidden = i <= hiddenUntil
-        b:setVisible(not hidden)
+        if shown[i] then
+            b:setVisible(true)
+        else
+            b:setVisible(not hidden)
+        end
         if not hidden then
             visible = visible + 1
             local x, y = positionOf(page, visible)
@@ -240,6 +245,7 @@ function NCBG.layout(page)
                     first:setY(fy)
                     lastBottom = math.max(lastBottom, first:getBottom())
                     for j = i + 2, g.last do list[j]:setVisible(false) end
+                    shown[i + 1] = true
                     hiddenUntil = g.last
                 end
             end
