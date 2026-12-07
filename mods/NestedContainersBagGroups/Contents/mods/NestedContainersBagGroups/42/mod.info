@@ -2,6 +2,6 @@ name=Nested Containers B42 - Bag Groups
 id=NestedContainersBagGroups
 require=\NestedContainersB42
 loadModAfter=\NestedContainersB42;\NestedContainersMultiMoveFix
-description=When a container holds many bags, Nested Containers fills the column with buttons. This keeps only the first bag of a container with a +N badge (from 4 bags, changeable in Mod Options). Requires Nested Containers B42.
+description=When a container holds many bags, Nested Containers fills the column with buttons. This keeps only the first bag of a container with a +N badge (from 4 bags, changeable in Mod Options). Requires Nested Containers B42. Compatible with CleanUI.
 poster=poster.png
 versionMin=42.0
