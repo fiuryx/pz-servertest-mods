@@ -193,6 +193,20 @@ local function captureColumn(page)
         order[k] = e.button
         slots[k] = { x = e.x, y = e.y }
     end
+    -- the places themselves come from the column layout when it can tell them (CleanUI), so a
+    -- button left out of place by another mod does not shift the others
+    if page.cleanUIGetContainerButtonPosition then
+        local ok = pcall(function()
+            if page.cleanUIUpdateContainerPanelMetrics then page:cleanUIUpdateContainerPanelMetrics() end
+            for k = 1, #order do
+                local x, y = page:cleanUIGetContainerButtonPosition(k)
+                slots[k] = { x = x, y = y }
+            end
+        end)
+        if not ok then
+            for k, e in ipairs(seen) do slots[k] = { x = e.x, y = e.y } end
+        end
+    end
     page.ncbgOrder = order
     page.ncbgSlots = slots
 end
