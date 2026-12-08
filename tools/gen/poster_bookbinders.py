@@ -36,5 +36,5 @@ for i,c in enumerate(pal):
     p.d.rectangle([x,y,x+22,y+22],fill=c,outline=(0,0,0),width=2)
 p.fit(754,712,"same colours as the book covers",28,420,GREY,'ma')
 p.fit(754,755,"paper + stapler + hole punch",30,420,GREY,'ma')
-p.band("ORGANISE YOUR LIBRARY","Craftable · Multiplayer",color=YEL)
+p.band("ORGANISE YOUR LIBRARY","See the books inside from the list · Craftable · Multiplayer",color=YEL)
 p.save('/home/claude/pzrepo/mods/BookBinders/Contents/mods/BookBinders/42/poster.png','/home/claude/pzrepo/mods/BookBinders/preview.png')
