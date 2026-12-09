@@ -138,11 +138,27 @@ end
 -- Show the name of the cages you carry in your language, with the animal inside and its state
 -- ("thirsty", "very weak"). Display only, on this client: a dedicated server cannot translate it,
 -- and the real effects are applied by the server when the animal comes out.
+-- Cages lying on the floor or stored in a container nearby (the loot window), so a cage
+-- dropped with an old untranslated name ("IGUI_AC_CageWith") is shown right too.
+local function lootCages(playerNum, out)
+    local loot = getPlayerLoot(playerNum)
+    if not loot or not loot.backpacks then return end
+    for _, button in ipairs(loot.backpacks) do
+        local inv = button.inventory
+        if inv then
+            local list = inv:getAllEvalRecurse(function(it) return AC.isCage(it) end, ArrayList.new())
+            for j = 0, list:size() - 1 do table.insert(out, list:get(j)) end
+        end
+    end
+end
+
 local function refreshNames()
     for i = 0, getNumActivePlayers() - 1 do
         local player = getSpecificPlayer(i)
         if player and not player:isDead() then
-            for _, cage in ipairs(playerCages(player)) do
+            local cages = playerCages(player)
+            pcall(lootCages, i, cages)
+            for _, cage in ipairs(cages) do
                 local inside = AC.getAnimalItem(cage)
                 local name
                 if inside and inside:getAnimal() then
