@@ -1,0 +1,5 @@
+name=Print Media Map Reveal (B42 MP)
+id=PrintMediaMapReveal
+description=Reading a flier or a brochure marks the place it advertises on your map: shops, motels, gas stations, houses for sale, job ads... Works in multiplayer and is saved with your character. Fliers you already read are marked too.
+poster=poster.png
+versionMin=42.0
