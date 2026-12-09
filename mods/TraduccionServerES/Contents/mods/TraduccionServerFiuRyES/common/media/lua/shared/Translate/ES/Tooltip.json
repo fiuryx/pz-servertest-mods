@@ -2828,7 +2828,7 @@
     "Tooltip_Zeddemore": "Winston Zeddemore solía llevar esto.",
     "Tooltip_DefecateNotPotentEnough": " no es lo bastante fuerte",
     "Tooltip_AC_NoCage": "Ninguna de tus jaulas o transportines puede llevar este animal, o ya están ocupados. Jaula pequeña: pollitos, gallinas, gallos, pavipollos, ratas, ratones y gazapos. Transportín: además conejos, mapaches, pavos, corderos y lechones.",
-    "Tooltip_BookBinder": "Guarda 5 libros o 10 revistas y solo pesa una quinta parte de lo que pesan. Cámbiale el nombre y el color desde el menú del clic derecho.",
+    "Tooltip_BookBinder": "Guarda 5 libros, 10 revistas o 10 mapas y solo pesa una quinta parte de lo que pesan. Cámbiale el nombre y el color desde el menú del clic derecho.",
     "Tooltip_RCStructureFramework_InvalidSize": "El tamaño de esta estructura no es válido.",
     "Tooltip_RCStructureFramework_IncompletePerimeter": "El perímetro de la estructura está incompleto.",
     "Tooltip_RCStructureFramework_InvalidPlacement": "Esta estructura no se puede colocar aquí.",

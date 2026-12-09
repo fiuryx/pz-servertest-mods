@@ -2,7 +2,8 @@
 --  * books: skill books, novels and other books (paperbacks, hardbacks, phone book, picture books...);
 --  * magazines, comics and newspapers;
 --  * recipe magazines, schematics, recipe clippings and sewing patterns;
---  * paper and things to write on: sheets, graph paper, notepads, notebooks, journals, diaries, menus.
+--  * paper and things to write on: sheets, graph paper, notepads, notebooks, journals, diaries, menus;
+--  * maps (each one counts as a magazine, so 10 fit).
 -- Not seed packets, brochures, fliers, mail, cards, photos or other binders.
 -- The game checks this for every item moved in (also when moving many at once).
 -- How many fit: 5 weight of paper at its normal weight (5 skill books or 10 magazines). Inside a binder
@@ -15,7 +16,7 @@ BookBinders.FACTOR = 0.2
 
 -- Binder types. Other mods (Media Binders) register theirs with BookBinders.register:
 --   accepts(item) -> true if it can go in; limit = how much fits; count = true to count items instead of
---   their normal weight; factor = weight inside (0.2 = a fifth); mask = texture of the icon's colour mask.
+--   their normal weight; unitsOf(item) -> what an item takes, to change it for some items (nil = normal); factor = weight inside (0.2 = a fifth); mask = texture of the icon's colour mask.
 BookBinders.TYPES = BookBinders.TYPES or {}
 function BookBinders.register(fullType, def)
     def.fullType = fullType
@@ -69,6 +70,10 @@ end
 -- What one item takes in a binder: 1 if the binder counts items, else its normal weight.
 function BookBinders.units(def, item)
     if def and def.count then return 1 end
+    if def and def.unitsOf then
+        local u = def.unitsOf(item)
+        if u then return u end
+    end
     return BookBinders.baseWeight(item)
 end
 
@@ -89,8 +94,20 @@ function BookBinders.limitOf(container)
     return def and def.limit or BookBinders.LIMIT
 end
 
+-- Maps (the game's and other mods' maps): they weigh 0.2, but count as a magazine (0.5), so 10 fit.
+BookBinders.MAP_UNITS = 0.5
+function BookBinders.isMap(item)
+    if not item or instanceof(item, "InventoryContainer") then return false end
+    if instanceof(item, "MapItem") then return true end
+    local script = item:getScriptItem()
+    local cat = script and script:getDisplayCategory() or item:getDisplayCategory()
+    return cat ~= nil and string.find(cat, "Cartography", 1, true) ~= nil
+end
+
 function BookBinders.isPaper(item)
-    if not item or not item:IsLiterature() then return false end
+    if not item then return false end
+    if BookBinders.isMap(item) then return true end
+    if not item:IsLiterature() then return false end
     if NOT_BOOKS[item:getFullType()] then return false end
     return acceptedCategory(item)
 end
@@ -191,5 +208,6 @@ end
 BookBinders.register(BookBinders.TYPE, {
     accepts = BookBinders.isPaper,
     limit = BookBinders.LIMIT,
+    unitsOf = function(item) if BookBinders.isMap(item) then return BookBinders.MAP_UNITS end end,
     mask = "media/textures/Item_BookBinder_Mask.png",
 })
