@@ -45,7 +45,17 @@ for (x,y) in [(370,420),(690,390),(380,640),(660,640)]: dash(512,600,x,y)
 person(p,512,640)
 # pasta box near pot
 d.rectangle([575,470,615,520],fill=(240,210,90),outline=O,width=4); d.line([(582,480),(608,480)],fill=O,width=3)
-p.band("WATER · PASTA & RICE · OVEN","Ingredients from every container in range",color=ORANGE)
+# kitchen timer by the oven
+tx,ty=810,560
+d.rectangle([tx-10,ty-48,tx+10,ty-36],fill=(200,60,50),outline=O,width=3)
+d.ellipse([tx-38,ty-40,tx+38,ty+36],fill=(225,70,60),outline=O,width=5)
+d.ellipse([tx-27,ty-29,tx+27,ty+25],fill=(250,248,240),outline=O,width=3)
+for a in range(0,360,30):
+    x0=tx+math.cos(math.radians(a))*22; y0=ty-2+math.sin(math.radians(a))*22
+    x1=tx+math.cos(math.radians(a))*26; y1=ty-2+math.sin(math.radians(a))*26
+    d.line([(x0,y0),(x1,y1)],fill=O,width=2)
+d.line([(tx,ty-2),(tx+14,ty-16)],fill=O,width=4)
+p.band("WATER · PASTA & RICE · OVEN · TIMER","Ingredients from every container in range",color=ORANGE)
 p.save(OUT+'AutoCookRange_poster.png',OUT+'AutoCookRange_preview.png')
 
 # ---------------- Manage Containers

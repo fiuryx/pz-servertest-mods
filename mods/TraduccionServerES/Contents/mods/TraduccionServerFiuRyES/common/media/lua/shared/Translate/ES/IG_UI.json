@@ -14996,5 +14996,8 @@
     "IGUI_IDF_Fixed": "Corregidos %1 objetos para que coincidan con el servidor",
     "IGUI_IDF_AllGood": "Todo coincide con el servidor",
     "IGUI_PMMR_Revealed": "Lugar marcado en el mapa",
-    "IGUI_PMMR_RevealedMany": "%1 lugares marcados en el mapa"
+    "IGUI_PMMR_RevealedMany": "%1 lugares marcados en el mapa",
+    "IGUI_CSR_TimerLeft": "%1 (%2 min)",
+    "IGUI_CSR_TimerDoneOven": "¡El horno ha terminado!",
+    "IGUI_CSR_TimerDoneMicrowave": "¡El microondas ha terminado!"
 }

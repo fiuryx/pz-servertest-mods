@@ -6,5 +6,8 @@
     "IGUI_CSR_NoWater": "No water nearby to fill the container",
     "IGUI_CSR_FillWaterTooltip": "It will be filled with water first at: %1",
     "IGUI_CSR_PastaTooltip": "Puts %1 in the water and goes on with AutoCook",
-    "IGUI_CSR_PastaFailed": "Could not put it in the pot: a surface nearby or a larger amount is needed"
+    "IGUI_CSR_PastaFailed": "Could not put it in the pot: a surface nearby or a larger amount is needed",
+    "IGUI_CSR_TimerLeft": "%1 (%2 min)",
+    "IGUI_CSR_TimerDoneOven": "The oven is done!",
+    "IGUI_CSR_TimerDoneMicrowave": "The microwave is done!"
 }

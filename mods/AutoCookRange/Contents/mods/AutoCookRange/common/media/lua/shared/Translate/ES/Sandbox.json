@@ -5,5 +5,7 @@
     "Sandbox_AutoCookRange_Appliance": "AutoCook cocina en el horno o microondas",
     "Sandbox_AutoCookRange_Appliance_tooltip": "Cuando AutoCook termina un plato que hay que cocinar, el personaje lo mete en el horno libre y con corriente más cercano dentro del radio (o en el microondas, nunca con ollas, sartenes ni otros recipientes de metal) y lo enciende con el temporizador puesto: se apaga solo cuando el plato está hecho y antes de que se queme.",
     "Sandbox_AutoCookRange_FillWater": "AutoCook llena la olla de agua",
-    "Sandbox_AutoCookRange_FillWater_tooltip": "Si la receta necesita agua (sopa, guiso...) y el recipiente está vacío, el personaje lo llena en la fuente de agua más cercana dentro del radio (fregadero, barril de lluvia, pozo, río...) antes de echar los ingredientes. Prefiere el agua limpia y deja el váter para el final."
+    "Sandbox_AutoCookRange_FillWater_tooltip": "Si la receta necesita agua (sopa, guiso...) y el recipiente está vacío, el personaje lo llena en la fuente de agua más cercana dentro del radio (fregadero, barril de lluvia, pozo, río...) antes de echar los ingredientes. Prefiere el agua limpia y deja el váter para el final.",
+    "Sandbox_AutoCookRange_KitchenTimer": "AutoCook pone el temporizador de cocina",
+    "Sandbox_AutoCookRange_KitchenTimer_tooltip": "Cuando AutoCook mete un plato en el horno o el microondas y hay un temporizador de cocina en tu inventario o en un contenedor dentro del radio, el personaje lo coge y lo pone con el mismo tiempo que el horno. Su nombre muestra los minutos que faltan y suena cuando se acaba el tiempo."
 }

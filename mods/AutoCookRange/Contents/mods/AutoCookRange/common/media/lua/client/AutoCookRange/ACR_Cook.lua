@@ -82,6 +82,95 @@ function R.findAppliance(player, food)
     return best
 end
 
+-- Kitchen timer: if there is one (Base.Timer) in the inventory or in a container within the radius, the
+-- character takes it first and, once the oven is on, it counts down the same minutes as the oven, shown
+-- in its name ("Kitchen Timer (12 min)"). When it reaches 0 it rings and says the dish is ready.
+local TIMER_TYPE = "Base.Timer"
+R.timers = R.timers or {} -- [item id] = { endAge, name, micro }
+
+local function freeTimerIn(inv, recurse)
+    local list = recurse and inv:getAllTypeRecurse(TIMER_TYPE) or inv:getAllType(TIMER_TYPE)
+    for i = 0, list:size() - 1 do
+        local t = list:get(i)
+        if not R.timers[t:getID()] then return t end
+    end
+    return nil
+end
+
+local function fetchTimer(player)
+    if not R.enabled("KitchenTimer") then return end
+    if freeTimerIn(player:getInventory(), true) then return end
+    for _, c in ipairs(R.nearbyContainers(player, true)) do
+        local t = freeTimerIn(c.inv)
+        if t then
+            R.walkTo(player, t:getContainer())
+            ISTimedActionQueue.add(ISInventoryTransferAction:new(player, t, t:getContainer(), player:getInventory()))
+            return
+        end
+    end
+end
+
+local function findItem(player, id)
+    local inv = player:getInventory()
+    local ok, it = pcall(function() return inv:getItemWithIDRecursiv(id) end)
+    if ok and it then return it end
+    return nil
+end
+
+function R.startTimer(player, minutes, micro)
+    if not player or not minutes or not R.enabled("KitchenTimer") then return end
+    local t = freeTimerIn(player:getInventory(), true)
+    if not t then return end
+    R.timers[t:getID()] = {
+        endAge = getGameTime():getWorldAgeHours() + minutes / 60,
+        name = t:getName(), micro = micro,
+    }
+    R.updateTimers()
+end
+
+local ringing
+local function ring(player, data)
+    say(player, data.micro and "IGUI_CSR_TimerDoneMicrowave" or "IGUI_CSR_TimerDoneOven")
+    pcall(function()
+        local emitter = player:getEmitter()
+        local id = emitter:playSound("AlarmClockLoop")
+        ringing = { emitter = emitter, id = id, ticks = 0 }
+    end)
+end
+
+function R.updateTimers()
+    local player = getPlayer()
+    if not player then return end
+    local now = getGameTime():getWorldAgeHours()
+    for id, data in pairs(R.timers) do
+        local item = findItem(player, id)
+        local left = math.ceil((data.endAge - now) * 60)
+        if left <= 0 then
+            if item then item:setName(data.name) end
+            R.timers[id] = nil
+            ring(player, data)
+        elseif item then
+            item:setName(getText("IGUI_CSR_TimerLeft", data.name, left))
+        end
+    end
+end
+Events.EveryOneMinute.Add(R.updateTimers)
+
+-- the alarm sound loops: stop it after a few seconds
+Events.OnTick.Add(function()
+    if not ringing then return end
+    ringing.ticks = ringing.ticks + 1
+    if ringing.ticks > 200 then
+        pcall(function() ringing.emitter:stopSound(ringing.id) end)
+        ringing = nil
+    end
+end)
+
+Events.OnServerCommand.Add(function(module, command, args)
+    if module ~= "AutoCookRange" or command ~= "cookStarted" or type(args) ~= "table" then return end
+    R.startTimer(getPlayer(), tonumber(args.minutes), args.micro)
+end)
+
 function R.cookInAppliance(player, food)
     if not player or not needsCooking(food) then return end
     if not player:getInventory():contains(food) then return end
@@ -90,6 +179,7 @@ function R.cookInAppliance(player, food)
         say(player, "IGUI_CSR_NoAppliance")
         return
     end
+    fetchTimer(player)
     R.walkTo(player, best.inv)
     ISTimedActionQueue.add(ISInventoryTransferAction:new(player, food, player:getInventory(), best.inv))
     ISTimedActionQueue.add(ACRStartCooking:new(player, best.obj, best.inv, food))

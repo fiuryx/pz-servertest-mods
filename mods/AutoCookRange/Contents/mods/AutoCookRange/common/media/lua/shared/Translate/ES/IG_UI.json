@@ -6,5 +6,8 @@
     "IGUI_CSR_NoWater": "No hay agua cerca para llenar el recipiente",
     "IGUI_CSR_FillWaterTooltip": "Primero se llenará de agua en: %1",
     "IGUI_CSR_PastaTooltip": "Echa %1 en el agua y sigue con AutoCook",
-    "IGUI_CSR_PastaFailed": "No se pudo echar en la olla: hace falta una superficie cerca o más cantidad"
+    "IGUI_CSR_PastaFailed": "No se pudo echar en la olla: hace falta una superficie cerca o más cantidad",
+    "IGUI_CSR_TimerLeft": "%1 (%2 min)",
+    "IGUI_CSR_TimerDoneOven": "¡El horno ha terminado!",
+    "IGUI_CSR_TimerDoneMicrowave": "¡El microondas ha terminado!"
 }

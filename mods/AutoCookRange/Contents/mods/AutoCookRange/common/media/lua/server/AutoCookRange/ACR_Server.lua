@@ -38,9 +38,16 @@ local function startCook(player, args)
     local food = c:getItemById(args.id)
     if not food or not instanceof(food, "Food") or food:isCooked() or food:isBurnt() then return end
     local micro = stove:isMicrowave()
-    stove:setTimer(timerMinutes(food, micro) * 60)
+    local minutes = timerMinutes(food, micro)
+    stove:setTimer(minutes * 60)
     stove:setMaxTemperature(micro and 100 or 200)
     stove:Toggle()
+    -- the player's kitchen timer counts down the same minutes (ACR_Cook.lua)
+    if isServer() then
+        sendServerCommand(player, "AutoCookRange", "cookStarted", { minutes = minutes, micro = micro })
+    elseif AutoCookRange and AutoCookRange.startTimer then
+        AutoCookRange.startTimer(player, minutes, micro)
+    end
 end
 
 Events.OnClientCommand.Add(function(module, command, player, args)

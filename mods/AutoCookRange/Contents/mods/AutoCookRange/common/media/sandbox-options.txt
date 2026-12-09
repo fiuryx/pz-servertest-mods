@@ -8,3 +8,6 @@ option AutoCookRange.Appliance
 
 option AutoCookRange.FillWater
 {type = boolean, default = true, page = AutoCookRange, translation = AutoCookRange_FillWater,}
+
+option AutoCookRange.KitchenTimer
+{type = boolean, default = true, page = AutoCookRange, translation = AutoCookRange_KitchenTimer,}
