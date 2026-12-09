@@ -201,6 +201,8 @@ Events.OnFillInventoryObjectContextMenu.Add(function(playerNum, context, items)
     if not item or item:getFullType() ~= "Base.BookBinder" then return end
     local o = context:addOption(getText("ContextMenu_BookBinder_Color") .. "...", item, openPicker, playerNum)
     o.color = { r = item:getColorRed(), g = item:getColorGreen(), b = item:getColorBlue(), a = 1 }
+    local ok, tex = pcall(function() return item:getTex() end)
+    if ok and tex then o.iconTexture = tex end
 end)
 
 -- The container buttons down the side of the inventory window show the bag's plain icon, without the

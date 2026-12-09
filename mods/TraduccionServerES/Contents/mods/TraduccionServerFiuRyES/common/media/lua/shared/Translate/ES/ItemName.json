@@ -25342,5 +25342,22 @@
     "Base.RechargeableBatteryCharger": "Cargador de pilas Zombiecell (4 x AA)",
     "Base.RechargeableBatteryCarton": "Pilas recargables Zombiecell (caja de 15 paquetes)",
     "Base.CoolerCarAdapter": "Adaptador de coche de 12 V para nevera",
-    "Base.BookBinder": "Archivador de libros"
+    "Base.BookBinder": "Archivador de libros",
+    "ItemName_BetterBuildingPlus.EmptyBlueprint": "Plano en blanco",
+    "ItemName_BetterBuildingPlus.Blueprint": "Plano",
+    "ItemName_BetterBuildingPlus.Magazine_Brick": "Patrones de ladrillo",
+    "ItemName_BetterBuildingPlus.Magazine_Carpentry": "Técnicas de carpintería",
+    "ItemName_BetterBuildingPlus.Magazine_Roofing": "Métodos de tejado",
+    "ItemName_BetterBuildingPlus.Magazine_Electrical": "Guía de instalación eléctrica",
+    "ItemName_BetterBuildingPlus.Magazine_Welding": "Metalistería y soldadura",
+    "ItemName_BetterBuildingPlus.Magazine_Stairs": "Manual de construcción de escaleras",
+    "ItemName_BetterBuildingPlus.Magazine_Doors": "Carpintería de puertas y marcos",
+    "ItemName_BetterBuildingPlus.Magazine_BrickWalls": "Albañilería de muros",
+    "ItemName_BetterBuildingPlus.Magazine_Flooring": "Suelos y baldosas",
+    "ItemName_BetterBuildingPlus.Magazine_Furniture": "Fabricación de muebles",
+    "ItemName_BetterBuildingPlus.Magazine_Wallpaper1": "Decoración de interiores vol. 1",
+    "ItemName_BetterBuildingPlus.Magazine_Wallpaper2": "Decoración de interiores vol. 2",
+    "ItemName_BetterBuildingPlus.Magazine_Wallpaper3": "Decoración de interiores vol. 3",
+    "ItemName_BetterBuildingPlus.Magazine_Siding1": "Exteriores de casas vol. 1",
+    "ItemName_BetterBuildingPlus.Magazine_Siding2": "Exteriores de casas vol. 2"
 }
