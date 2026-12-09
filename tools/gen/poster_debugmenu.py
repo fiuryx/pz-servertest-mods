@@ -29,5 +29,5 @@ d.rectangle([600,460,930,476],fill=(120,110,100)); d.rectangle([600,550,930,566]
 d.line([(880,330),(780,480)],fill=(150,100,50),width=16); d.polygon([(760,470),(800,500),(770,540),(735,505)],fill=RED,outline=O)
 p.fit(754,700,"removes everything",34,420,GREY,'ma')
 p.fit(754,745,"again in 42.22",34,420,GREY,'ma')
-p.band("2 FIXES IN 1","Role tag in multiplayer · Remove brush in 42.22",color=(150,120,240))
+p.band("3 FIXES IN 1","Role tag · Remove brush · Tile brush synced in MP",color=(150,120,240))
 p.save('/home/claude/pzrepo/tools/posters_pending/DebugMenuMPFixes_poster.png','/home/claude/pzrepo/tools/posters_pending/DebugMenuMPFixes_preview.png')

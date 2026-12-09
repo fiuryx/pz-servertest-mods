@@ -2,6 +2,6 @@ name=Debug Menu - B42 MP Fixes
 id=DebugMenuMPFixes
 require=\QNWDebugMenuB42
 loadModAfter=\QNWDebugMenuB42
-description=Two fixes for Debug Menu in one: your real role (Admin...) is kept in multiplayer instead of the singleplayer "SP_DebugMenu" role, and the remove brush works again in Build 42.22. Requires Debug Menu.
+description=Three fixes for Debug Menu in one: your real role (Admin...) is kept in multiplayer instead of the singleplayer "SP_DebugMenu" role, the remove brush works again in Build 42.22, and tiles painted with the brush are placed by the server so everyone sees them. Requires Debug Menu.
 poster=poster.png
 versionMin=42.0
