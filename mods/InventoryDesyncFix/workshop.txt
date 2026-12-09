@@ -1,4 +1,5 @@
 version=1
+id=3853326452
 title=Inventory Desync Fix (B42 MP)
 description=[h1]Inventory Desync Fix (B42 multiplayer)[/h1]
 description=In Build 42 multiplayer the [b]server owns every item[/b]; your game only shows the copy the server sends. Sometimes that copy drifts: after [b]cancelling an action half way[/b] (walking off, Esc, a zombie) or moving bags inside bags, you can end up with items that are not really there, or in the wrong bag.
@@ -20,5 +21,5 @@ description=[*]Every difference found is written to the server log ("[InventoryD
 description=[/list]
 description=
 description=Needed on the server and on clients. Lua only, Multiplayer. Safe to add or remove at any time.
-tags=Build 42;Multiplayer;Misc
+tags=Build 42;Misc;Multiplayer
 visibility=public
