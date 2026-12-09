@@ -1,0 +1,16 @@
+version=1
+title=Media Binders - CD & VHS Storage (B42)
+description=[h1]Media Binders - CD & VHS Storage (B42)[/h1]
+description=Store your music and films the same way [b]Book Binders[/b] stores your books.
+description=
+description=[list]
+description=[*][b]CD Binder[/b]: a zip case that holds [b]10 CDs[/b]. Sewn from 5 fabric scraps (rags, denim or leather strips) with a needle and scissors.
+description=[*][b]VHS Box[/b]: a cardboard box that holds [b]10 VHS tapes[/b] (shop or home videos). Made from an empty cardboard parcel, scissors and tape.
+description=[*]Inside, discs and tapes weigh [b]only a fifth[/b], so a shelf holds about five times more.
+description=[*][b]26 colours[/b] for the icon (the same as Book Binders) and you can rename each one, to sort your collection by artist, genre or whatever you like.
+description=[*]Shows "7 / 10" as how full it is, and in the item list you can click its icon to see the discs or tapes inside right below it.
+description=[/list]
+description=
+description=[b]Requires Book Binders.[/b] Compatible with CleanUI and Item Status (B42). Multiplayer.
+tags=Build 42;Items;Multiplayer
+visibility=public

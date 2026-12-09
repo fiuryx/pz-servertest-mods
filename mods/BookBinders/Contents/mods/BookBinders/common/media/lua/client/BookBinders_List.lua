@@ -7,7 +7,7 @@ local BBL = {}
 BookBinders.List = BBL
 
 local function isBinder(item)
-    return item ~= nil and instanceof(item, "InventoryContainer") and item:getFullType() == BookBinders.TYPE
+    return item ~= nil and instanceof(item, "InventoryContainer") and BookBinders.typeOf(item) ~= nil
 end
 
 -- A list group holding exactly one binder (not a stack of several).

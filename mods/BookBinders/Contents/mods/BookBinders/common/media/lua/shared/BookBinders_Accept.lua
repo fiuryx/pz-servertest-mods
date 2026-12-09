@@ -13,6 +13,28 @@ BookBinders.TYPE = "Base.BookBinder"
 BookBinders.LIMIT = 5
 BookBinders.FACTOR = 0.2
 
+-- Binder types. Other mods (Media Binders) register theirs with BookBinders.register:
+--   accepts(item) -> true if it can go in; limit = how much fits; count = true to count items instead of
+--   their normal weight; factor = weight inside (0.2 = a fifth); mask = texture of the icon's colour mask.
+BookBinders.TYPES = BookBinders.TYPES or {}
+function BookBinders.register(fullType, def)
+    def.fullType = fullType
+    def.factor = def.factor or BookBinders.FACTOR
+    BookBinders.TYPES[fullType] = def
+end
+
+-- Binder type of an item (nil if it is not a binder).
+function BookBinders.typeOf(item)
+    if not item or not item.getFullType then return nil end
+    return BookBinders.TYPES[item:getFullType()]
+end
+
+-- Binder type of a container (the binder's own inventory), or nil.
+function BookBinders.typeOfContainer(container)
+    local it = container and container.getContainingItem and container:getContainingItem()
+    return it and BookBinders.typeOf(it) or nil
+end
+
 
 local CATEGORIES = { Literature = true, SkillBook = true, RecipeResource = true }
 
@@ -44,12 +66,27 @@ function BookBinders.baseWeight(item)
     return w
 end
 
--- How full a binder is: the paper inside at its normal weight (the real weight is a fifth of it).
-function BookBinders.paperWeight(container)
+-- What one item takes in a binder: 1 if the binder counts items, else its normal weight.
+function BookBinders.units(def, item)
+    if def and def.count then return 1 end
+    return BookBinders.baseWeight(item)
+end
+
+-- How full a binder is: the items inside at their normal weight, or how many there are if the binder
+-- counts items (the real weight inside is a fifth of it).
+function BookBinders.fill(container)
+    local def = BookBinders.typeOfContainer(container)
     local total = 0
     local items = container:getItems()
-    for i = 0, items:size() - 1 do total = total + BookBinders.baseWeight(items:get(i)) end
+    for i = 0, items:size() - 1 do total = total + BookBinders.units(def, items:get(i)) end
     return total
+end
+BookBinders.paperWeight = BookBinders.fill
+
+-- Most that fits in a binder container.
+function BookBinders.limitOf(container)
+    local def = BookBinders.typeOfContainer(container)
+    return def and def.limit or BookBinders.LIMIT
 end
 
 function BookBinders.isPaper(item)
@@ -59,14 +96,15 @@ function BookBinders.isPaper(item)
 end
 
 local function check(container, item)
-    if not BookBinders.isPaper(item) then return false end
-    local total = BookBinders.baseWeight(item)
+    local def = BookBinders.typeOfContainer(container) or BookBinders.TYPES[BookBinders.TYPE]
+    if not def.accepts(item) then return false end
+    local total = BookBinders.units(def, item)
     local items = container:getItems()
     for i = 0, items:size() - 1 do
         local it = items:get(i)
-        if it ~= item then total = total + BookBinders.baseWeight(it) end
+        if it ~= item then total = total + BookBinders.units(def, it) end
     end
-    return total <= BookBinders.LIMIT + 0.001
+    return total <= def.limit + 0.001
 end
 
 function BookBinders.AcceptItem(container, item)
@@ -149,3 +187,9 @@ function BookBinders.findItemNear(player, id, radius)
     end
     return nil
 end
+
+BookBinders.register(BookBinders.TYPE, {
+    accepts = BookBinders.isPaper,
+    limit = BookBinders.LIMIT,
+    mask = "media/textures/Item_BookBinder_Mask.png",
+})

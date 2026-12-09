@@ -1,0 +1,99 @@
+module Base
+{
+	/* Zip case for 10 CDs. Like Book Binders' binder: what is inside weighs a fifth (BookBinders_Weight.lua)
+	   and the limit (10 discs) is checked in MediaBinders.lua through BookBinders.AcceptItem. */
+	item CDBinder
+	{
+		DisplayCategory = Entertainment,
+		ItemType = base:container,
+		Weight = 0.2,
+		Capacity = 10,
+		WeightReduction = 0,
+		Icon = CDBinder,
+		IconColorMask = CDBinder_Mask,
+		ColorRed = 40,
+		ColorGreen = 40,
+		ColorBlue = 44,
+		OpenSound = OpenBag,
+		CloseSound = CloseBag,
+		PutInSound = PutItemInBag,
+		AcceptItemFunction = BookBinders.AcceptItem,
+		WorldStaticModel = CDBinder_Ground,
+		DisplayName = CD Binder,
+		Tooltip = Tooltip_CDBinder,
+	}
+
+	/* Cardboard box for 10 VHS tapes, same rules. */
+	item VHSBinder
+	{
+		DisplayCategory = Entertainment,
+		ItemType = base:container,
+		Weight = 0.3,
+		Capacity = 10,
+		WeightReduction = 0,
+		Icon = VHSBinder,
+		IconColorMask = VHSBinder_Mask,
+		ColorRed = 196,
+		ColorGreen = 152,
+		ColorBlue = 98,
+		OpenSound = OpenBag,
+		CloseSound = CloseBag,
+		PutInSound = PutItemInBag,
+		AcceptItemFunction = BookBinders.AcceptItem,
+		WorldStaticModel = VHSBinder_Ground,
+		DisplayName = VHS Box,
+		Tooltip = Tooltip_VHSBinder,
+	}
+
+	model CDBinder_Ground
+	{
+		mesh = WorldItems/CDBinder,
+		texture = WorldItems/CDBinder,
+		scale = 1.0,
+	}
+
+	model VHSBinder_Ground
+	{
+		mesh = WorldItems/VHSBinder,
+		texture = WorldItems/VHSBinder,
+		scale = 1.0,
+	}
+
+	/* 5 fabric scraps (rags, denim or leather strips), sewn with a needle and cut with scissors. */
+	craftRecipe MakeCDBinder
+	{
+		timedAction = SewingCloth,
+		time = 150,
+		Tags = AnySurfaceCraft,
+		category = Miscellaneous,
+		inputs
+		{
+			item 5 [Base.RippedSheets;Base.DenimStrips;Base.LeatherStrips],
+			item 1 tags[base:sewingneedle] mode:keep,
+			item 1 tags[base:scissors] mode:keep,
+		}
+		outputs
+		{
+			item 1 Base.CDBinder,
+		}
+	}
+
+	/* An empty cardboard parcel box, cut down with scissors and taped. */
+	craftRecipe MakeVHSBinder
+	{
+		timedAction = Making,
+		time = 120,
+		Tags = AnySurfaceCraft,
+		category = Miscellaneous,
+		inputs
+		{
+			item 1 [Base.Parcel_Medium;Base.Parcel_Large;Base.Parcel_ExtraLarge] flags[IsEmpty],
+			item 1 tags[base:scissors] mode:keep,
+			item 1 [Base.Scotchtape],
+		}
+		outputs
+		{
+			item 1 Base.VHSBinder,
+		}
+	}
+}

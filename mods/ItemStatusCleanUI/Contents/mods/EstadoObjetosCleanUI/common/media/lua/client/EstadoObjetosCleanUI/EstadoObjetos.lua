@@ -296,12 +296,20 @@ local function readStatus(item, player, cfg)
     return { 1, "unread", ex }
 end
 
--- Peso que llena un contenedor. Los archivadores de Book Binders reducen el peso del papel que
--- guardan, asi que su llenado se cuenta con el peso normal del papel (lleno = 5 / 5).
+-- Peso que llena un contenedor. Los archivadores de Book Binders (y los de CD y VHS de Media Binders)
+-- reducen el peso de lo que guardan, asi que su llenado se cuenta con el peso normal (lleno = 5 / 5)
+-- o con el numero de discos (10 / 10).
 local function fillWeight(c)
     local it = c and call(c, "getContainingItem")
-    if it and BookBinders and BookBinders.paperWeight and BookBinders.TYPE
-            and call(it, "getFullType") == BookBinders.TYPE then
+    local isBinder = false
+    if it and BookBinders then
+        if BookBinders.typeOf then
+            isBinder = BookBinders.typeOf(it) ~= nil
+        elseif BookBinders.TYPE then
+            isBinder = call(it, "getFullType") == BookBinders.TYPE
+        end
+    end
+    if isBinder and BookBinders.paperWeight then
         local ok, w = pcall(BookBinders.paperWeight, c)
         if ok and w then return w end
     end

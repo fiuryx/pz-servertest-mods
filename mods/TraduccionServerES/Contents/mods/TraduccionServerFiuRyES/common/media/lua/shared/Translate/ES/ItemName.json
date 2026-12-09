@@ -25359,5 +25359,7 @@
     "ItemName_BetterBuildingPlus.Magazine_Wallpaper2": "Decoración de interiores vol. 2",
     "ItemName_BetterBuildingPlus.Magazine_Wallpaper3": "Decoración de interiores vol. 3",
     "ItemName_BetterBuildingPlus.Magazine_Siding1": "Exteriores de casas vol. 1",
-    "ItemName_BetterBuildingPlus.Magazine_Siding2": "Exteriores de casas vol. 2"
+    "ItemName_BetterBuildingPlus.Magazine_Siding2": "Exteriores de casas vol. 2",
+    "Base.CDBinder": "Funda de CD",
+    "Base.VHSBinder": "Caja de VHS"
 }

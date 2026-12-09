@@ -2925,5 +2925,7 @@
     "Tooltip_BBP_RoofHelper_Remove": "Quita las casillas de tejado, los remates del alero y los hastiales planificados en esta parte de la planta.",
     "Tooltip_BBP_ShowLocked": "Mostrar las piezas que aún no puedes construir y qué las desbloquea",
     "Tooltip_BBP_HideLocked": "Ocultar las piezas que aún no puedes construir",
-    "Tooltip_craft_BBPLightSwitchDesc": "Móntalo en una pared dentro de una habitación. Enciende y apaga las luces de esa habitación, tanto si la construiste tú como si venía con el mapa."
+    "Tooltip_craft_BBPLightSwitchDesc": "Móntalo en una pared dentro de una habitación. Enciende y apaga las luces de esa habitación, tanto si la construiste tú como si venía con el mapa.",
+    "Tooltip_CDBinder": "Guarda 10 CD y dentro solo pesan una quinta parte. Cámbiale el nombre y el color desde el menú del clic derecho.",
+    "Tooltip_VHSBinder": "Guarda 10 cintas VHS y dentro solo pesan una quinta parte. Cámbiale el nombre y el color desde el menú del clic derecho."
 }

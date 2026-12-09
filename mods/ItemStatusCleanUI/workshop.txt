@@ -48,6 +48,7 @@ description=[*]1.16: the capacity bar of the main inventory button always uses y
 description=[*]1.17: condition bar on vehicle parts (tires, brakes, doors, windows, tanks, seats...), with its own option.
 description=[*]1.18: Zombiecell rechargeable batteries show their charge in a bar that shrinks as they wear out with charge cycles.
 description=[*]1.19: Book Binders binders show how full they are with the normal weight of the paper inside (a full binder is a full bar).
+description=[*]1.20: the CD and VHS binders of Media Binders show how many discs or tapes they hold (10 / 10).
 description=[/list]
 tags=Build 42;Food;Interface;Multiplayer;Weapons
 visibility=public

@@ -8,7 +8,7 @@ Events.OnClientCommand.Add(function(module, command, player, args)
     local id, r, g, b = tonumber(args.id), tonumber(args.r), tonumber(args.g), tonumber(args.b)
     if not id or not r or not g or not b then return end
     local item = BookBinders.findItemNear(player, id)
-    if not item or item:getFullType() ~= BookBinders.TYPE then
+    if not item or not BookBinders.typeOf(item) then
         print("[BookBinders] setColor: binder " .. tostring(id) .. " not found near " .. tostring(player:getUsername()))
         return
     end

@@ -1,0 +1,8 @@
+name=Media Binders - CD & VHS Storage (B42)
+id=MediaBinders
+require=\BookBinders
+loadModAfter=\BookBinders
+description=A zip case for 10 CDs and a cardboard box for 10 VHS tapes. What is inside weighs only a fifth, so shelves hold many more. Same colours, renaming, item list rows and tooltip as Book Binders (required).
+poster=poster.png
+icon=icon.png
+versionMin=42.0

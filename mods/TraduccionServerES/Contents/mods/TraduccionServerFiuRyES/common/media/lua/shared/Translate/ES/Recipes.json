@@ -7992,5 +7992,7 @@
     "GH_EntityName_WoodenCurbs": "Bordillo de madera",
     "GH_EntityName_WoodenCurbsCorners": "Esquina de bordillo de madera",
     "BBPMakeBlankBlueprint": "Hacer plano en blanco",
-    "BBPLightSwitch": "Interruptor de luz"
+    "BBPLightSwitch": "Interruptor de luz",
+    "MakeCDBinder": "Coser funda de CD",
+    "MakeVHSBinder": "Hacer caja de VHS"
 }

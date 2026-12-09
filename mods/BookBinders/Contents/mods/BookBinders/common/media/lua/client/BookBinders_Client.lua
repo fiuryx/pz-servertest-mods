@@ -198,7 +198,7 @@ end
 Events.OnFillInventoryObjectContextMenu.Add(function(playerNum, context, items)
     local item = items and items[1]
     if item and not instanceof(item, "InventoryItem") then item = item.items and item.items[1] end
-    if not item or item:getFullType() ~= "Base.BookBinder" then return end
+    if not item or not BookBinders.typeOf(item) then return end
     local o = context:addOption(getText("ContextMenu_BookBinder_Color") .. "...", item, openPicker, playerNum)
     o.color = { r = item:getColorRed(), g = item:getColorGreen(), b = item:getColorBlue(), a = 1 }
     local ok, tex = pcall(function() return item:getTex() end)
@@ -207,18 +207,19 @@ end)
 
 -- The container buttons down the side of the inventory window show the bag's plain icon, without the
 -- colour mask. For a binder, draw the cover mask on top in the binder's colour, like the item list does.
-local maskTex
-local function getMask()
-    if maskTex == nil then
-        maskTex = getTexture("media/textures/Item_BookBinder_Mask.png") or false
-    end
-    return maskTex or nil
+local maskTex = {}
+local function getMask(item)
+    local def = BookBinders.typeOf(item)
+    local path = def and def.mask
+    if not path then return nil end
+    if maskTex[path] == nil then maskTex[path] = getTexture(path) or false end
+    return maskTex[path] or nil
 end
 
 local function renderWithMask(self)
     ISButton.render(self)
     local item = self.bbBinder
-    local mask = item and self.image and getMask()
+    local mask = item and self.image and getMask(item)
     if not mask then return end
     local r, g, b = item:getColorRed(), item:getColorGreen(), item:getColorBlue()
     local alpha = self.textureColor and self.textureColor.a or 1
@@ -238,7 +239,7 @@ function ISInventoryPage:addContainerButton(container, texture, name, tooltip)
     local button = origAddContainerButton(self, container, texture, name, tooltip)
     if button then
         local item = container and container:getContainingItem()
-        if item and item:getFullType() == "Base.BookBinder" then
+        if item and BookBinders.typeOf(item) then
             button.bbBinder = item
             button.render = renderWithMask
         else
@@ -254,7 +255,7 @@ end
 -- of the container button show "5 / 5" instead.
 local function isBinderContainer(inv)
     local it = inv and inv.getContainingItem and inv:getContainingItem()
-    return it ~= nil and it:getFullType() == BookBinders.TYPE
+    return it ~= nil and BookBinders.typeOf(it) ~= nil
 end
 
 local function round2(v)
@@ -295,7 +296,7 @@ require "ISUI/ISToolTipInv"
 
 local function drawContentColours(self)
     local item, tip = self.item, self.tooltip
-    if not item or not tip or item:getFullType() ~= BookBinders.TYPE then return end
+    if not item or not tip or not BookBinders.typeOf(item) then return end
     local inv = item:getItemContainer()
     if not inv or inv:getItems():isEmpty() then return end
     local pad = 5
