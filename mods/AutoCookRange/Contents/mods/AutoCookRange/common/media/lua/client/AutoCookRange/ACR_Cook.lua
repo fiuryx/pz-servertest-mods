@@ -133,7 +133,7 @@ local function ring(player, data)
     say(player, data.micro and "IGUI_CSR_TimerDoneMicrowave" or "IGUI_CSR_TimerDoneOven")
     pcall(function()
         local emitter = player:getEmitter()
-        local id = emitter:playSound("AlarmClockLoop")
+        local id = emitter:playSound("AlarmClockRingingLoop")
         ringing = { emitter = emitter, id = id, ticks = 0 }
     end)
 end
@@ -156,7 +156,8 @@ function R.updateTimers()
 end
 Events.EveryOneMinute.Add(R.updateTimers)
 
--- the alarm sound loops: stop it after a few seconds
+-- the alarm clock bell (AlarmClockRingingLoop) loops: stop it after a few seconds
+-- (only heard by you: it does not attract zombies)
 Events.OnTick.Add(function()
     if not ringing then return end
     ringing.ticks = ringing.ticks + 1
