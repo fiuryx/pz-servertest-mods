@@ -92,6 +92,7 @@ module Base
 			item 1 tags[base:scissors] mode:keep,
 			item 1 [Base.Scotchtape],
 			item 1 [Base.Stapler] mode:keep,
+			item 60 [Base.Staples],
 		}
 		outputs
 		{
