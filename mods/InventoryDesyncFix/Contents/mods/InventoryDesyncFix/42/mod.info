@@ -1,0 +1,5 @@
+name=Inventory Desync Fix (B42 MP)
+id=InventoryDesyncFix
+description=Multiplayer: finds and corrects items that your game shows but the server does not have (or has somewhere else) after a cancelled action or a nested bag move. Automatic, plus a "Resync with the server" option. Every difference is written to the server log.
+poster=poster.png
+versionMin=42.0

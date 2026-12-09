@@ -3623,5 +3623,6 @@
     "ContextMenu_BBP_Study": "Estudiar cómo está construido",
     "ContextMenu_BBP_Admin": "Admin de BBP",
     "ContextMenu_BBP_AdminConstructions": "Lista de construcciones...",
-    "ContextMenu_BBP_AdminRemoveHere": "Quitar lo que construyó aquí BBP (por %1)"
+    "ContextMenu_BBP_AdminRemoveHere": "Quitar lo que construyó aquí BBP (por %1)",
+    "ContextMenu_IDF_Check": "Sincronizar con el servidor"
 }

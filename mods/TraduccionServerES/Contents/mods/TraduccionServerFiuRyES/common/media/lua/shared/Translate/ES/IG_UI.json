@@ -14992,5 +14992,7 @@
     "IGUI_PSRGroups_TooBig": "Este grupo está lleno.",
     "IGUI_PSRGroups_NotListed": "Este aparato no está en la red de este banco de baterías.",
     "IGUI_PSRGroups_NoName": "Un grupo necesita un nombre.",
-    "IGUI_PSR_Struct_Truncated": "Zona demasiado grande para conectarla: este espacio necesita su propio banco de baterías"
+    "IGUI_PSR_Struct_Truncated": "Zona demasiado grande para conectarla: este espacio necesita su propio banco de baterías",
+    "IGUI_IDF_Fixed": "Corregidos %1 objetos para que coincidan con el servidor",
+    "IGUI_IDF_AllGood": "Todo coincide con el servidor"
 }
