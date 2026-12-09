@@ -1,4 +1,5 @@
 version=1
+id=3853441916
 title=Print Media Map Reveal (B42 MP)
 description=[h1]Print Media Map Reveal (B42 multiplayer)[/h1]
 description=Fliers and brochures in Build 42 advertise real places: gas stations, motels, malls, gun shops, houses for sale, job ads, a cold war bunker... Now [b]reading one marks that place on your map[/b].
