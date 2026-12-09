@@ -128,13 +128,11 @@ function R.startTimer(player, minutes, micro)
     R.updateTimers()
 end
 
-local ringing
+-- rings with the sound of the oven or the microwave it is timing (only heard by you)
 local function ring(player, data)
     say(player, data.micro and "IGUI_CSR_TimerDoneMicrowave" or "IGUI_CSR_TimerDoneOven")
     pcall(function()
-        local emitter = player:getEmitter()
-        local id = emitter:playSound("AlarmClockRingingLoop")
-        ringing = { emitter = emitter, id = id, ticks = 0 }
+        player:getEmitter():playSound(data.micro and "MicrowaveTimerExpired" or "StoveTimerExpired")
     end)
 end
 
@@ -155,17 +153,6 @@ function R.updateTimers()
     end
 end
 Events.EveryOneMinute.Add(R.updateTimers)
-
--- the alarm clock bell (AlarmClockRingingLoop) loops: stop it after a few seconds
--- (only heard by you: it does not attract zombies)
-Events.OnTick.Add(function()
-    if not ringing then return end
-    ringing.ticks = ringing.ticks + 1
-    if ringing.ticks > 200 then
-        pcall(function() ringing.emitter:stopSound(ringing.id) end)
-        ringing = nil
-    end
-end)
 
 Events.OnServerCommand.Add(function(module, command, args)
     if module ~= "AutoCookRange" or command ~= "cookStarted" or type(args) ~= "table" then return end
