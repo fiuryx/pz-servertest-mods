@@ -59,7 +59,7 @@ module Base
 		scale = 1.0,
 	}
 
-	/* 5 fabric scraps (rags, denim or leather strips), sewn with a needle and cut with scissors. */
+	/* 5 fabric scraps (rags, denim or leather strips), sewn with a needle, cut with scissors and punched with a hole puncher. */
 	craftRecipe MakeCDBinder
 	{
 		timedAction = SewingCloth,
@@ -71,6 +71,7 @@ module Base
 			item 5 [Base.RippedSheets;Base.DenimStrips;Base.LeatherStrips],
 			item 1 tags[base:sewingneedle] mode:keep,
 			item 1 tags[base:scissors] mode:keep,
+			item 1 [Base.HolePuncher] mode:keep,
 		}
 		outputs
 		{
@@ -78,7 +79,7 @@ module Base
 		}
 	}
 
-	/* An empty cardboard parcel box, cut down with scissors and taped. */
+	/* An empty cardboard parcel box, cut down with scissors, taped and stapled. */
 	craftRecipe MakeVHSBinder
 	{
 		timedAction = Making,
@@ -90,6 +91,7 @@ module Base
 			item 1 [Base.Parcel_Medium;Base.Parcel_Large;Base.Parcel_ExtraLarge] flags[IsEmpty],
 			item 1 tags[base:scissors] mode:keep,
 			item 1 [Base.Scotchtape],
+			item 1 [Base.Stapler] mode:keep,
 		}
 		outputs
 		{
