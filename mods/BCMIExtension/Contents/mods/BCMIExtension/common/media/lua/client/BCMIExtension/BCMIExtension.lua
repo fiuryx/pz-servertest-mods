@@ -625,9 +625,29 @@ local function build()
     end
 end
 
+-- Workstations of the game (coffee machine, toaster, well, furnaces, kilns, looms...): the option that
+-- opens their window gets the icon the game gives that workstation in its own window.
+local function entityIcon(option)
+    local obj = option.param1
+    if type(obj) ~= "userdata" then return nil end
+    local tex = nil
+    pcall(function()
+        if obj:getEntityDisplayName() ~= option.name then return end
+        local ui = obj:getComponent(ComponentType.UiConfig)
+        local style = ui and ui:getEntityUiStyle()
+        local t = style and style:getIcon()
+        if t and t:getName() ~= "Item_Dice" then tex = t end -- Item_Dice = no icon of its own
+    end)
+    return tex
+end
+
 local function apply(context)
     if not context or not context.options then return end
     for _, option in ipairs(context.options) do
+        if option.iconTexture == nil and option.itemForTexture == nil and type(option.name) == "string" then
+            local etex = entityIcon(option)
+            if etex then option.iconTexture = etex end
+        end
         if option.iconTexture == nil and option.itemForTexture == nil and type(option.name) == "string" then
             local list = exact[option.name]
             if not list then
