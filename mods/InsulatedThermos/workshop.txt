@@ -8,6 +8,7 @@ description=[*][b]Keeps the temperature[/b]: while you carry it (in your invento
 description=[*][b]Fill it hot or cold[/b]: pour a hot drink in (the heat of both drinks is mixed), or heat it in an oven or chill it in a fridge.
 description=[*][b]Hot drinks[/b]: less unhappiness and boredom, and they warm you up when you are cold.
 description=[*][b]Cold drinks[/b]: they cool you down when you are too hot.
+description=[*][b]Found[/b] empty in camping and outdoor stores, coffee shops, kitchens and break rooms.
 description=[*][b]Crafting[/b] (Survival, Maintenance 2): 3 aluminium, 1 empty plastic bottle (water or soda) and 2 uses of duct tape.
 description=[/list]
 description=

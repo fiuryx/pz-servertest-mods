@@ -12,7 +12,7 @@ module Base
 		FillFromDispenserSound = GetWaterFromDispenserPlasticMedium,
 		FillFromLakeSound = GetWaterFromLakeBottle,
 		FillFromTapSound = GetWaterFromTapPlasticMedium,
-		StaticModel = WaterBottle,
+		StaticModel = InsulatedThermos_Hand,
 		WorldStaticModel = InsulatedThermos_Ground,
 		Tags = base:cookable;base:hasmetal,
 		Tooltip = Tooltip_InsulatedThermos,
@@ -28,6 +28,19 @@ module Base
 		mesh = WorldItems/InsulatedThermos,
 		texture = WorldItems/InsulatedThermos,
 		scale = 1.0,
+	}
+
+	/* in the hand, held like the game's water bottle */
+	model InsulatedThermos_Hand
+	{
+		mesh = InsulatedThermos_Hand,
+		texture = WorldItems/InsulatedThermos,
+		attachment Bip01_Prop1
+		{
+			offset = 0.0 0.0 0.0,
+			rotate = 0.0 0.0 0.0,
+		}
+		scale = 0.8,
 	}
 
 	/* 3 aluminium sheets around an empty plastic bottle (water or soda), wrapped in duct tape. */

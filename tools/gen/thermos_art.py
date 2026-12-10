@@ -66,3 +66,17 @@ out+=' MeshTextureCoords {\n  %d;\n'%len(UV)+',\n'.join('  '+fm(v)+';' for v in 
 out+=' MeshMaterialList {\n  1;\n  %d;\n'%len(F)+',\n'.join('  0' for _ in F)+';\n  Material {\n   1.000000;1.000000;1.000000;1.000000;;\n   0.000000;\n   0.000000;0.000000;0.000000;;\n   0.000000;0.000000;0.000000;;\n   TextureFilename { "InsulatedThermos.png"; }\n  }\n }\n}\n}\n'
 open(R+'models_X/WorldItems/InsulatedThermos.X','w').write(out)
 print(len(V),len(F))
+
+# hand model: same cylinder, upright like the game's WaterBottle.x (held by its lower part)
+def mesh_x(name, verts):
+    o=head+'Frame %s {\n FrameTransformMatrix {\n  1.000000,0.000000,0.000000,0.000000,0.000000,1.000000,0.000000,0.000000,0.000000,0.000000,1.000000,0.000000,0.000000,0.000000,0.000000,1.000000;;\n }\nMesh %s {\n'%(name,name)
+    o+=' %d;\n'%len(verts)+',\n'.join(' '+fm(v)+';' for v in verts)+';\n'
+    o+=' %d;\n'%len(F)+',\n'.join(' 3;%d,%d,%d;'%f for f in F)+';\n'
+    o+=' MeshNormals {\n  %d;\n'%len(NR)+',\n'.join('  '+fm(v)+';' for v in NR)+';\n'
+    o+='  %d;\n'%len(F)+',\n'.join('  3;%d,%d,%d;'%f for f in F)+';\n }\n'
+    o+=' MeshTextureCoords {\n  %d;\n'%len(UV)+',\n'.join('  '+fm(v)+';' for v in UV)+';\n }\n'
+    o+=' MeshMaterialList {\n  1;\n  %d;\n'%len(F)+',\n'.join('  0' for _ in F)+';\n  Material {\n   1.000000;1.000000;1.000000;1.000000;;\n   0.000000;\n   0.000000;0.000000;0.000000;;\n   0.000000;0.000000;0.000000;;\n   TextureFilename { "InsulatedThermos.png"; }\n  }\n }\n}\n}\n'
+    return o
+hand=[(x+0.011, y-0.045, z-0.003) for (x,y,z) in V]
+open(R+'models_X/InsulatedThermos_Hand.X','w').write(mesh_x('InsulatedThermos_Hand',hand))
+print('hand ok')
