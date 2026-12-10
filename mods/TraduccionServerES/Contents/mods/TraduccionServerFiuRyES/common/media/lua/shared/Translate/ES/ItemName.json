@@ -25361,5 +25361,6 @@
     "ItemName_BetterBuildingPlus.Magazine_Siding1": "Exteriores de casas vol. 1",
     "ItemName_BetterBuildingPlus.Magazine_Siding2": "Exteriores de casas vol. 2",
     "Base.CDBinder": "Funda de CD",
-    "Base.VHSBinder": "Caja de VHS"
+    "Base.VHSBinder": "Caja de VHS",
+    "Base.InsulatedThermos": "Termo"
 }

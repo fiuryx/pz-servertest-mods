@@ -1,0 +1,53 @@
+module Base
+{
+	/* 1 litre thermos: keeps what it holds hot or cold for about half a day while you carry it
+	   (InsulatedThermos_Server.lua). Heat it in an oven or chill it in a fridge, or pour in a hot drink. */
+	item InsulatedThermos
+	{
+		DisplayCategory = Cooking,
+		ItemType = base:normal,
+		Weight = 0.4,
+		Icon = InsulatedThermos,
+		CustomEatSound = DrinkingFromBottlePlastic,
+		FillFromDispenserSound = GetWaterFromDispenserPlasticMedium,
+		FillFromLakeSound = GetWaterFromLakeBottle,
+		FillFromTapSound = GetWaterFromTapPlasticMedium,
+		StaticModel = WaterBottle,
+		WorldStaticModel = InsulatedThermos_Ground,
+		Tags = base:cookable;base:hasmetal,
+		Tooltip = Tooltip_InsulatedThermos,
+		component FluidContainer
+		{
+			ContainerName = InsulatedThermos,
+			Capacity = 1.0,
+		}
+	}
+
+	model InsulatedThermos_Ground
+	{
+		mesh = WorldItems/InsulatedThermos,
+		texture = WorldItems/InsulatedThermos,
+		scale = 1.0,
+	}
+
+	/* 3 aluminium sheets around an empty plastic bottle (water or soda), wrapped in duct tape. */
+	craftRecipe MakeInsulatedThermos
+	{
+		timedAction = Making,
+		time = 200,
+		Tags = AnySurfaceCraft,
+		category = Survival,
+		SkillRequired = Maintenance:2,
+		xpAward = Maintenance:15,
+		inputs
+		{
+			item 3 [Base.Aluminum],
+			item 1 [Base.WaterBottle;Base.PopBottle;Base.PopBottleRare] flags[IsEmpty],
+			item 2 [Base.DuctTape],
+		}
+		outputs
+		{
+			item 1 Base.InsulatedThermos,
+		}
+	}
+}

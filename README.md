@@ -50,6 +50,7 @@ Cada carpeta de `mods/` es una carpeta de subida al Workshop tal cual (`workshop
 | InventoryDesyncFix | Inventory Desync Fix (B42 MP) | InventoryDesyncFix | [3853326452](https://steamcommunity.com/sharedfiles/filedetails/?id=3853326452) |
 | MediaBinders | Media Binders - CD & VHS Storage (B42) | MediaBinders | [3853380752](https://steamcommunity.com/sharedfiles/filedetails/?id=3853380752) |
 | PrintMediaMapReveal | Print Media Map Reveal (B42 MP) | PrintMediaMapReveal | [3853441916](https://steamcommunity.com/sharedfiles/filedetails/?id=3853441916) |
+| InsulatedThermos | Insulated Thermos (B42) | InsulatedThermos | pendiente de subir |
 
 KeyRingPlusReborn, LightSwitchBacklightFixed y BCMIExtension parten del código de sus autores originales; el crédito está en su `workshop.txt`.
 

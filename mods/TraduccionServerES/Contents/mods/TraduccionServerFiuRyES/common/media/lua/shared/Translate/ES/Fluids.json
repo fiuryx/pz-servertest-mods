@@ -434,5 +434,6 @@
     "Fluid_Name_TubWater": "Agua de baño",
     "Fluid_Name_WaterWithBathSalt": "Agua con sales de baño",
     "Fluid_Container_UCFuelDrum": "Bidón de combustible",
-    "Fluid_Container_UCFoodCartSink": "Fregadero"
+    "Fluid_Container_UCFoodCartSink": "Fregadero",
+    "Fluid_Container_InsulatedThermos": "Termo"
 }

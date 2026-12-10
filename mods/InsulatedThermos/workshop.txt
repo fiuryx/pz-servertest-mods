@@ -1,0 +1,17 @@
+version=1
+title=Insulated Thermos (B42)
+description=[h1]Insulated Thermos (B42)[/h1]
+description=A 1 litre thermos for Build 42 that keeps your coffee hot... or your soda cold.
+description=
+description=[list]
+description=[*][b]Keeps the temperature[/b]: while you carry it (in your inventory or in a bag), a hot drink stays hot and a cold one stays cold for about [b]half a day[/b].
+description=[*][b]Fill it hot or cold[/b]: pour a hot drink in (the heat of both drinks is mixed), or heat it in an oven or chill it in a fridge.
+description=[*][b]Hot drinks[/b]: less unhappiness and boredom, and they warm you up when you are cold.
+description=[*][b]Cold drinks[/b]: they cool you down when you are too hot.
+description=[*][b]Crafting[/b] (Survival, Maintenance 2): 3 aluminium, 1 empty plastic bottle (water or soda) and 2 uses of duct tape.
+description=[/list]
+description=
+description=In Build 42 the temperature of a drink does nothing by itself; this mod gives it a use. Multiplayer. English and Spanish.
+description=Inspired by Tchernobill's Thermos of Coffee for Build 41; written from scratch for Build 42, it shares no code or assets with it.
+tags=Build 42;Items;Food;Multiplayer
+visibility=public

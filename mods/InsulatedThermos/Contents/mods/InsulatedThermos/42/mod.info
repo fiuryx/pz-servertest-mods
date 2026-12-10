@@ -1,0 +1,6 @@
+name=Insulated Thermos (B42)
+id=InsulatedThermos
+description=A 1 litre thermos that keeps drinks hot or cold for about half a day while you carry it. Hot drinks cheer you up and warm you; cold drinks cool you down when you are too hot. Crafted from aluminium, an empty plastic bottle and duct tape (Maintenance 2).
+poster=poster.png
+icon=icon.png
+versionMin=42.0

@@ -2927,5 +2927,6 @@
     "Tooltip_BBP_HideLocked": "Ocultar las piezas que aún no puedes construir",
     "Tooltip_craft_BBPLightSwitchDesc": "Móntalo en una pared dentro de una habitación. Enciende y apaga las luces de esa habitación, tanto si la construiste tú como si venía con el mapa.",
     "Tooltip_CDBinder": "Guarda 10 CD y dentro solo pesan una quinta parte. Cámbiale el nombre y el color desde el menú del clic derecho.",
-    "Tooltip_VHSBinder": "Guarda 10 cintas VHS y dentro solo pesan una quinta parte. Cámbiale el nombre y el color desde el menú del clic derecho."
+    "Tooltip_VHSBinder": "Guarda 10 cintas VHS y dentro solo pesan una quinta parte. Cámbiale el nombre y el color desde el menú del clic derecho.",
+    "Tooltip_InsulatedThermos": "Mantiene una bebida caliente o fría durante medio día mientras lo llevas encima. Llénalo con una bebida caliente, o caliéntalo en el horno o enfríalo en la nevera. Caliente: te anima y te calienta. Fría: te refresca cuando tienes calor."
 }
