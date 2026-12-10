@@ -29,7 +29,9 @@ local function configured(player)
             local cats = {}
             for _, f in ipairs(data["containersFilters"][idx]) do cats[f] = true end
             local sel = data["exclusiveSelection"][idx]
-            table.insert(out, { inv = c.inv, itemCats = cats, include = sel.Include or {}, exclude = sel.Exclude or {},
+            -- catSet: full-detail category keys, given by Manage Containers - Better Filters when it is active
+            local catSet = data.mcbfSets and data.mcbfSets[idx]
+            table.insert(out, { inv = c.inv, itemCats = cats, catSet = catSet, include = sel.Include or {}, exclude = sel.Exclude or {},
                 remainingSpace = c.inv:getEffectiveCapacity(player) - c.inv:getContentsWeight(), assignedItems = {}, dist = c.dist })
         end
     end
@@ -62,9 +64,12 @@ local function flatten(items)
 end
 
 local function accepts(c, item)
-    local cat = item:getDisplayCategory() or item:getCategory()
     local t = item:getFullType()
-    return (c.itemCats[cat] ~= nil and c.exclude[t] == nil) or c.include[t] ~= nil
+    if c.include[t] ~= nil then return true end
+    if c.exclude[t] ~= nil then return false end
+    if c.catSet and R.itemInSet then return R.itemInSet(c.catSet, item) == true end
+    local cat = item:getDisplayCategory() or item:getCategory()
+    return c.itemCats[cat] ~= nil
 end
 
 local function transfer(items, playerNum, unrestricted)
@@ -81,7 +86,7 @@ local function transfer(items, playerNum, unrestricted)
                 local w = item:getActualWeight()
                 if c.remainingSpace > w and accepts(c, item) then
                     local n = 0
-                    for _ in pairs(c.itemCats) do n = n + 1 end
+                    for _ in pairs(c.catSet or c.itemCats) do n = n + 1 end
                     local score = math.max(20 - n * 2, 0) * 1000 - (c.dist or 0)
                     if not best or score > bestScore then best, bestScore = c, score end
                 end

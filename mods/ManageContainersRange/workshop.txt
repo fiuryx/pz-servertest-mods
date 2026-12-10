@@ -17,6 +17,7 @@ description=
 description=[b]Changelog[/b]
 description=[list]
 description=[*]1: first version, split from AutoCook & Manage Containers - Range 1.6.1 (same features).
+description=[*]1.1: with [i]Manage Containers - Better Filters[/i], each item is checked against the exact Extended Categories category of the container, whatever category detail each player uses.
 description=[/list]
 tags=Build 42;Misc;Multiplayer
 visibility=public

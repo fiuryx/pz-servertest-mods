@@ -1,0 +1,15 @@
+{
+    "IGUI_MCBF_Presets": "Presets guardados",
+    "IGUI_MCBF_SearchTip": "Buscar nombre o categoría",
+    "IGUI_MCBF_NoPresets": "Aún no hay presets guardados",
+    "IGUI_MCBF_NoMatch": "Ningún preset coincide",
+    "IGUI_MCBF_Summary": "%1 categorías, %2 incl., %3 excl.",
+    "IGUI_MCBF_ContainerName": "Nombre del contenedor: %1",
+    "IGUI_MCBF_More": "...y %1 más",
+    "IGUI_MCBF_ApplyTip": "Carga este preset en la ventana (también con doble clic). Recuerda guardar el contenedor.",
+    "IGUI_MCBF_SaveTip": "Guarda la configuración actual como preset",
+    "IGUI_MCBF_LegendCat": "Se guarda por una categoría marcada",
+    "IGUI_MCBF_AnyCat": "<Cualquiera>",
+    "IGUI_MCBF_NoCat": "<Sin categoría>",
+    "IGUI_MCBF_SelCats": "<Categorías marcadas>"
+}

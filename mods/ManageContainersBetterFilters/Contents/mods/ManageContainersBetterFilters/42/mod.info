@@ -1,0 +1,6 @@
+name=Manage Containers - Better Filters (B42)
+id=ManageContainersBetterFilters
+require=\manageContainers
+description=Improves Manage Containers: categories work with Extended Categories at any category detail (Hoarder, Balanced, Lite), categories that were missing from the list appear, the advanced view marks the items already stored by the selected categories, and saved presets get their own column with a search box. Requires Manage Containers.
+poster=poster.png
+versionMin=42.0

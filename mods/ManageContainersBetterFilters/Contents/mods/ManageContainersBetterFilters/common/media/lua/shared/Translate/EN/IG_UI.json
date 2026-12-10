@@ -1,0 +1,15 @@
+{
+    "IGUI_MCBF_Presets": "Saved presets",
+    "IGUI_MCBF_SearchTip": "Search name or category",
+    "IGUI_MCBF_NoPresets": "No saved presets yet",
+    "IGUI_MCBF_NoMatch": "No preset matches",
+    "IGUI_MCBF_Summary": "%1 categories, %2 incl., %3 excl.",
+    "IGUI_MCBF_ContainerName": "Container name: %1",
+    "IGUI_MCBF_More": "...and %1 more",
+    "IGUI_MCBF_ApplyTip": "Load this preset in the window (double click also works). Remember to save the container.",
+    "IGUI_MCBF_SaveTip": "Save the current setup as a preset",
+    "IGUI_MCBF_LegendCat": "Stored by a selected category",
+    "IGUI_MCBF_AnyCat": "<Any>",
+    "IGUI_MCBF_NoCat": "<No category>",
+    "IGUI_MCBF_SelCats": "<Selected categories>"
+}
