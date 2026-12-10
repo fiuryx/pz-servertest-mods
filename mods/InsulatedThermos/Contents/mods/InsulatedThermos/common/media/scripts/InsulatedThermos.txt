@@ -1,6 +1,6 @@
 module Base
 {
-	/* 1 litre thermos: keeps what it holds hot or cold for about half a day while you carry it
+	/* Thermos, 1 litre: keeps what it holds hot or cold for about half a day while you carry it
 	   (InsulatedThermos_Server.lua). Heat it in an oven or chill it in a fridge, or pour in a hot drink. */
 	item InsulatedThermos
 	{
@@ -43,8 +43,75 @@ module Base
 		scale = 0.8,
 	}
 
-	/* 3 aluminium sheets around an empty plastic bottle (water or soda), wrapped in duct tape. */
+	/* Improvised thermos: a plastic bottle wrapped in aluminium and duct tape. Half of everything:
+	   0.5 litre, keeps the heat about 6 hours, half the effect when you drink it. */
+	item ImprovisedThermos
+	{
+		DisplayCategory = Cooking,
+		ItemType = base:normal,
+		Weight = 0.2,
+		Icon = ImprovisedThermos,
+		CustomEatSound = DrinkingFromBottlePlastic,
+		FillFromDispenserSound = GetWaterFromDispenserPlasticMedium,
+		FillFromLakeSound = GetWaterFromLakeBottle,
+		FillFromTapSound = GetWaterFromTapPlasticMedium,
+		StaticModel = ImprovisedThermos_Hand,
+		WorldStaticModel = ImprovisedThermos_Ground,
+		Tags = base:cookable,
+		Tooltip = Tooltip_ImprovisedThermos,
+		component FluidContainer
+		{
+			ContainerName = ImprovisedThermos,
+			Capacity = 0.5,
+		}
+	}
+
+	model ImprovisedThermos_Ground
+	{
+		mesh = WorldItems/ImprovisedThermos,
+		texture = WorldItems/ImprovisedThermos,
+		scale = 1.0,
+	}
+
+	model ImprovisedThermos_Hand
+	{
+		mesh = ImprovisedThermos_Hand,
+		texture = WorldItems/ImprovisedThermos,
+		attachment Bip01_Prop1
+		{
+			offset = 0.0 0.0 0.0,
+			rotate = 0.0 0.0 0.0,
+		}
+		scale = 0.8,
+	}
+
+	/* Thermos: welded like the Build 41 original (3 aluminium, a metal sheet, a jar lid, propane torch
+	   and welding mask, Metalworking 3). */
 	craftRecipe MakeInsulatedThermos
+	{
+		timedAction = Welding,
+		time = 250,
+		Tags = InHandCraft;Welding,
+		category = Metalworking,
+		SkillRequired = MetalWelding:3,
+		xpAward = MetalWelding:20,
+		inputs
+		{
+			item 3 [Base.Aluminum],
+			item 1 [Base.SheetMetal;Base.SmallSheetMetal],
+			item 1 [Base.JarLid],
+			item 3 [Base.BlowTorch],
+			item 1 tags[base:weldingmask] mode:keep,
+		}
+		outputs
+		{
+			item 1 Base.InsulatedThermos,
+		}
+	}
+
+	/* Improvised thermos: 3 aluminium around an empty plastic bottle (water or soda), glued and wrapped
+	   in duct tape, cut with scissors (Maintenance 2). */
+	craftRecipe MakeImprovisedThermos
 	{
 		timedAction = Making,
 		time = 200,
@@ -57,10 +124,12 @@ module Base
 			item 3 [Base.Aluminum],
 			item 1 [Base.WaterBottle;Base.PopBottle;Base.PopBottleRare] flags[IsEmpty],
 			item 2 [Base.DuctTape],
+			item 1 [Base.Glue;Base.Woodglue],
+			item 1 tags[base:scissors] mode:keep,
 		}
 		outputs
 		{
-			item 1 Base.InsulatedThermos,
+			item 1 Base.ImprovisedThermos,
 		}
 	}
 }

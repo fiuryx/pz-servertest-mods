@@ -1,4 +1,4 @@
--- Insulated Thermos. Runs where the game decides (the server in multiplayer, the game in single player).
+-- Insulated Thermos: the thermos (1 L) and the improvised thermos (0.5 L, half of everything). Runs where the game decides (the server in multiplayer, the game in single player).
 -- * While a character carries it (inventory or a bag), what it holds keeps its heat: it only drifts
 --   towards room temperature by HEAT_PER_HOUR, so a hot drink stays hot (and a cold one cold) for
 --   about half a day. In an oven or a fridge the game heats or chills it as any other item.
@@ -8,14 +8,19 @@
 -- Item heat: 1 = room temperature, more = hot (up to 3), less = cold (a fridge reaches about 0.2).
 InsulatedThermos = InsulatedThermos or {}
 local IT = InsulatedThermos
-IT.TYPE = "Base.InsulatedThermos"
-IT.HEAT_PER_HOUR = 0.06 -- 2.0 (hot drink) takes about 12 hours to fall to 1.3 (not hot any more)
+-- heatPerHour: how fast it drifts to room temperature; effect: share of the drink effect
+-- 0.06 = a hot drink (2.0) takes about 12 hours to fall to 1.3 (not hot any more)
+IT.TYPES = {
+    ["Base.InsulatedThermos"] = { heatPerHour = 0.06, effect = 1.0 },
+    ["Base.ImprovisedThermos"] = { heatPerHour = 0.12, effect = 0.5 }, -- half of everything
+}
 IT.HOT = 1.3
 IT.COLD = 0.7
 
-local function isThermos(item)
-    return item and item.getFullType and item:getFullType() == IT.TYPE
+local function thermosDef(item)
+    return item and item.getFullType and IT.TYPES[item:getFullType()] or nil
 end
+local function isThermos(item) return thermosDef(item) ~= nil end
 
 local function fluidAmount(item)
     local fc = item:getFluidContainer()
@@ -30,8 +35,9 @@ end
 -- keep the heat of the thermoses a character carries
 local function keepHeat(player)
     if not player or player:isDead() then return end
-    local list = player:getInventory():getAllTypeRecurse(IT.TYPE)
     local now = getGameTime():getWorldAgeHours()
+    for fullType, def in pairs(IT.TYPES) do
+    local list = player:getInventory():getAllTypeRecurse(fullType)
     for i = 0, list:size() - 1 do
         local item = list:get(i)
         local md = item:getModData()
@@ -43,7 +49,7 @@ local function keepHeat(player)
             -- first time, or heated/chilled/filled since the last minute: start from its heat now
             if not h or not md.ITtime or math.abs(cur - h) > 0.15 then h = cur end
             local dt = md.ITtime and math.max(0, now - md.ITtime) or 0
-            local step = IT.HEAT_PER_HOUR * dt
+            local step = def.heatPerHour * dt
             if h > 1 then h = math.max(1, h - step) elseif h < 1 then h = math.min(1, h + step) end
             md.ITheat, md.ITtime = h, now
             if math.abs(cur - h) > 0.001 then
@@ -51,6 +57,7 @@ local function keepHeat(player)
                 syncHeat(player, item)
             end
         end
+    end
     end
 end
 
@@ -106,7 +113,7 @@ local function drinkEffect(action)
     if not isThermos(item) or not action.ITstartAmount then return end
     local drunk = action.ITstartAmount - fluidAmount(item)
     if drunk <= 0.01 then return end
-    local k = math.min(1, drunk / 0.25) -- full effect for each quarter litre
+    local k = math.min(1, drunk / 0.25) * thermosDef(item).effect -- full effect for each quarter litre
     local heat = action.ITheat or item:getItemHeat()
     local chr = action.character
     local stats = chr:getStats()
