@@ -629,16 +629,18 @@ end
 -- opens their window gets the icon the game gives that workstation in its own window.
 local function entityIcon(option)
     local obj = option.param1
-    if type(obj) ~= "userdata" then return nil end
-    local tex = nil
-    pcall(function()
-        if obj:getEntityDisplayName() ~= option.name then return end
-        local ui = obj:getComponent(ComponentType.UiConfig)
-        local style = ui and ui:getEntityUiStyle()
-        local t = style and style:getIcon()
-        if t and t:getName() ~= "Item_Dice" then tex = t end -- Item_Dice = no icon of its own
-    end)
-    return tex
+    if type(obj) ~= "userdata" or not instanceof(obj, "GameEntity") then return nil end
+    -- No pcall here: the game logs "tried to call nil" even inside pcall, so every method is
+    -- checked before it is called (param1 can be any object other mods pass to their options).
+    if not obj.getEntityDisplayName or not obj.getComponent then return nil end
+    if obj:getEntityDisplayName() ~= option.name then return nil end
+    local ui = obj:getComponent(ComponentType.UiConfig)
+    if not ui or not ui.getEntityUiStyle then return nil end
+    local style = ui:getEntityUiStyle()
+    if not style or not style.getIcon then return nil end
+    local t = style:getIcon()
+    if not t or not t.getName or t:getName() == "Item_Dice" then return nil end -- Item_Dice = no icon of its own
+    return t
 end
 
 local function apply(context)
