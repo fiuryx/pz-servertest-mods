@@ -29,5 +29,5 @@ description=[list]
 description=[*]2: renamed to Unified Carts - Fixes; adds the spawn fix (wagons no longer spawn inside trailer homes, suitcases there instead).
 description=[*]1: equip fix (no duplicated carts).
 description=[/list]
-tags=Build 42;Multiplayer;Misc
+tags=Build 42;Misc;Multiplayer
 visibility=public
