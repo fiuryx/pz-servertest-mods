@@ -353,6 +353,8 @@ local function patchWindow()
             if self.mcbfModCombo then self.mcbfModCombo:setVisible(selected) end
             self:setWidth(self:getWidth() + p:getWidth())
             p:setX(self:getWidth() - p:getWidth())
+            local sw = getCore():getScreenWidth()
+            if self:getX() + self:getWidth() > sw then self:setX(math.max(0, sw - self:getWidth() - 10)) end
         end
     end
 

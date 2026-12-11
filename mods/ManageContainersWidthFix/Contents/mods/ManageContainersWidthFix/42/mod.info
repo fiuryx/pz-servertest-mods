@@ -1,6 +1,6 @@
-name=Manage Containers - Wider Category List (B42)
+name=Manage Containers - Better Filters (B42)
 id=ManageContainersWidthFix
 require=\manageContainers
-description=Makes the Manage Containers window wide enough to read the full category names (long names from mods like Extended categories were cut off). Width is chosen in the mod options: automatic, original or a fixed size.
+description=Improves Manage Containers: a wider category list, categories that work with Extended Categories at any category detail, missing categories added, the advanced view marks what the selected categories already store and lists the mods by name in a combo with search, and saved presets get their own column with a search box. Requires Manage Containers.
 poster=poster.png
 versionMin=42.0
