@@ -2,7 +2,6 @@
 -- the character goes around the area by itself and gathers everything into the bag.
 require "TimedActions/ISAnimalPenCleanup"
 local A = AnimalPenCleanup
-A.AREA = 6 -- tiles around the clicked square
 
 local function clickedSquare(worldobjects)
     for _, o in ipairs(worldobjects or {}) do
@@ -15,7 +14,7 @@ end
 local function plan(player, centre, kind)
     -- squares holding something to gather, visited nearest first; each stop also covers its 8 neighbours
     local left = {}
-    for _, wo in ipairs(A.targets(centre, kind, A.AREA)) do
+    for _, wo in ipairs((A.areaTargets(centre, kind))) do
         local sq = wo:getSquare()
         if sq then left[sq] = (left[sq] or 0) + 1 end
     end
@@ -59,9 +58,10 @@ end
 
 local function addOption(context, player, centre, kind, textKey)
     if not A.findTool(player, kind) then return end
-    local n = #A.targets(centre, kind, A.AREA)
+    local list, inZone = A.areaTargets(centre, kind)
+    local n = #list
     if n == 0 then return end
-    local opt = context:addOption(getText(textKey, n), player, onClean, centre, kind)
+    local opt = context:addOption(getText(textKey .. (inZone and "_Zone" or ""), n), player, onClean, centre, kind)
     if not A.findBag(player) then
         opt.notAvailable = true
         local tip = ISWorldObjectContextMenu.addToolTip()

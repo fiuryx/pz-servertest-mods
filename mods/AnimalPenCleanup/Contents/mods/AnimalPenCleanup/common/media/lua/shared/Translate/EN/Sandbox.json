@@ -1,0 +1,7 @@
+{
+    "Sandbox_AnimalPenCleanup": "Rake Feathers & Shovel Dung",
+    "Sandbox_AnimalPenCleanup_UseAnimalZone": "Clean the whole animal zone",
+    "Sandbox_AnimalPenCleanup_UseAnimalZone_tooltip": "When you click inside an animal zone (the ones you designate for your animals), the rake or shovel cleans the whole zone and the zones joined to it. Outside a zone, or with this off, it cleans the radius below.",
+    "Sandbox_AnimalPenCleanup_Radius": "Radius around the click (tiles)",
+    "Sandbox_AnimalPenCleanup_Radius_tooltip": "Area cleaned around the clicked square when it is not inside an animal zone."
+}

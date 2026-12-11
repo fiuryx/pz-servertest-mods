@@ -69,6 +69,14 @@ function A.findTool(character, kind)
     return character:getInventory():getFirstEvalRecurse(test)
 end
 
+local function itemsOn(s, kind, out)
+    local wobs = s:getWorldObjects()
+    for i = 0, wobs:size() - 1 do
+        local wo = wobs:get(i)
+        if A.matches(kind, wo:getItem()) then table.insert(out, wo) end
+    end
+end
+
 -- world items to gather on the squares within `radius` of sq
 function A.targets(sq, kind, radius)
     local out = {}
@@ -77,16 +85,55 @@ function A.targets(sq, kind, radius)
     for x = sq:getX() - radius, sq:getX() + radius do
         for y = sq:getY() - radius, sq:getY() + radius do
             local s = cell:getGridSquare(x, y, sq:getZ())
-            if s then
-                local wobs = s:getWorldObjects()
-                for i = 0, wobs:size() - 1 do
-                    local wo = wobs:get(i)
-                    if A.matches(kind, wo:getItem()) then table.insert(out, wo) end
+            if s then itemsOn(s, kind, out) end
+        end
+    end
+    return out
+end
+
+local function sv() return SandboxVars and SandboxVars.AnimalPenCleanup or {} end
+
+function A.radius()
+    local r = tonumber(sv().Radius) or 8
+    if r < 1 then r = 1 elseif r > 30 then r = 30 end
+    return math.floor(r)
+end
+
+-- the animal zone (and the zones joined to it) holding sq, when there is one and the option is on
+function A.animalZones(sq)
+    if sv().UseAnimalZone == false or not sq or not DesignationZoneAnimal then return nil end
+    local ok, zone = pcall(DesignationZoneAnimal.getZone, sq:getX(), sq:getY(), sq:getZ())
+    if not ok or not zone then return nil end
+    local list
+    ok, list = pcall(DesignationZoneAnimal.getAllDZones, ArrayList.new(), zone, nil)
+    local zones = {}
+    if ok and list and list:size() > 0 then
+        for i = 0, list:size() - 1 do table.insert(zones, list:get(i)) end
+    else
+        table.insert(zones, zone)
+    end
+    return zones
+end
+
+-- everything to gather for a click on sq: the whole animal zone, or the squares within the radius
+function A.areaTargets(sq, kind)
+    local zones = A.animalZones(sq)
+    if not zones then return A.targets(sq, kind, A.radius()), false end
+    local out, seen = {}, {}
+    local cell = getCell()
+    for _, z in ipairs(zones) do
+        for x = z:getX(), z:getX() + z:getW() - 1 do
+            for y = z:getY(), z:getY() + z:getH() - 1 do
+                local key = x .. "," .. y
+                if not seen[key] then
+                    seen[key] = true
+                    local s = cell:getGridSquare(x, y, sq:getZ())
+                    if s then itemsOn(s, kind, out) end
                 end
             end
         end
     end
-    return out
+    return out, true
 end
 
 ISAnimalPenCleanup = ISBaseTimedAction:derive("ISAnimalPenCleanup")

@@ -1,0 +1,7 @@
+VERSION = 1,
+
+option AnimalPenCleanup.UseAnimalZone
+{type = boolean, default = true, page = AnimalPenCleanup, translation = AnimalPenCleanup_UseAnimalZone,}
+
+option AnimalPenCleanup.Radius
+{type = integer, min = 1, max = 30, default = 8, page = AnimalPenCleanup, translation = AnimalPenCleanup_Radius,}

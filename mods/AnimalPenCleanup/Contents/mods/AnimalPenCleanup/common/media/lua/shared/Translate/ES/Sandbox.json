@@ -1,0 +1,7 @@
+{
+    "Sandbox_AnimalPenCleanup": "Rastrillar plumas y recoger excrementos",
+    "Sandbox_AnimalPenCleanup_UseAnimalZone": "Limpiar toda la zona de animales",
+    "Sandbox_AnimalPenCleanup_UseAnimalZone_tooltip": "Si haces clic dentro de una zona de animales (las que marcas para tus animales), el rastrillo o la pala limpian toda la zona y las zonas unidas a ella. Fuera de una zona, o con esto desactivado, limpian el radio de abajo.",
+    "Sandbox_AnimalPenCleanup_Radius": "Radio alrededor del clic (baldosas)",
+    "Sandbox_AnimalPenCleanup_Radius_tooltip": "Zona que se limpia alrededor de la baldosa en la que haces clic cuando no está dentro de una zona de animales."
+}
