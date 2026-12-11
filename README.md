@@ -54,7 +54,7 @@ Cada carpeta de `mods/` es una carpeta de subida al Workshop tal cual (`workshop
 | AnimalPenCleanup | Rake Feathers & Shovel Dung (B42) | AnimalPenCleanup | [3854598206](https://steamcommunity.com/sharedfiles/filedetails/?id=3854598206) |
 | UnifiedCartsEquipFix | Unified Carts - Fixes (B42) | UnifiedCartsEquipFix | [3847049460](https://steamcommunity.com/sharedfiles/filedetails/?id=3847049460) |
 | CleanUIContainerOrderFix | CleanUI - Container Order Fix (B42) | CleanUIContainerOrderFix | [3854596070](https://steamcommunity.com/sharedfiles/filedetails/?id=3854596070) |
-| ThimbleSewing | Thimble Sewing (B42) | ThimbleSewing | pendiente |
+| ThimbleSewing | Thimble Sewing (B42) | ThimbleSewing | [3854615234](https://steamcommunity.com/sharedfiles/filedetails/?id=3854615234) |
 
 KeyRingPlusReborn, LightSwitchBacklightFixed y BCMIExtension parten del código de sus autores originales; el crédito está en su `workshop.txt`.
 
