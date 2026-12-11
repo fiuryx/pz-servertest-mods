@@ -11,5 +11,12 @@
     "IGUI_MCBF_LegendCat": "Stored by a selected category",
     "IGUI_MCBF_AnyCat": "<Any>",
     "IGUI_MCBF_NoCat": "<No category>",
-    "IGUI_MCBF_SelCats": "<Selected categories>"
+    "IGUI_MCBF_SelCats": "<Selected categories>",
+    "IGUI_MCBF_TabAll": "All",
+    "IGUI_MCBF_TabInclude": "Included",
+    "IGUI_MCBF_TabExclude": "Excluded",
+    "IGUI_MCBF_TabContainer": "In container",
+    "IGUI_MCBF_TabBase": "Base game",
+    "IGUI_MCBF_PickMod": "Items by mod (%1 mods), type to search",
+    "IGUI_MCBF_ModTip": "Script module: %1"
 }

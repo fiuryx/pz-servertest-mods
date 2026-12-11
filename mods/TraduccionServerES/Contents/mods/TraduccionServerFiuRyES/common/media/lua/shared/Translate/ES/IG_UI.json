@@ -15012,5 +15012,12 @@
     "IGUI_MCBF_LegendCat": "Se guarda por una categoría marcada",
     "IGUI_MCBF_AnyCat": "<Cualquiera>",
     "IGUI_MCBF_NoCat": "<Sin categoría>",
-    "IGUI_MCBF_SelCats": "<Categorías marcadas>"
+    "IGUI_MCBF_SelCats": "<Categorías marcadas>",
+    "IGUI_MCBF_TabAll": "Todos",
+    "IGUI_MCBF_TabInclude": "Incluidos",
+    "IGUI_MCBF_TabExclude": "Excluidos",
+    "IGUI_MCBF_TabContainer": "En el contenedor",
+    "IGUI_MCBF_TabBase": "Juego base",
+    "IGUI_MCBF_PickMod": "Objetos por mod (%1 mods), escribe para buscar",
+    "IGUI_MCBF_ModTip": "Módulo de script: %1"
 }

@@ -90,6 +90,105 @@ local function compactSimplePanel(win)
     if lb.vscroll then lb.vscroll:setHeight(lb:getHeight()) end
 end
 
+-- ---------------------------------------------------------------------------------------------------------------
+-- Advanced view: the fixed tabs (all, included, excluded, container) stay as tabs with translated names; the one
+-- tab per script module is replaced by a combo with search that lists the mods by their readable name.
+
+local FIXED_TABS = { All = "IGUI_MCBF_TabAll", Include = "IGUI_MCBF_TabInclude", Exclude = "IGUI_MCBF_TabExclude",
+    Container = "IGUI_MCBF_TabContainer" }
+
+local function modNameOf(moduleName, items)
+    if moduleName == "Base" then return getText("IGUI_MCBF_TabBase") end
+    if type(items) ~= "table" then return nil end
+    for i = 1, math.min(#items, 20) do
+        local it = items[i]
+        local id = it and it.getModID and it:getModID()
+        if id and id ~= "" and id ~= "pz-vanilla" then
+            local info = getModInfoByID(id)
+            local name = info and info:getName()
+            if name and name ~= "" then return name end
+        end
+    end
+    return nil
+end
+
+-- tabs drawn and clickable: the fixed ones, plus the mod chosen in the combo while it is shown
+local function visibleTabs(adv)
+    local out = {}
+    for _, v in ipairs(adv.viewList) do
+        if FIXED_TABS[v.name] or v == adv.activeView then table.insert(out, v) end
+    end
+    return out
+end
+
+-- labels: only while drawing (Manage Containers looks tabs up by their real names when one is activated)
+local function withVisibleTabs(adv, labels, fn, ...)
+    local all = adv.viewList
+    local shown = visibleTabs(adv)
+    adv.viewList = shown
+    local saved = {}
+    if labels then
+        for i, v in ipairs(shown) do saved[i] = v.name; v.name = v.mcbfLabel or v.name end
+    end
+    local ok, r = pcall(fn, adv, ...)
+    if labels then
+        for i, v in ipairs(shown) do v.name = saved[i] end
+    end
+    if adv.viewList == shown then adv.viewList = all end
+    if not ok then log(r) end
+    return r
+end
+
+local function setupModTabs(win)
+    local adv = win.advPanel
+    if not adv or not adv.viewList then return end
+    local mods, used = {}, {}
+    for _, v in ipairs(adv.viewList) do
+        local label
+        if FIXED_TABS[v.name] then
+            label = getText(FIXED_TABS[v.name])
+        else
+            local ok, n = pcall(modNameOf, v.name, win.module and win.module[v.name])
+            label = (ok and n) or v.name
+            if used[label] then label = label .. " (" .. v.name .. ")" end
+            used[label] = true
+            table.insert(mods, { label = label, name = v.name, count = win.module and win.module[v.name] and #win.module[v.name] or 0 })
+        end
+        v.mcbfLabel = label
+        v.tabWidth = getTextManager():MeasureStringX(UIFont.Small, label) + adv.tabPadX
+    end
+    table.sort(mods, function(x, y) return string.lower(x.label) < string.lower(y.label) end)
+
+    adv.render = function(self) withVisibleTabs(self, true, ISTabPanel.render) end
+    adv.onMouseDown = function(self, x, y) return withVisibleTabs(self, false, ISTabPanel.onMouseDown, x, y) end
+    adv.onMouseWheel = function(self, del) return withVisibleTabs(self, false, ISTabPanel.onMouseWheel, del) end
+
+    local btn = win.applyContainerItemCatButton
+    local w = math.floor(280 * ISConfigureContainerWindow.UIScaleFactor())
+    local combo = ISComboBox:new(adv:getRight() - w, btn and btn:getY() or adv:getY() - FONT_HGT_SMALL - 4, w,
+        FONT_HGT_SMALL + 2, win, function(target, box)
+            local name = box:getOptionData(box.selected)
+            if name then target.advPanel:activateView(name) end
+        end)
+    combo:initialise()
+    combo:instantiate()
+    combo:setEditable(true)
+    combo:addOptionWithData(getText("IGUI_MCBF_PickMod", #mods), nil)
+    for _, m in ipairs(mods) do
+        combo:addOptionWithData(m.label .. " (" .. tostring(m.count) .. ")", m.name, getText("IGUI_MCBF_ModTip", m.name))
+    end
+    combo.selected = 1
+    win:addChild(combo)
+    win.mcbfModCombo = combo
+    local origPre = combo.prerender
+    combo.prerender = function(self)
+        -- back to the first option when a fixed tab is chosen
+        local av = win.advPanel.activeView
+        if av and FIXED_TABS[av.name] and not self.expanded and self.selected ~= 1 then self.selected = 1 end
+        return origPre(self)
+    end
+end
+
 local function setupWindow(win)
     local lb = win.categoryListBox
     local baseSelect = MultiSelectListbox.setSelectedByValues
@@ -102,6 +201,8 @@ local function setupWindow(win)
     if M.caec() then ensureRows(win, M.allCurrentKeys()) end
 
     local ok, err = pcall(compactSimplePanel, win)
+    if not ok then log(err) end
+    ok, err = pcall(setupModTabs, win)
     if not ok then log(err) end
 
     local titleH = win:titleBarHeight()
@@ -249,6 +350,7 @@ local function patchWindow()
             -- the advanced controls sit where the presets column goes when the advanced view is off
             if self.advancePanel then self.advancePanel:setVisible(selected) end
             if self.applyContainerItemCatButton then self.applyContainerItemCatButton:setVisible(selected) end
+            if self.mcbfModCombo then self.mcbfModCombo:setVisible(selected) end
             self:setWidth(self:getWidth() + p:getWidth())
             p:setX(self:getWidth() - p:getWidth())
         end
