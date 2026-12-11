@@ -1,6 +1,6 @@
-name=Unified Carts - Equip Fix (B42 MP)
+name=Unified Carts - Fixes (B42)
 id=UnifiedCartsEquipFix
 require=\UnifiedCarts
-description=On a dedicated server, putting a cart into or out of the hands could throw an engine error halfway through the action, leaving the cart both on the floor and in the inventory (duplicated). The hand changes are now protected and the action always finishes.
+description=Fixes for Unified Carts in multiplayer. On a dedicated server, taking or putting down a cart could fail halfway and duplicate it; the hand changes are now protected and the action always finishes. The hand wagon no longer spawns inside trailer park homes: it goes to sheds, storage units and junkyards, and trailer homes get rolling suitcases instead.
 poster=poster.png
 versionMin=42.0

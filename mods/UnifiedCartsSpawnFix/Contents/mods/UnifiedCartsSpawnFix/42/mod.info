@@ -1,6 +1,0 @@
-name=Unified Carts - Spawn Fix (B42)
-id=UnifiedCartsSpawnFix
-require=\UnifiedCarts
-description=The hand wagon (the big makeshift cart of pipe, planks and car wheels) spawned in any room of trailer park homes: bedrooms, kitchens, living rooms. Now it spawns in sheds, storage units and junkyards, and trailer park homes get rolling suitcases instead.
-poster=poster.png
-versionMin=42.0

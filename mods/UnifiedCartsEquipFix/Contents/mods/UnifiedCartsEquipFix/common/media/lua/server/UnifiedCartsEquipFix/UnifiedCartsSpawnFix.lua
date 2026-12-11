@@ -7,7 +7,7 @@ pcall(require, "UnifiedCarts/CartData")
 local function fix()
     local types = UnifiedCarts and UnifiedCarts.CartTypes
     if not types then
-        print("[UnifiedCartsSpawnFix] Unified Carts not found")
+        print("[UnifiedCartsEquipFix] spawn fix: Unified Carts not found")
         return
     end
     local wagon = types["UnifiedCarts.HandWagon"]
@@ -22,7 +22,7 @@ local function fix()
     if suitcase and suitcase.spawnRooms and not suitcase.spawnRooms["zone:TrailerPark"] then
         suitcase.spawnRooms["zone:TrailerPark"] = 8
     end
-    print("[UnifiedCartsSpawnFix] spawn tables fixed")
+    print("[UnifiedCartsEquipFix] spawn fix: spawn tables fixed")
 end
 
 fix()

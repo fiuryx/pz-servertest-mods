@@ -53,7 +53,7 @@ Cada carpeta de `mods/` es una carpeta de subida al Workshop tal cual (`workshop
 | HairDryerClothes | Hair Dryer & Straightener Clothes Drying (B42) | HairDryerClothes | pendiente |
 | WhistleNecklace | Whistle Necklace (B42) | WhistleNecklace | pendiente |
 | AnimalPenCleanup | Rake Feathers & Shovel Dung (B42) | AnimalPenCleanup | pendiente |
-| UnifiedCartsSpawnFix | Unified Carts - Spawn Fix (B42) | UnifiedCartsSpawnFix | pendiente |
+| UnifiedCartsEquipFix | Unified Carts - Fixes (B42) | UnifiedCartsEquipFix | [3847049460](https://steamcommunity.com/sharedfiles/filedetails/?id=3847049460) |
 | CleanUIContainerOrderFix | CleanUI - Container Order Fix (B42) | CleanUIContainerOrderFix | pendiente |
 
 KeyRingPlusReborn, LightSwitchBacklightFixed y BCMIExtension parten del código de sus autores originales; el crédito está en su `workshop.txt`.
@@ -68,4 +68,4 @@ KeyRingPlusReborn, LightSwitchBacklightFixed y BCMIExtension parten del código 
 
 ## Mods retirados
 
-Se borraron del repo (siguen en el historial de git): AutoCook & Manage Containers - Range (CookAndSortRange; su página de Workshop 3846802651 es ahora AutoCook - Range & Extras), Debug Menu - MP Role Fix (su página 3844446161 es ahora Debug Menu - B42 MP Fixes), Debug Menu - Remove Brush Fix (3849195190), Server Translations Fix (3846021510), Has Been Read - Shared Marks (3845658046) Fast Forward - Network Desync Fix (nunca subido), Manage Containers - Better Filters (3854132800) y Manage Containers - Range (3850793631); estos dos últimos están ahora dentro de Manage Containers - Plus.
+Se borraron del repo (siguen en el historial de git): AutoCook & Manage Containers - Range (CookAndSortRange; su página de Workshop 3846802651 es ahora AutoCook - Range & Extras), Debug Menu - MP Role Fix (su página 3844446161 es ahora Debug Menu - B42 MP Fixes), Debug Menu - Remove Brush Fix (3849195190), Server Translations Fix (3846021510), Has Been Read - Shared Marks (3845658046) Fast Forward - Network Desync Fix (nunca subido), Manage Containers - Better Filters (3854132800) y Manage Containers - Range (3850793631); estos dos últimos están ahora dentro de Manage Containers - Plus. Unified Carts - Spawn Fix (nunca subido) está dentro de Unified Carts - Fixes (antes Equip Fix, 3847049460).
