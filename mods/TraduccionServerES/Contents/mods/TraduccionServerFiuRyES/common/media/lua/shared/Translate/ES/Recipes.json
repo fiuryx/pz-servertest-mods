@@ -7997,5 +7997,9 @@
     "MakeVHSBinder": "Hacer caja de VHS",
     "BuyPFKeyRing": "Comprar llavero de supervivencia",
     "MakeInsulatedThermos": "Fabricar termo",
-    "MakeImprovisedThermos": "Fabricar termo improvisado"
+    "MakeImprovisedThermos": "Fabricar termo improvisado",
+    "HangWhistleOnCord": "Colgar el silbato de un cordón",
+    "HangBoneWhistleOnCord": "Colgar el silbato de hueso de un cordón",
+    "TakeWhistleOffCord": "Quitar el silbato del cordón",
+    "TakeBoneWhistleOffCord": "Quitar el silbato de hueso del cordón"
 }

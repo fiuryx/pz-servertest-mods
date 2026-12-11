@@ -25363,5 +25363,7 @@
     "Base.CDBinder": "Funda de CD",
     "Base.VHSBinder": "Caja de VHS",
     "Base.InsulatedThermos": "Termo",
-    "Base.ImprovisedThermos": "Termo improvisado"
+    "Base.ImprovisedThermos": "Termo improvisado",
+    "Base.WhistleNecklace": "Collar con silbato",
+    "Base.WhistleNecklace_Bone": "Collar con silbato de hueso"
 }

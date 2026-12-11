@@ -1,0 +1,103 @@
+module Base
+{
+    /* Whistle Necklace: a whistle on a cord, worn around the neck. While worn, the shout key blows it
+       (the game already uses any worn item with a ShoutType), so both hands stay free.
+       The look on the character reuses the game's dog tag cord. */
+    item WhistleNecklace
+    {
+        DisplayCategory = Accessory,
+        ItemType = base:clothing,
+        Weight = 0.1,
+        Icon = Whistle,
+        BodyLocation = base:necklace,
+        ClothingItem = Necklace_DogTag,
+        Cosmetic = true,
+        CanHaveHoles = false,
+        WorldStaticModel = Whistle,
+        ShoutType = BlowWhistle,
+        ShoutMultiplier = 2.0,
+        Tags = base:whistle;base:hasmetal,
+    }
+
+    item WhistleNecklace_Bone
+    {
+        DisplayCategory = Accessory,
+        ItemType = base:clothing,
+        Weight = 0.3,
+        Icon = Whistle_Bone,
+        BodyLocation = base:necklace,
+        ClothingItem = Necklace_DogTag,
+        Cosmetic = true,
+        CanHaveHoles = false,
+        WorldStaticModel = Whistle_Bone,
+        ShoutType = BlowWhistle,
+        ShoutMultiplier = 1.9,
+        Tags = base:whistle,
+    }
+
+    craftRecipe HangWhistleOnCord
+    {
+        timedAction = Making,
+        time = 40,
+        Tags = InHandCraft;CanBeDoneInDark,
+        category = Miscellaneous,
+        inputs
+        {
+            item 1 [Base.Whistle],
+            item 1 [Base.Twine;Base.LeatherStrips;Base.DenimStrips;Base.RippedSheets],
+        }
+        outputs
+        {
+            item 1 Base.WhistleNecklace,
+        }
+    }
+
+    craftRecipe HangBoneWhistleOnCord
+    {
+        timedAction = Making,
+        time = 40,
+        Tags = InHandCraft;CanBeDoneInDark,
+        category = Miscellaneous,
+        inputs
+        {
+            item 1 [Base.Whistle_Bone],
+            item 1 [Base.Twine;Base.LeatherStrips;Base.DenimStrips;Base.RippedSheets],
+        }
+        outputs
+        {
+            item 1 Base.WhistleNecklace_Bone,
+        }
+    }
+
+    craftRecipe TakeWhistleOffCord
+    {
+        timedAction = Making,
+        time = 20,
+        Tags = InHandCraft;CanBeDoneInDark,
+        category = Miscellaneous,
+        inputs
+        {
+            item 1 [Base.WhistleNecklace],
+        }
+        outputs
+        {
+            item 1 Base.Whistle,
+        }
+    }
+
+    craftRecipe TakeBoneWhistleOffCord
+    {
+        timedAction = Making,
+        time = 20,
+        Tags = InHandCraft;CanBeDoneInDark,
+        category = Miscellaneous,
+        inputs
+        {
+            item 1 [Base.WhistleNecklace_Bone],
+        }
+        outputs
+        {
+            item 1 Base.Whistle_Bone,
+        }
+    }
+}
