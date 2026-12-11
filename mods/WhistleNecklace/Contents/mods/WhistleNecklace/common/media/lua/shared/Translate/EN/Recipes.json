@@ -1,6 +1,4 @@
 {
-    "HangWhistleOnCord": "Hang Whistle on a Cord",
-    "HangBoneWhistleOnCord": "Hang Bone Whistle on a Cord",
-    "TakeWhistleOffCord": "Take Whistle off the Cord",
-    "TakeBoneWhistleOffCord": "Take Bone Whistle off the Cord"
+    "AddCordToBoneWhistle": "Put a Cord on the Bone Whistle",
+    "RemoveCordFromBoneWhistle": "Take the Cord off the Bone Whistle"
 }

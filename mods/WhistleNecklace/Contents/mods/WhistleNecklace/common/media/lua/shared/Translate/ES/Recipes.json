@@ -1,6 +1,4 @@
 {
-    "HangWhistleOnCord": "Colgar el silbato de un cordón",
-    "HangBoneWhistleOnCord": "Colgar el silbato de hueso de un cordón",
-    "TakeWhistleOffCord": "Quitar el silbato del cordón",
-    "TakeBoneWhistleOffCord": "Quitar el silbato de hueso del cordón"
+    "AddCordToBoneWhistle": "Ponerle un cordel al silbato de hueso",
+    "RemoveCordFromBoneWhistle": "Quitarle el cordel al silbato de hueso"
 }
