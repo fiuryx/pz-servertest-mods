@@ -4,6 +4,7 @@ require "ManageContainersBetterFilters/MCBF_Core"
 require "ManageContainersBetterFilters/MCBF_Presets"
 require "ManageContainersBetterFilters/MCBF_Containers"
 require "ManageContainersBetterFilters/MCBF_Extras"
+require "ManageContainersBetterFilters/MCBF_Groups"
 local M = ManageContainersBetterFilters
 M.transferDepth = 0
 
@@ -205,6 +206,8 @@ local function setupWindow(win)
     local ok, err = pcall(compactSimplePanel, win)
     if not ok then log(err) end
     ok, err = pcall(setupModTabs, win)
+    if not ok then log(err) end
+    ok, err = pcall(M.setupGroups, win)
     if not ok then log(err) end
 
     -- side column: containers within reach on top, saved presets below
