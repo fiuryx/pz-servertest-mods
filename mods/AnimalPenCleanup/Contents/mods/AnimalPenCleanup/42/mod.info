@@ -1,0 +1,5 @@
+name=Rake Feathers & Shovel Dung (B42)
+id=AnimalPenCleanup
+description=Clean animal pens: a rake gathers the feathers on the ground and a shovel the animal dung, into a bag or sack you carry. The character goes around the area by itself.
+poster=poster.png
+versionMin=42.0

@@ -3630,5 +3630,7 @@
     "ContextMenu_HDC_Dry": "Secar con el secador de pelo",
     "ContextMenu_HDC_Iron": "Secar con las planchas de pelo",
     "ContextMenu_WN_Wear": "Ponerse al cuello",
-    "ContextMenu_WN_Hand": "Volver a silbato de mano"
+    "ContextMenu_WN_Hand": "Volver a silbato de mano",
+    "ContextMenu_APC_Feathers": "Rastrillar las plumas (%1)",
+    "ContextMenu_APC_Dung": "Recoger los excrementos con la pala (%1)"
 }
