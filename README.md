@@ -50,6 +50,7 @@ Cada carpeta de `mods/` es una carpeta de subida al Workshop tal cual (`workshop
 | MediaBinders | Media Binders - CD & VHS Storage (B42) | MediaBinders | [3853380752](https://steamcommunity.com/sharedfiles/filedetails/?id=3853380752) |
 | PrintMediaMapReveal | Print Media Map Reveal (B42 MP) | PrintMediaMapReveal | [3853441916](https://steamcommunity.com/sharedfiles/filedetails/?id=3853441916) |
 | InsulatedThermos | Insulated Thermos (B42) | InsulatedThermos | [3854116997](https://steamcommunity.com/sharedfiles/filedetails/?id=3854116997) |
+| HairDryerClothes | Hair Dryer Clothes Drying (B42) | HairDryerClothes | pendiente |
 
 KeyRingPlusReborn, LightSwitchBacklightFixed y BCMIExtension parten del código de sus autores originales; el crédito está en su `workshop.txt`.
 

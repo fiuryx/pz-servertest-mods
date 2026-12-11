@@ -1,0 +1,5 @@
+name=Hair Dryer Clothes Drying (B42)
+id=HairDryerClothes
+description=Dry wet clothes with a hair dryer: faster than wringing them out and they end up completely dry. Needs electricity (power on, or a generator).
+poster=poster.png
+versionMin=42.0
