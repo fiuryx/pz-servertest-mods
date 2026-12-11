@@ -1,4 +1,5 @@
 version=1
+id=3854132800
 title=Manage Containers - Better Filters (B42)
 description=[h1]Manage Containers - Better Filters (B42)[/h1]
 description=Extension for [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2650547917]Manage Containers[/url] that fixes how it works with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3650035249]Extended Categories[/url] and makes its window easier to use.
