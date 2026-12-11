@@ -13,6 +13,8 @@ H.TOOLS = {
     { type = "Base.HairIron", ticks = 4, sound = "HairIronSteam", noise = false, text = "ContextMenu_HDC_Iron", icon = "Item_FlatIron" },
 }
 
+H.NOISE_RADIUS = 7
+
 function H.tool(toolType)
     for _, t in ipairs(H.TOOLS) do if t.type == toolType then return t end end
     return H.TOOLS[1]
@@ -42,7 +44,14 @@ function ISHairDryClothing:update()
     if self.noiseT > 120 then
         self.noiseT = 0
         local sq = self.character:getCurrentSquare()
-        if sq and not isClient() then addSound(self.character, sq:getX(), sq:getY(), sq:getZ(), 7, 7) end
+        if sq then
+            if isClient() then
+                -- multiplayer: zombies live on the server, so the server makes the noise
+                sendClientCommand(self.character, "HairDryerClothes", "noise", {})
+            else
+                addSound(self.character, sq:getX(), sq:getY(), sq:getZ(), H.NOISE_RADIUS, H.NOISE_RADIUS)
+            end
+        end
     end
 end
 
