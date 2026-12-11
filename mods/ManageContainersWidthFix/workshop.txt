@@ -62,6 +62,7 @@ description=[*]3: column with the containers within reach, copy / paste / apply 
 description=[*]3.1: Manage Containers - Range is now part of this mod (sandbox options to turn the radius on or off and set it).
 description=[*]3.2: fixed the side column (containers and presets) not showing because of an error reading container setups.
 description=[*]3.3: category list grouped by main category, foldable.
+description=[*]3.4: the advanced view stays open when you switch to another container from the side column or change tab.
 description=[/list]
 tags=Build 42;Interface;Multiplayer
 visibility=public

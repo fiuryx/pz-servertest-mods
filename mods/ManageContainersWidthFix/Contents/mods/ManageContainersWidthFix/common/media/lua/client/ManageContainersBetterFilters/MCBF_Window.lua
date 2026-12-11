@@ -392,7 +392,17 @@ local function patchWindow()
     -- remember what the active tab has saved, to keep finer categories a coarser level cannot show
     local origRefresh = W.refreshSelection
     function W:refreshSelection()
+        -- Manage Containers puts the advanced view back to its last saved state every time the selection is
+        -- refreshed (another container from the side column, another tab): keep it as the player left it.
+        local tick = self.toggleAdvance
+        local keepAdv = nil
+        if self.mcbfShown and tick then keepAdv = tick:isSelected(1) == true end
         origRefresh(self)
+        self.mcbfShown = true
+        if keepAdv ~= nil and tick:isSelected(1) ~= keepAdv then
+            tick:setSelected(1, keepAdv)
+            self:onToggleAdvance(1, keepAdv)
+        end
         local idx = self.panel:getActiveViewIndex()
         local pending = self.pendingContainerData and self.pendingContainerData[idx]
         local list
