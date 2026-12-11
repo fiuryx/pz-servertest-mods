@@ -2,6 +2,8 @@
 -- "Put in assigned containers". Installed at game start, once Manage Containers' files are loaded.
 require "ManageContainersBetterFilters/MCBF_Core"
 require "ManageContainersBetterFilters/MCBF_Presets"
+require "ManageContainersBetterFilters/MCBF_Containers"
+require "ManageContainersBetterFilters/MCBF_Extras"
 local M = ManageContainersBetterFilters
 M.transferDepth = 0
 
@@ -205,12 +207,24 @@ local function setupWindow(win)
     ok, err = pcall(setupModTabs, win)
     if not ok then log(err) end
 
+    -- side column: containers within reach on top, saved presets below
     local titleH = win:titleBarHeight()
-    local w = math.floor(230 * ISConfigureContainerWindow.UIScaleFactor())
-    local p = MCBFPresetsPanel:new(win:getWidth(), titleH + 2, w, win:getHeight() - titleH - 4, win)
+    local w = math.floor(240 * ISConfigureContainerWindow.UIScaleFactor())
+    local total = win:getHeight() - titleH - 4
+    local h1 = math.floor(total * 0.55)
+    local c = MCBFContainersPanel:new(win:getWidth(), titleH + 2, w, h1 - 2, win)
+    c:initialise()
+    win:addChild(c)
+    win.mcbfContainers = c
+    local p = MCBFPresetsPanel:new(win:getWidth(), titleH + 2 + h1, w, total - h1, win)
     p:initialise()
     win:addChild(p)
     win.mcbfPresets = p
+    -- containers can be switched within the Range radius: do not close the window as soon as one is 10 tiles away
+    local R = ManageContainersRange
+    if R and R.radius then win.closeWinDistance = math.max(win.closeWinDistance or 10, R.radius() + 3) end
+    ok, err = pcall(M.setupWindowExtras, win)
+    if not ok then log(err) end
     win:onToggleAdvance(1, win.toggleAdvance:isSelected(1))
     win:refreshSelection()
 end
@@ -342,6 +356,12 @@ local function patchWindow()
         if not ok then log(err) end
     end
 
+    local origSetObject = W.setObject
+    function W:setObject(newContainers)
+        origSetObject(self, newContainers)
+        if self.mcbfContainers then self.mcbfContainers:scan(true) end
+    end
+
     local origToggle = W.onToggleAdvance
     function W:onToggleAdvance(index, selected)
         origToggle(self, index, selected)
@@ -353,6 +373,7 @@ local function patchWindow()
             if self.mcbfModCombo then self.mcbfModCombo:setVisible(selected) end
             self:setWidth(self:getWidth() + p:getWidth())
             p:setX(self:getWidth() - p:getWidth())
+            if self.mcbfContainers then self.mcbfContainers:setX(self:getWidth() - p:getWidth()) end
             local sw = getCore():getScreenWidth()
             if self:getX() + self:getWidth() > sw then self:setX(math.max(0, sw - self:getWidth() - 10)) end
         end

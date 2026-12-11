@@ -1,6 +1,6 @@
 name=Manage Containers - Better Filters (B42)
 id=ManageContainersWidthFix
 require=\manageContainers
-description=Improves Manage Containers: a wider category list, categories that work with Extended Categories at any category detail, missing categories added, the advanced view marks what the selected categories already store and lists the mods by name in a combo with search, and saved presets get their own column with a search box. Requires Manage Containers.
+description=Improves Manage Containers: a column with every container within reach to configure them without closing the window, copy and paste of setups, a wider category list, categories that work with Extended Categories at any category detail, missing categories added, the advanced view marks what the selected categories already store and lists the mods by name in a combo with search, and saved presets get their own column with a search box. Requires Manage Containers.
 poster=poster.png
 versionMin=42.0

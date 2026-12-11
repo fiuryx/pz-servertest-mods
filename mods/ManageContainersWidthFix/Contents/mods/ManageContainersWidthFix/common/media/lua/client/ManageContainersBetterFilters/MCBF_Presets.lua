@@ -67,7 +67,7 @@ function P:createChildren()
         self:addChild(b)
         return b
     end
-    self.btnApply = button(getText("UI_btn_apply"), P.onApplyButton, pad)
+    self.btnApply = button(getText("IGUI_MCBF_Load"), P.onApplyButton, pad)
     self.btnSave = button(getText("UI_btn_save"), P.onSave, self.btnApply:getRight() + 6)
     self.btnDelete = button(getText("UI_btn_delete"), P.onDelete, self.btnSave:getRight() + 6)
     self.btnApply:setTooltip(getText("IGUI_MCBF_ApplyTip"))
