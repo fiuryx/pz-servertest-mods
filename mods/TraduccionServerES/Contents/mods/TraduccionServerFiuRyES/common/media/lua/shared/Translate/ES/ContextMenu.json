@@ -3627,5 +3627,6 @@
     "ContextMenu_IDF_Check": "Sincronizar con el servidor",
     "ContextMenu_MCBF_CopySetup": "Copiar configuración del contenedor",
     "ContextMenu_MCBF_PasteSetup": "Pegar configuración del contenedor (%1)",
-    "ContextMenu_HDC_Dry": "Secar con el secador de pelo"
+    "ContextMenu_HDC_Dry": "Secar con el secador de pelo",
+    "ContextMenu_HDC_Iron": "Secar con las planchas de pelo"
 }

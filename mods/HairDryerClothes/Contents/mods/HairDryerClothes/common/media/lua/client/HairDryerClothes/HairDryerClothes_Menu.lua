@@ -1,36 +1,42 @@
--- Hair Dryer Clothes Drying: "Dry with hair dryer" in the menu of wet clothes when a hair dryer is in the inventory.
+-- Hair Dryer Clothes Drying: "Dry with hair dryer" / "Dry with hair straightener" in the menu of wet clothes when
+-- the tool is in the inventory.
 require "TimedActions/ISHairDryClothing"
 local H = HairDryerClothes
 
-local function onDry(items, playerNum)
+local function onDry(items, playerNum, toolType)
     local player = getSpecificPlayer(playerNum)
-    local dryer = H.findDryer(player)
-    if not dryer then return end
-    ISInventoryPaneContextMenu.transferIfNeeded(player, dryer)
+    local tool = H.findTool(player, toolType)
+    if not tool then return end
+    ISInventoryPaneContextMenu.transferIfNeeded(player, tool)
     for _, item in ipairs(ISInventoryPane.getActualItems(items)) do
         if instanceof(item, "Clothing") and item:getWetness() > 0 then
             ISInventoryPaneContextMenu.transferIfNeeded(player, item)
             if player:isEquipped(item) then ISTimedActionQueue.add(ISUnequipAction:new(player, item, 50)) end
-            ISTimedActionQueue.add(ISHairDryClothing:new(player, item))
+            ISTimedActionQueue.add(ISHairDryClothing:new(player, item, toolType))
         end
     end
 end
 
 local function fill(playerNum, context, items)
     local player = getSpecificPlayer(playerNum)
-    if not player or not H.findDryer(player) then return end
+    if not player then return end
     local wet = 0
     for _, item in ipairs(ISInventoryPane.getActualItems(items)) do
         if instanceof(item, "Clothing") and item:getWetness() > 0 then wet = wet + 1 end
     end
     if wet == 0 then return end
-    local option = context:addOption(getText("ContextMenu_HDC_Dry"), items, onDry, playerNum)
-    option.iconTexture = getTexture("Item_HairDryer")
-    if not H.hasPower(player:getCurrentSquare()) then
-        option.notAvailable = true
-        local tip = ISInventoryPaneContextMenu.addToolTip()
-        tip.description = getText("IGUI_RadioRequiresPowerNearby")
-        option.toolTip = tip
+    local powered = H.hasPower(player:getCurrentSquare())
+    for _, t in ipairs(H.TOOLS) do
+        if H.findTool(player, t.type) then
+            local option = context:addOption(getText(t.text), items, onDry, playerNum, t.type)
+            option.iconTexture = getTexture(t.icon)
+            if not powered then
+                option.notAvailable = true
+                local tip = ISInventoryPaneContextMenu.addToolTip()
+                tip.description = getText("IGUI_RadioRequiresPowerNearby")
+                option.toolTip = tip
+            end
+        end
     end
 end
 

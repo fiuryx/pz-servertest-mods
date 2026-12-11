@@ -10,4 +10,15 @@ module Base
             volume = 0.6,
         }
     }
+
+    sound HairIronSteam
+    {
+        category = Player,
+        clip
+        {
+            file = media/sound/HairIronSteam.ogg,
+            distanceMax = 8,
+            volume = 0.5,
+        }
+    }
 }

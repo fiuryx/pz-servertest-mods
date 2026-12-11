@@ -1,7 +1,7 @@
 import sys; sys.path.insert(0,'/home/claude/pzrepo/tools/gen')
 from posterkit import *
 import math
-p=Poster(); d=p.d; p.title("HAIR DRYER","CLOTHES DRYING",c2=YEL)
+p=Poster(); d=p.d; p.title("HAIR DRYER & IRON","CLOTHES DRYING",c2=YEL)
 p.panel([60,230,964,760])
 # hair dryer
 PINK=(214,90,140); DARK=(40,40,46)
@@ -28,5 +28,14 @@ for (x,y,s) in [(650,470,1),(900,480,0.8),(660,560,0.7),(880,580,0.9)]:
     r=int(16*s); d.ellipse([x-r,y-r,x+r,y+r],fill=(140,200,255),outline=DARK,width=3)
     d.polygon([(x-r+3,y-4),(x+r-3,y-4),(x,y-r-18*s)],fill=(140,200,255))
 p.fit(770,690,"100% → 0%",40,260,WHITE,'mm')
+# hair straightener (two plates)
+GR=(60,60,68)
+d.polygon([(470,520),(640,560),(636,578),(466,540)],fill=GR,outline=DARK)
+d.polygon([(470,548),(640,600),(634,618),(464,568)],fill=GR,outline=DARK)
+d.rectangle([560,560,640,600],fill=(200,200,205))
+d.ellipse([452,518,486,572],fill=(90,90,100),outline=DARK,width=4)
+d.line([(452,548),(420,600),(410,650)],fill=DARK,width=6)
+for k in range(3):
+    x=580+k*22; d.arc([x-8,505,x+8,535],90,270,fill=(230,230,230),width=4); d.arc([x-8,480,x+8,510],270,90,fill=(230,230,230),width=4)
 p.band("DRIES CLOTHES FAST","Needs electricity · Multiplayer",color=YEL)
 p.save('/home/claude/pzrepo/mods/HairDryerClothes/Contents/mods/HairDryerClothes/42/poster.png','/home/claude/pzrepo/mods/HairDryerClothes/preview.png')
