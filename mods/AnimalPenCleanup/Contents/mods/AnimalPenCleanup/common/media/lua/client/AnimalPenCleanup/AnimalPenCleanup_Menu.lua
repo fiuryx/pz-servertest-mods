@@ -57,11 +57,13 @@ local function onClean(player, centre, kind)
 end
 
 local function addOption(context, player, centre, kind, textKey)
-    if not A.findTool(player, kind) then return end
+    local tool = A.findTool(player, kind)
+    if not tool then return end
     local list, inZone = A.areaTargets(centre, kind)
     local n = #list
     if n == 0 then return end
     local opt = context:addOption(getText(textKey .. (inZone and "_Zone" or ""), n), player, onClean, centre, kind)
+    opt.iconTexture = tool:getTex()
     if not A.findBag(player) then
         opt.notAvailable = true
         local tip = ISWorldObjectContextMenu.addToolTip()

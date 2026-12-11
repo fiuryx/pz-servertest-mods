@@ -573,7 +573,54 @@ local MAP = {
     ContextMenu_PlayerPlaylist_ImportTo = { "o:Music" },
     ContextMenu_Toy_Interact = { "b:Info" },
     ContextMenu_H_PepTalk = { "b:Info" },
+    -- Manage Containers - Plus (our mod) and the category menu of Manage Containers
+    ContextMenu_MCBF_CopySetup = { "o:Copy" },
+    ContextMenu_MCBF_PasteSetup = { "o:Paste" },
+    IGUI_Include = { "b:Wanted" },
+    IGUI_Exclude = { "b:Unwanted" },
+    IGUI_Unassign = { "b:Detach" },
+    -- Functional Appliances 2
+    UI_FunctionalAppliances_dispensefrom = { "b:TransferFluid" },
+    UI_FunctionalAppliances_currentlywarmsettooff = { "b:TurnOff" },
+    UI_FunctionalAppliances_currentlyhotsettooff = { "b:TurnOff" },
+    UI_FunctionalAppliances_currentlycoldsettooff = { "b:TurnOff" },
+    UI_FunctionalAppliances_currentlyoffsettowarm = { "o:Thermo", "b:TurnOn" },
+    UI_FunctionalAppliances_currentlyoffsettohot = { "o:Thermo", "b:TurnOn" },
+    UI_FunctionalAppliances_currentlyoffsettocold = { "o:Thermo", "b:TurnOn" },
+    UI_FunctionalAppliances_currentlywarmsettohot = { "o:Thermo", "b:Settings" },
+    UI_FunctionalAppliances_currentlywarmsettocold = { "o:Thermo", "b:Settings" },
+    UI_FunctionalAppliances_currentlyhotsettowarm = { "o:Thermo", "b:Settings" },
+    UI_FunctionalAppliances_currentlyhotsettocold = { "o:Thermo", "b:Settings" },
+    UI_FunctionalAppliances_currentlycoldsettowarm = { "o:Thermo", "b:Settings" },
+    UI_FunctionalAppliances_currentlycoldsettohot = { "o:Thermo", "b:Settings" },
+    UI_FunctionalAppliances_makehotdog = { "i:Base.HotdogBun", "i:Base.Hotdog", "b:Cooking" },
+    UI_FunctionalAppliances_cook = { "b:Cooking" },
+    UI_FunctionalAppliances_sausage = { "i:Base.Sausage", "b:Cooking" },
+    UI_FunctionalAppliances_hotdogwiener = { "i:Base.HotdogWiener", "i:Base.Hotdog", "i:Base.Sausage", "b:Cooking" },
+    UI_FunctionalAppliances_usepopcornmachine = { "i:FunctionalAppliances.FABucketofPopcorn", "i:Base.Popcorn", "b:Cooking" },
+    UI_FunctionalAppliances_dryself = { "i:FunctionalAppliances.FAPaperNapkins", "b:WringClothes" },
+    UI_FunctionalAppliances_washself = { "i:FunctionalAppliances.FAPaperNapkinsWet", "o:Clean" },
+    UI_FunctionalAppliances_noco2tankconnected = { "i:FunctionalAppliances.EmptyFACO2Tank", "b:Info" },
+    UI_FunctionalAppliances_nosyrupboxesconnected = { "i:FunctionalAppliances.FAEmptySodaSyrupBox", "b:Info" },
+    UI_FunctionalAppliances_nowaterconnected = { "b:AddFluid", "b:Info" },
+    UI_FunctionalAppliances_replacedeadbattery = { "b:InsertBattery" },
 }
+
+-- Option texts a mod writes without translation key (shown as they are in any language).
+local LITERAL = {
+    ["Change Setting"] = { "o:Thermo", "b:Settings" }, -- Functional Appliances 2 (counters, vending machines)
+}
+
+-- Items whose name a mod uses as an option text, with leading spaces (Functional Appliances 2 lists the
+-- kegs and syrup boxes connected to a bar tap or soda fountain as "     <item name>").
+local NAMED_ITEMS = {}
+for _, k in ipairs({ "BubKeg", "BubLiteKeg", "SwillerKeg", "SwillerLiteKeg", "HomeBrewKeg", "EmptyKeg",
+        "EmptySodaSyrupBox", "MixedBerriesSodaSyrupBox", "OrangeSodaSyrupBox", "LemonLimeSodaSyrupBox",
+        "RootBeerSodaSyrupBox", "KYColaSodaSyrupBox", "ColaSodaSyrupBox", "DietColaSodaSyrupBox",
+        "GingerAleSodaSyrupBox", "BlueberrySodaSyrupBox", "BubblegumSodaSyrupBox", "LimeSodaSyrupBox",
+        "GrapeSodaSyrupBox", "PineappleSodaSyrupBox", "StrawberrySodaSyrupBox", "DrPeppaSodaSyrupBox" }) do
+    table.insert(NAMED_ITEMS, "FunctionalAppliances.FA" .. k)
+end
 
 ----------------------------------------------------------------------
 local texCache = {}
@@ -612,6 +659,13 @@ local exact, patterns = {}, {}
 local function escape(s) return (s:gsub("([%^%$%(%)%%%.%[%]%*%+%-%?])", "%%%1")) end
 local function build()
     exact, patterns = {}, {}
+    for text, list in pairs(LITERAL) do exact[text] = list end
+    local sm = getScriptManager()
+    for _, fullType in ipairs(NAMED_ITEMS) do
+        local script = sm and sm:FindItem(fullType)
+        local name = script and script.getDisplayName and script:getDisplayName()
+        if name and name ~= "" then exact["     " .. name] = { "i:" .. fullType } end
+    end
     for key, list in pairs(MAP) do
         -- Ask with placeholder arguments: works for texts with and without %1 and avoids
         -- "missing arguments" warnings in the log. A missing key comes back as the key itself.

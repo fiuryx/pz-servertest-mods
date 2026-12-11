@@ -22,6 +22,7 @@ local function fill(playerNum, context, items)
         opt.iconTexture = item:getTex()
     elseif t == "Base.Whistle_Bone" then
         local opt = context:addOption(getText("ContextMenu_WN_Wear"))
+        opt.iconTexture = item:getTex()
         opt.notAvailable = true
         local tip = ISInventoryPaneContextMenu.addToolTip()
         tip.description = getText("Tooltip_WN_NeedsCord")

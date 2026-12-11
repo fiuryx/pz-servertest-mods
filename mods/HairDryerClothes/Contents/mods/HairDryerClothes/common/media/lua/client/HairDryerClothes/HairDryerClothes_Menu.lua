@@ -27,9 +27,10 @@ local function fill(playerNum, context, items)
     if wet == 0 then return end
     local powered = H.hasPower(player:getCurrentSquare())
     for _, t in ipairs(H.TOOLS) do
-        if H.findTool(player, t.type) then
+        local tool = H.findTool(player, t.type)
+        if tool then
             local option = context:addOption(getText(t.text), items, onDry, playerNum, t.type)
-            option.iconTexture = getTexture(t.icon)
+            option.iconTexture = tool:getTex() or getTexture(t.icon)
             if not powered then
                 option.notAvailable = true
                 local tip = ISInventoryPaneContextMenu.addToolTip()
