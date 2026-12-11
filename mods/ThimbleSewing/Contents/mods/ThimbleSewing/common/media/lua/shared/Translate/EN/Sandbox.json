@@ -1,0 +1,13 @@
+{
+    "Sandbox_ThimbleSewing": "Thimble Sewing",
+    "Sandbox_ThimbleSewing_ChanceNoThimbleLow": "Scratch chance without thimble, Tailoring 0-2 (%%)",
+    "Sandbox_ThimbleSewing_ChanceNoThimbleLow_tooltip": "Chance of a light hand scratch each time you sew (patches, padding and tailoring recipes with a needle) without a thimble in your inventory, at Tailoring 0 to 2.",
+    "Sandbox_ThimbleSewing_ChanceThimbleLow": "Scratch chance with thimble, Tailoring 0-2 (%%)",
+    "Sandbox_ThimbleSewing_ChanceThimbleLow_tooltip": "Same, with a thimble in your inventory, at Tailoring 0 to 2. From Tailoring 3 a thimble prevents scratches completely.",
+    "Sandbox_ThimbleSewing_ChanceNoThimbleMid": "Scratch chance without thimble, Tailoring 3-5 (%%)",
+    "Sandbox_ThimbleSewing_ChanceNoThimbleMid_tooltip": "Chance of a light hand scratch each time you sew without a thimble, at Tailoring 3 to 5.",
+    "Sandbox_ThimbleSewing_ChanceNoThimbleHigh": "Scratch chance without thimble, Tailoring 6-10 (%%)",
+    "Sandbox_ThimbleSewing_ChanceNoThimbleHigh_tooltip": "Chance of a light hand scratch each time you sew without a thimble, at Tailoring 6 to 10.",
+    "Sandbox_ThimbleSewing_MaxSpeedBonus": "Sewing speed with thimble at Tailoring 10 (%% faster)",
+    "Sandbox_ThimbleSewing_MaxSpeedBonus_tooltip": "With a thimble, from Tailoring 2 sewing gets faster with each level, growing exponentially up to this bonus at level 10. With 75: level 2 about 6%% faster, level 5 28%%, level 8 55%%, level 10 75%%. 0 = no speed bonus."
+}

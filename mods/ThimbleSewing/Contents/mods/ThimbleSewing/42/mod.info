@@ -1,0 +1,5 @@
+name=Thimble Sewing (B42)
+id=ThimbleSewing
+description=Gives a use to the sewing thimble. Sewing without one can scratch your hand, often at low Tailoring levels. With a thimble in your inventory you almost never get scratched, and from Tailoring 2 you sew faster the higher your level. Applies to patches, padding and tailoring recipes.
+poster=poster.png
+versionMin=42.0

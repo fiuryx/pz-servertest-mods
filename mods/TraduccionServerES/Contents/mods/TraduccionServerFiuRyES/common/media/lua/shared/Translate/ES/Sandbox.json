@@ -7745,5 +7745,16 @@
     "Sandbox_FunctionalAppliances_FAExhaustVentTickCycle": "Comprobación de campanas por ticks",
     "Sandbox_FunctionalAppliances_FAExhaustVentTickCycle_tooltip": "Añade un segundo ciclo de comprobación basado en ticks. Puede hacer falta si se cambia la velocidad del juego. (Nota: consume más recursos.)",
     "Sandbox_FunctionalAppliances_FAExhaustVentTiming": "Ticks entre comprobaciones de las campanas",
-    "Sandbox_FunctionalAppliances_FAExhaustVentTiming_tooltip": "Número de ticks entre comprobaciones para eliminar la toxicidad de los generadores. Cuanto menor, más frecuentes. (Por defecto: 100 ticks)"
+    "Sandbox_FunctionalAppliances_FAExhaustVentTiming_tooltip": "Número de ticks entre comprobaciones para eliminar la toxicidad de los generadores. Cuanto menor, más frecuentes. (Por defecto: 100 ticks)",
+    "Sandbox_ThimbleSewing": "Costura con dedal",
+    "Sandbox_ThimbleSewing_ChanceNoThimbleLow": "Probabilidad de arañazo sin dedal, sastrería 0-2 (%%)",
+    "Sandbox_ThimbleSewing_ChanceNoThimbleLow_tooltip": "Probabilidad de un arañazo leve en la mano cada vez que coses (parches, relleno y recetas de sastrería con aguja) sin un dedal en el inventario, con sastrería de 0 a 2.",
+    "Sandbox_ThimbleSewing_ChanceThimbleLow": "Probabilidad de arañazo con dedal, sastrería 0-2 (%%)",
+    "Sandbox_ThimbleSewing_ChanceThimbleLow_tooltip": "Lo mismo, con un dedal en el inventario, con sastrería de 0 a 2. A partir de sastrería 3, el dedal evita los arañazos del todo.",
+    "Sandbox_ThimbleSewing_ChanceNoThimbleMid": "Probabilidad de arañazo sin dedal, sastrería 3-5 (%%)",
+    "Sandbox_ThimbleSewing_ChanceNoThimbleMid_tooltip": "Probabilidad de un arañazo leve en la mano cada vez que coses sin dedal, con sastrería de 3 a 5.",
+    "Sandbox_ThimbleSewing_ChanceNoThimbleHigh": "Probabilidad de arañazo sin dedal, sastrería 6-10 (%%)",
+    "Sandbox_ThimbleSewing_ChanceNoThimbleHigh_tooltip": "Probabilidad de un arañazo leve en la mano cada vez que coses sin dedal, con sastrería de 6 a 10.",
+    "Sandbox_ThimbleSewing_MaxSpeedBonus": "Velocidad de costura con dedal en sastrería 10 (%% más rápido)",
+    "Sandbox_ThimbleSewing_MaxSpeedBonus_tooltip": "Con dedal, a partir de sastrería 2 coses más rápido con cada nivel, de forma exponencial hasta este extra en el nivel 10. Con 75: nivel 2 un 6%% más rápido, nivel 5 un 28%%, nivel 8 un 55%%, nivel 10 un 75%%. 0 = sin extra de velocidad."
 }

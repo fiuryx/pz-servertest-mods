@@ -1,0 +1,16 @@
+VERSION = 1,
+
+option ThimbleSewing.ChanceNoThimbleLow
+{type = integer, min = 0, max = 100, default = 50, page = ThimbleSewing, translation = ThimbleSewing_ChanceNoThimbleLow,}
+
+option ThimbleSewing.ChanceThimbleLow
+{type = integer, min = 0, max = 100, default = 5, page = ThimbleSewing, translation = ThimbleSewing_ChanceThimbleLow,}
+
+option ThimbleSewing.ChanceNoThimbleMid
+{type = integer, min = 0, max = 100, default = 10, page = ThimbleSewing, translation = ThimbleSewing_ChanceNoThimbleMid,}
+
+option ThimbleSewing.ChanceNoThimbleHigh
+{type = integer, min = 0, max = 100, default = 5, page = ThimbleSewing, translation = ThimbleSewing_ChanceNoThimbleHigh,}
+
+option ThimbleSewing.MaxSpeedBonus
+{type = integer, min = 0, max = 300, default = 75, page = ThimbleSewing, translation = ThimbleSewing_MaxSpeedBonus,}
