@@ -1,0 +1,6 @@
+name=CleanUI - Container Order Fix (B42)
+id=CleanUIContainerOrderFix
+require=\CleanUI
+description=In multiplayer, CleanUI forgot the order of your bags, belts and other worn containers in the inventory column every time you left the server. Now the order is kept.
+poster=poster.png
+versionMin=42.0

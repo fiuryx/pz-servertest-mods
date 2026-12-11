@@ -54,6 +54,7 @@ Cada carpeta de `mods/` es una carpeta de subida al Workshop tal cual (`workshop
 | WhistleNecklace | Whistle Necklace (B42) | WhistleNecklace | pendiente |
 | AnimalPenCleanup | Rake Feathers & Shovel Dung (B42) | AnimalPenCleanup | pendiente |
 | UnifiedCartsSpawnFix | Unified Carts - Spawn Fix (B42) | UnifiedCartsSpawnFix | pendiente |
+| CleanUIContainerOrderFix | CleanUI - Container Order Fix (B42) | CleanUIContainerOrderFix | pendiente |
 
 KeyRingPlusReborn, LightSwitchBacklightFixed y BCMIExtension parten del código de sus autores originales; el crédito está en su `workshop.txt`.
 

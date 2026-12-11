@@ -1,0 +1,20 @@
+version=1
+title=CleanUI - Container Order Fix (B42)
+description=[h1]CleanUI - Container Order Fix (B42)[/h1]
+description=Patch for [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3437629766]CleanUI[/url].
+description=
+description=[list]
+description=[*]CleanUI lets you drag the buttons of the inventory column to put your bags, belts and other worn containers in the order you like. In multiplayer that order was lost every time you left the server and joined again: CleanUI saves it inside each bag and asks the server to save it there too, and the server does not keep that copy. Only the position of the main inventory was kept.
+description=[*]This mod also saves the position of the containers you carry with your character, which the server does keep, so the column looks the same when you come back.
+description=[*]Also keeps the order after taking a bag off and putting it on again.
+description=[*]Orders you set before installing it have to be set once more.
+description=[/list]
+description=
+description=Client side, multiplayer safe, can be added or removed at any time.
+description=
+description=[b]Changelog[/b]
+description=[list]
+description=[*]1: first version.
+description=[/list]
+tags=Build 42;Interface;Multiplayer
+visibility=public
