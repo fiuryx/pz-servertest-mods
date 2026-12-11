@@ -57,6 +57,20 @@ function AutoCook:continue()
     return withExtended(self.playerObj, origContinue, self)
 end
 
+-- spices: a cap per dish set by the server (also when underweight, where AutoCook used every spice it found)
+-- and no spice twice in the same dish
+local origAllowSpice = AutoCook.allowSpice
+function AutoCook:allowSpice(item)
+    local sv = SandboxVars and SandboxVars.AutoCookRange or {}
+    local cap = tonumber(sv.MaxSpices)
+    if cap and (self.nbSpices or 0) >= cap then return false end
+    if sv.OneOfEachSpice ~= false and item and item.getFullType and self.getNumberAlreadyUsed
+        and self:getNumberAlreadyUsed(item:getFullType()) > 0 then
+        return false
+    end
+    return origAllowSpice(self, item)
+end
+
 local origQueueAddItem = AutoCook.queueAddItem
 function AutoCook:queueAddItem(usedItem)
     if R.enabled("AutoCook") then

@@ -7679,5 +7679,9 @@
     "Sandbox_BBP_Catalog_vegetation": "Los jugadores reciben las casillas de Plantas",
     "Sandbox_BBP_Catalog_vegetation_tooltip": "Si está desactivado, los jugadores que no son administradores nunca cargan las casillas de Plantas en su catálogo de construcción, elijan lo que elijan en las opciones del mod. Cada casilla cargada ocupa memoria, así que desactiva los grupos que tu servidor no necesite si los jugadores se quedan sin memoria. Las paredes, suelos, puertas, ventanas, tejados y escaleras básicos de madera se mantienen siempre, y a los administradores no les afecta.",
     "Sandbox_AutoCookRange_KitchenTimer": "AutoCook pone el temporizador de cocina",
-    "Sandbox_AutoCookRange_KitchenTimer_tooltip": "Cuando AutoCook mete un plato en el horno o el microondas y hay un temporizador de cocina en tu inventario o en un contenedor dentro del radio, el personaje lo coge y lo pone con el mismo tiempo que el horno. Su nombre muestra los minutos que faltan y suena cuando se acaba el tiempo."
+    "Sandbox_AutoCookRange_KitchenTimer_tooltip": "Cuando AutoCook mete un plato en el horno o el microondas y hay un temporizador de cocina en tu inventario o en un contenedor dentro del radio, el personaje lo coge y lo pone con el mismo tiempo que el horno. Su nombre muestra los minutos que faltan y suena cuando se acaba el tiempo.",
+    "Sandbox_AutoCookRange_MaxSpices": "AutoCook: máximo de especias por plato",
+    "Sandbox_AutoCookRange_MaxSpices_tooltip": "AutoCook añade como mucho este número de especias y condimentos (sal, pimienta, hierbas, salsas...) a cada plato, ponga lo que ponga cada jugador en la pestaña de AutoCook, y también cuando el personaje está por debajo de su peso. 0 = sin especias.",
+    "Sandbox_AutoCookRange_OneOfEachSpice": "AutoCook: solo una de cada especia",
+    "Sandbox_AutoCookRange_OneOfEachSpice_tooltip": "AutoCook no echa la misma especia o condimento dos veces en un plato."
 }

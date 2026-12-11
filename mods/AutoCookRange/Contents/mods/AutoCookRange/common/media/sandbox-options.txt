@@ -11,3 +11,9 @@ option AutoCookRange.FillWater
 
 option AutoCookRange.KitchenTimer
 {type = boolean, default = true, page = AutoCookRange, translation = AutoCookRange_KitchenTimer,}
+
+option AutoCookRange.MaxSpices
+{type = integer, min = 0, max = 10, default = 3, page = AutoCookRange, translation = AutoCookRange_MaxSpices,}
+
+option AutoCookRange.OneOfEachSpice
+{type = boolean, default = true, page = AutoCookRange, translation = AutoCookRange_OneOfEachSpice,}

@@ -7,5 +7,9 @@
     "Sandbox_AutoCookRange_FillWater": "AutoCook llena la olla de agua",
     "Sandbox_AutoCookRange_FillWater_tooltip": "Si la receta necesita agua (sopa, guiso...) y el recipiente está vacío, el personaje lo llena en la fuente de agua más cercana dentro del radio (fregadero, barril de lluvia, pozo, río...) antes de echar los ingredientes. Prefiere el agua limpia y deja el váter para el final.",
     "Sandbox_AutoCookRange_KitchenTimer": "AutoCook pone el temporizador de cocina",
-    "Sandbox_AutoCookRange_KitchenTimer_tooltip": "Cuando AutoCook mete un plato en el horno o el microondas y hay un temporizador de cocina en tu inventario o en un contenedor dentro del radio, el personaje lo coge y lo pone con el mismo tiempo que el horno. Su nombre muestra los minutos que faltan y suena cuando se acaba el tiempo."
+    "Sandbox_AutoCookRange_KitchenTimer_tooltip": "Cuando AutoCook mete un plato en el horno o el microondas y hay un temporizador de cocina en tu inventario o en un contenedor dentro del radio, el personaje lo coge y lo pone con el mismo tiempo que el horno. Su nombre muestra los minutos que faltan y suena cuando se acaba el tiempo.",
+    "Sandbox_AutoCookRange_MaxSpices": "AutoCook: máximo de especias por plato",
+    "Sandbox_AutoCookRange_MaxSpices_tooltip": "AutoCook añade como mucho este número de especias y condimentos (sal, pimienta, hierbas, salsas...) a cada plato, ponga lo que ponga cada jugador en la pestaña de AutoCook, y también cuando el personaje está por debajo de su peso. 0 = sin especias.",
+    "Sandbox_AutoCookRange_OneOfEachSpice": "AutoCook: solo una de cada especia",
+    "Sandbox_AutoCookRange_OneOfEachSpice_tooltip": "AutoCook no echa la misma especia o condimento dos veces en un plato."
 }

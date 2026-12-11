@@ -7,5 +7,9 @@
     "Sandbox_AutoCookRange_FillWater": "AutoCook fills the pot with water",
     "Sandbox_AutoCookRange_FillWater_tooltip": "If the recipe needs water (soup, stew...) and the container is empty, the character fills it at the nearest water source within the radius (sink, rain barrel, well, river...) before adding the ingredients. Clean water first, toilets last.",
     "Sandbox_AutoCookRange_KitchenTimer": "AutoCook sets the kitchen timer",
-    "Sandbox_AutoCookRange_KitchenTimer_tooltip": "When AutoCook puts a dish in the oven or microwave and there is a kitchen timer in your inventory or in a container within the radius, the character takes it and sets it to the same time as the oven. Its name shows the minutes left, and it rings when the time is up."
+    "Sandbox_AutoCookRange_KitchenTimer_tooltip": "When AutoCook puts a dish in the oven or microwave and there is a kitchen timer in your inventory or in a container within the radius, the character takes it and sets it to the same time as the oven. Its name shows the minutes left, and it rings when the time is up.",
+    "Sandbox_AutoCookRange_MaxSpices": "AutoCook: maximum spices per dish",
+    "Sandbox_AutoCookRange_MaxSpices_tooltip": "AutoCook adds at most this many spices and condiments (salt, pepper, herbs, sauces...) to each dish, whatever each player sets in the AutoCook tab, and also when the player is underweight. 0 = no spices.",
+    "Sandbox_AutoCookRange_OneOfEachSpice": "AutoCook: only one of each spice",
+    "Sandbox_AutoCookRange_OneOfEachSpice_tooltip": "AutoCook does not add the same spice or condiment twice to a dish."
 }
