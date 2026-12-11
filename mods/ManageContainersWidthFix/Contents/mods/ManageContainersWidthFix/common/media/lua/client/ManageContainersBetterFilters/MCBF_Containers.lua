@@ -96,7 +96,7 @@ local function computeConflicts(win, entries)
     win.mcbfConflicts = out
 end
 
-function P:scan(force)
+function P:doScan(force)
     local now = getTimestampMs()
     if not force and now - self.lastScan < 1500 then return end
     self.lastScan = now
@@ -133,6 +133,15 @@ function P:scan(force)
         if e.obj == cur then self.list.selected = #self.list.items end
     end
     self.list:setYScroll(y)
+end
+
+-- never lets an error break the window (and logs it once)
+function P:scan(force)
+    local ok, err = pcall(self.doScan, self, force)
+    if not ok and not self.loggedError then
+        self.loggedError = true
+        print("[ManageContainersBetterFilters] " .. tostring(err))
+    end
 end
 
 function P:prerender()

@@ -212,14 +212,21 @@ local function setupWindow(win)
     local w = math.floor(240 * ISConfigureContainerWindow.UIScaleFactor())
     local total = win:getHeight() - titleH - 4
     local h1 = math.floor(total * 0.55)
-    local c = MCBFContainersPanel:new(win:getWidth(), titleH + 2, w, h1 - 2, win)
-    c:initialise()
-    win:addChild(c)
-    win.mcbfContainers = c
-    local p = MCBFPresetsPanel:new(win:getWidth(), titleH + 2 + h1, w, total - h1, win)
-    p:initialise()
-    win:addChild(p)
-    win.mcbfPresets = p
+    -- each part on its own, so a failure in one does not take the others with it
+    ok, err = pcall(function()
+        local c = MCBFContainersPanel:new(win:getWidth(), titleH + 2, w, h1 - 2, win)
+        c:initialise()
+        win:addChild(c)
+        win.mcbfContainers = c
+    end)
+    if not ok then log(err) end
+    ok, err = pcall(function()
+        local p = MCBFPresetsPanel:new(win:getWidth(), titleH + 2 + h1, w, total - h1, win)
+        p:initialise()
+        win:addChild(p)
+        win.mcbfPresets = p
+    end)
+    if not ok then log(err) end
     -- containers can be switched within the Range radius: do not close the window as soon as one is 10 tiles away
     local R = ManageContainersRange
     if R and R.radius and R.enabled("Enabled") then win.closeWinDistance = math.max(win.closeWinDistance or 10, R.radius() + 3) end

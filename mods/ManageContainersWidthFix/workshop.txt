@@ -59,6 +59,7 @@ description=[*]1: wider category list.
 description=[*]2: merged with Manage Containers - Better Filters (presets column with search, Extended Categories at any detail, missing categories, advanced view marks, mods combo with search). New name.
 description=[*]3: column with the containers within reach, copy / paste / apply to identical containers, category conflicts, loot window marks, blinking Save button, right click in the advanced view, presets "Load". New name: Manage Containers - Plus.
 description=[*]3.1: Manage Containers - Range is now part of this mod (sandbox options to turn the radius on or off and set it).
+description=[*]3.2: fixed the side column (containers and presets) not showing because of an error reading container setups.
 description=[/list]
 tags=Build 42;Interface;Multiplayer
 visibility=public

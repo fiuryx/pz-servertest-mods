@@ -40,6 +40,13 @@ function M.readConfig(obj, idx)
     return cfg
 end
 
+-- the game's Lua has no "next" function: this tells whether a table has any key
+local function hasAny(t)
+    for _ in pairs(t or {}) do return true end
+    return false
+end
+M.hasAny = hasAny
+
 local function count(t)
     local n = 0
     for _ in pairs(t or {}) do n = n + 1 end
@@ -48,7 +55,7 @@ end
 M.count = count
 
 function M.isEmptyConfig(cfg)
-    return #cfg.filters == 0 and next(cfg.include) == nil and next(cfg.exclude) == nil
+    return #cfg.filters == 0 and not hasAny(cfg.include) and not hasAny(cfg.exclude)
 end
 
 function M.isConfigured(obj)
@@ -56,7 +63,7 @@ function M.isConfigured(obj)
     if not d then return false end
     for _, f in pairs(d.containersFilters or {}) do if type(f) == "table" and #f > 0 then return true end end
     for _, s in pairs(d.exclusiveSelection or {}) do
-        if type(s) == "table" and (next(s.Include or {}) or next(s.Exclude or {})) then return true end
+        if type(s) == "table" and (hasAny(s.Include) or hasAny(s.Exclude)) then return true end
     end
     return false
 end
