@@ -1,5 +1,0 @@
-{
-    "Sandbox_ManageContainersRange": "Manage Containers Range",
-    "Sandbox_ManageContainersRange_Radius": "Container radius (tiles)",
-    "Sandbox_ManageContainersRange_Radius_tooltip": "Put in assigned containers uses the configured containers within this distance on the same floor. The character walks to each one, nearest first, to put the items away."
-}

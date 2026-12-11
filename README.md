@@ -33,7 +33,6 @@ Cada carpeta de `mods/` es una carpeta de subida al Workshop tal cual (`workshop
 | ManageContainersWidthFix | Manage Containers - Plus (B42) | ManageContainersWidthFix | [3846166847](https://steamcommunity.com/sharedfiles/filedetails/?id=3846166847) |
 | ZombieCorpseLootFix | Zombie Corpse Loot Fix (B42) | ZombieCorpseLootFix | [3846328367](https://steamcommunity.com/sharedfiles/filedetails/?id=3846328367) |
 | AutoCookRange | AutoCook - Range & Extras (B42) (usa la página de Workshop del antiguo AutoCook & Manage Containers - Range) | AutoCookRange | [3846802651](https://steamcommunity.com/sharedfiles/filedetails/?id=3846802651) |
-| ManageContainersRange | Manage Containers - Range (B42) | ManageContainersRange | [3850793631](https://steamcommunity.com/sharedfiles/filedetails/?id=3850793631) |
 | DebugMenuMPFixes | Debug Menu - B42 MP Fixes (usa la página de Workshop del antiguo MP Role Fix) | DebugMenuMPFixes | [3844446161](https://steamcommunity.com/sharedfiles/filedetails/?id=3844446161) |
 | ReloadStrapFix | Reload Speed Ammo Strap Fix (B42) | ReloadStrapFix | [3849601049](https://steamcommunity.com/sharedfiles/filedetails/?id=3849601049) |
 | ReequipAfterActionsFix | Re-equip After Exercise, Wringing and Welding (B42) | ReequipAfterActionsFix | [3849601243](https://steamcommunity.com/sharedfiles/filedetails/?id=3849601243) |
@@ -64,4 +63,4 @@ KeyRingPlusReborn, LightSwitchBacklightFixed y BCMIExtension parten del código 
 
 ## Mods retirados
 
-Se borraron del repo (siguen en el historial de git): AutoCook & Manage Containers - Range (CookAndSortRange; su página de Workshop 3846802651 es ahora AutoCook - Range & Extras), Debug Menu - MP Role Fix (su página 3844446161 es ahora Debug Menu - B42 MP Fixes), Debug Menu - Remove Brush Fix (3849195190), Server Translations Fix (3846021510), Has Been Read - Shared Marks (3845658046) y Fast Forward - Network Desync Fix (nunca subido).
+Se borraron del repo (siguen en el historial de git): AutoCook & Manage Containers - Range (CookAndSortRange; su página de Workshop 3846802651 es ahora AutoCook - Range & Extras), Debug Menu - MP Role Fix (su página 3844446161 es ahora Debug Menu - B42 MP Fixes), Debug Menu - Remove Brush Fix (3849195190), Server Translations Fix (3846021510), Has Been Read - Shared Marks (3845658046) Fast Forward - Network Desync Fix (nunca subido), Manage Containers - Better Filters (3854132800) y Manage Containers - Range (3850793631); estos dos últimos están ahora dentro de Manage Containers - Plus.

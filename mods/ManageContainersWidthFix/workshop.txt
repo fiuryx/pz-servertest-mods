@@ -3,10 +3,14 @@ id=3846166847
 title=Manage Containers - Plus (B42)
 description=[h1]Manage Containers - Plus (B42)[/h1]
 description=Extension for [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2650547917]Manage Containers[/url] that makes its window easier to use and fixes how it works with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3650035249]Extended Categories[/url].
-description=Formerly [i]Manage Containers - Wider Category List[/i] and [i]Manage Containers - Better Filters[/i]: everything they did is still here.
+description=It joins three earlier mods: [i]Manage Containers - Wider Category List[/i], [i]Manage Containers - Better Filters[/i] and [i]Manage Containers - Range[/i]. Everything they did is still here; if you had Range, unsubscribe from it.
 description=
-description=[h2]Best with Manage Containers - Range[/h2]
-description=Add [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850793631]Manage Containers - Range[/url] so "Put in assigned containers" uses every configured container within a radius (the character walks to each one), not only the ones next to you. With it, the containers column of this mod lists every container within that radius, so you can set up a whole room or warehouse from one window, and items are checked against the exact Extended Categories category.
+description=[h2]Containers within a radius[/h2]
+description=[list]
+description=[*]"Put in assigned containers" uses every configured container within a radius on the same floor (8 tiles by default), not only the ones next to you. The character walks to each one, nearest first, only when it is really out of reach, and does not stop after each one.
+description=[*]With Extended Categories, each item is matched by its exact category, whatever category detail each player uses.
+description=[*]Sandbox options: turn the radius on or off (off = only the containers next to you, as in Manage Containers) and set it from 1 to 20 tiles.
+description=[/list]
 description=
 description=[h2]Wider category list[/h2]
 description=[list]
@@ -24,7 +28,7 @@ description=[/list]
 description=
 description=[h2]Every container within reach in one window[/h2]
 description=[list]
-description=[*]A column lists the containers within reach (the Manage Containers - Range radius when it is active, else the loot window), with their name and setup. Click one to configure it without closing the window; unsaved changes are asked about first.
+description=[*]A column lists the containers within reach (the radius above when it is on, else the loot window), with their name and setup. Click one to configure it without closing the window; unsaved changes are asked about first.
 description=[*]Copy and Paste a setup between containers, or save it at once in every identical container within reach (same furniture).
 description=[*]Copy and paste are also in the right-click menu of any container.
 description=[*]Categories that another container within reach already takes are marked in orange in the list, with that container's name.
@@ -47,13 +51,14 @@ description=[*]The category filter shows translated names and has a new "Selecte
 description=[*]Right click on the items to include, exclude or unassign them, or to add their categories.
 description=[/list]
 description=
-description=Requires Manage Containers. Extended Categories is optional: without it you still get everything else. Works with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850793631]Manage Containers - Range[/url] (recommended). Client-side, multiplayer safe, safe to add to an existing save. English and Spanish.
+description=Requires Manage Containers. Extended Categories is optional: without it you still get everything else.  Client-side, multiplayer safe, safe to add to an existing save. English and Spanish.
 description=
 description=[b]Changelog[/b]
 description=[list]
 description=[*]1: wider category list.
 description=[*]2: merged with Manage Containers - Better Filters (presets column with search, Extended Categories at any detail, missing categories, advanced view marks, mods combo with search). New name.
 description=[*]3: column with the containers within reach, copy / paste / apply to identical containers, category conflicts, loot window marks, blinking Save button, right click in the advanced view, presets "Load". New name: Manage Containers - Plus.
+description=[*]3.1: Manage Containers - Range is now part of this mod (sandbox options to turn the radius on or off and set it).
 description=[/list]
 tags=Build 42;Interface;Multiplayer
 visibility=public

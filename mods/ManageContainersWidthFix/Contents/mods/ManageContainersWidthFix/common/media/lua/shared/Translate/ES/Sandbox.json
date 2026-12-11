@@ -1,0 +1,7 @@
+{
+    "Sandbox_ManageContainersRange": "Gestionar contenedores - Plus",
+    "Sandbox_ManageContainersRange_Enabled": "Usar contenedores dentro de un radio",
+    "Sandbox_ManageContainersRange_Enabled_tooltip": "Activado: «Guardar en contenedores asignados» usa los contenedores configurados dentro del radio de abajo (el personaje va hasta cada uno), y la columna de contenedores de la ventana los muestra. Desactivado: solo los contenedores que tienes al lado, como en Manage Containers.",
+    "Sandbox_ManageContainersRange_Radius": "Radio de contenedores (baldosas)",
+    "Sandbox_ManageContainersRange_Radius_tooltip": "«Guardar en contenedores asignados» usa los contenedores configurados que haya a esta distancia en la misma planta. El personaje va hasta cada uno, del más cercano al más lejano, para guardar las cosas."
+}

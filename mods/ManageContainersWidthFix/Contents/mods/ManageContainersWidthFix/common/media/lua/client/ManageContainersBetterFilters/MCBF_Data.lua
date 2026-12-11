@@ -108,7 +108,7 @@ end
 function M.nearbyObjects(player)
     local out, seen = {}, {}
     local R = ManageContainersRange
-    if R and R.nearbyContainers and (not R.enabled or R.enabled("ManageContainers")) then
+    if R and R.nearbyContainers and (not R.enabled or R.enabled("Enabled")) then
         for _, c in ipairs(R.nearbyContainers(player, false)) do
             if c.obj and not seen[c.obj] then
                 seen[c.obj] = true

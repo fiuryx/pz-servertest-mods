@@ -34,5 +34,5 @@ for t in ["Load","Save","Delete"]:
     w=d.textlength(t,font=font(26))+36
     d.rounded_rectangle([bx,y1-66,bx+w,y1-20],radius=8,fill=(50,52,60),outline=(140,144,154),width=2)
     p.text(bx+w/2,y1-43,t,26,WHITE,'mm'); bx+=w+14
-p.band("EVERY CONTAINER IN ONE WINDOW","Presets with search · Any category detail · Multiplayer",color=YEL)
+p.band("EVERY CONTAINER IN ONE WINDOW","Put away within a radius · Presets · Multiplayer",color=YEL)
 p.save('/home/claude/pzrepo/mods/ManageContainersWidthFix/Contents/mods/ManageContainersWidthFix/42/poster.png','/home/claude/pzrepo/mods/ManageContainersWidthFix/preview.png')

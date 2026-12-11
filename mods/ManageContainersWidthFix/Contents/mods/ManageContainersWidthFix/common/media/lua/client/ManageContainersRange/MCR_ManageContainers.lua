@@ -41,7 +41,7 @@ end
 -- the inventory buttons ask this often: cache the answer for a second
 local validCache = {}
 ISInventoryPaneContextMenu.ValidNearbyContainers = function(playerObj)
-    if not R.enabled("ManageContainers") or not playerObj then return origValid(playerObj) end
+    if not R.enabled("Enabled") or not playerObj then return origValid(playerObj) end
     local now = getTimestampMs()
     local key = playerObj:getPlayerNum()
     local c = validCache[key]
@@ -111,7 +111,7 @@ local function transfer(items, playerNum, unrestricted)
 end
 
 ISInventoryPaneContextMenu.TransferItems = function(items, playerNum, unrestricted)
-    if not R.enabled("ManageContainers") then return origTransfer(items, playerNum, unrestricted) end
+    if not R.enabled("Enabled") then return origTransfer(items, playerNum, unrestricted) end
     local okt, err = pcall(transfer, items, playerNum, unrestricted)
     if not okt then
         print("[ManageContainersRange] " .. tostring(err))

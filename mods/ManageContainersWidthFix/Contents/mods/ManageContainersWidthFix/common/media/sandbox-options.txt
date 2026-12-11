@@ -1,4 +1,7 @@
 VERSION = 1,
 
+option ManageContainersRange.Enabled
+{type = boolean, default = true, page = ManageContainersRange, translation = ManageContainersRange_Enabled,}
+
 option ManageContainersRange.Radius
 {type = integer, min = 1, max = 20, default = 8, page = ManageContainersRange, translation = ManageContainersRange_Radius,}

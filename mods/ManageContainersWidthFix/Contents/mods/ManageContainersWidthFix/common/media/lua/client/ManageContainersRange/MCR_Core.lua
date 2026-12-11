@@ -1,4 +1,4 @@
--- AutoCook & Manage Containers - Range (B42): shared helpers.
+-- Manage Containers - Plus (B42): range part (was the mod Manage Containers - Range). Shared helpers.
 ManageContainersRange = ManageContainersRange or {}
 local R = ManageContainersRange
 

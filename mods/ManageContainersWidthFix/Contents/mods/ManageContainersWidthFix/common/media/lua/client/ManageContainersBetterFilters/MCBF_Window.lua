@@ -222,7 +222,7 @@ local function setupWindow(win)
     win.mcbfPresets = p
     -- containers can be switched within the Range radius: do not close the window as soon as one is 10 tiles away
     local R = ManageContainersRange
-    if R and R.radius then win.closeWinDistance = math.max(win.closeWinDistance or 10, R.radius() + 3) end
+    if R and R.radius and R.enabled("Enabled") then win.closeWinDistance = math.max(win.closeWinDistance or 10, R.radius() + 3) end
     ok, err = pcall(M.setupWindowExtras, win)
     if not ok then log(err) end
     win:onToggleAdvance(1, win.toggleAdvance:isSelected(1))
