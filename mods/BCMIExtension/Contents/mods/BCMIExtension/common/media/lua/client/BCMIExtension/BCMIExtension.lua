@@ -29,6 +29,9 @@ local MAP = {
     ContextMenu_P4PickingMeister_UnpackHalf = { "b:Unpack" },
     ContextMenu_P4PickingMeister_UnpackOne = { "b:Unpack" },
     ContextMenu_P4PickingMeister_RetrieveAllAmmo = { "b:UnloadMagazine" },
+    -- Tidy Up Meister (only used when its option is in the menu)
+    ContextMenu_P4TidyUpMeister_ToDoReequip = { "b:Equip" },
+    ContextMenu_P4TidyUpMeister_ToDoNotReequip = { "b:Unequip" },
     ContextMenu_Rack = { "b:LoadMagazine" },
     -- Vanilla options (also used by CleanUI) without icon
     ContextMenu_Apply_Bandage = { "i:Base.Bandage" },
