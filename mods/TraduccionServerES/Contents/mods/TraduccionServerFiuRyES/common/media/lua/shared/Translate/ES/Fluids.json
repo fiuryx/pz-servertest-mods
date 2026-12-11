@@ -436,5 +436,16 @@
     "Fluid_Container_UCFuelDrum": "Bidón de combustible",
     "Fluid_Container_UCFoodCartSink": "Fregadero",
     "Fluid_Container_InsulatedThermos": "Termo",
-    "Fluid_Container_ImprovisedThermos": "Termo improvisado"
+    "Fluid_Container_ImprovisedThermos": "Termo improvisado",
+    "Fluid_Name_FABubBeer": "Cerveza Bub",
+    "Fluid_Name_FABubLiteBeer": "Cerveza Bub Lite",
+    "Fluid_Name_FASwillerBeer": "Cerveza Swiller",
+    "Fluid_Name_FASwillerLiteBeer": "Cerveza Swiller Lite",
+    "Fluid_Name_FAHomeBrewBeer": "Cerveza casera",
+    "Fluid_Name_FAMixedBerries": "Refresco de frutos del bosque",
+    "Fluid_Name_FALemonLime": "Refresco de lima-limón",
+    "Fluid_Name_FARootBeer": "Root beer",
+    "Fluid_Name_FAKYCola": "KY Cola",
+    "Fluid_Name_FADrPeppa": "Dr Peppa",
+    "Fluid_Container_BeerMug": "Jarra de cerveza"
 }

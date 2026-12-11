@@ -15036,5 +15036,14 @@
     "IGUI_MCBF_Pasted": "Configuración pegada en %1",
     "IGUI_MCBF_SwitchUnsaved": "Este contenedor tiene cambios sin guardar. ¿Guardarlos antes de cambiar?",
     "IGUI_MCBF_UnsavedTip": "Hay cambios sin guardar",
-    "IGUI_MCBF_AddCategory": "Añadir sus categorías"
+    "IGUI_MCBF_AddCategory": "Añadir sus categorías",
+    "IGUI_ContainerTitle_popcornMachine": "Máquina de palomitas",
+    "IGUI_ContainerTitle_hotdogMachine": "Máquina de perritos calientes",
+    "IGUI_ContainerTitle_papertowelDispenser": "Dispensador de papel de manos",
+    "IGUI_ContainerTitle_napkinDispenser": "Servilletero",
+    "IGUI_ContainerTitle_bulletinBoard": "Tablón de anuncios",
+    "IGUI_ContainerTitle_largeBulletinBoard": "Tablón de anuncios",
+    "IGUI_ContainerTitle_pegBoard": "Panel perforado",
+    "IGUI_ContainerTitle_poolCueStand": "Taquera de billar",
+    "IGUI_ContainerTitle_slurpNBurp": "Slurp N Burp"
 }

@@ -2932,5 +2932,6 @@
     "Tooltip_ImprovisedThermos": "Una botella de plástico forrada de aluminio y cinta americana. Como un termo, pero la mitad de bueno: 0,5 litros, mantiene una bebida caliente o fría unas 6 horas mientras lo llevas encima y, al beberla, hace la mitad de efecto.",
     "Tooltip_WN_Cord": "Se puede llevar al cuello.",
     "Tooltip_WN_NeedsCord": "Primero ponle un cordel (Sastrería: hilo o cordel y una aguja de coser).",
-    "Tooltip_APC_NeedBag": "Necesitas una bolsa o un saco donde meterlos (bolsa de basura, saco terrero, saco, bolsa de plástico...)."
+    "Tooltip_APC_NeedBag": "Necesitas una bolsa o un saco donde meterlos (bolsa de basura, saco terrero, saco, bolsa de plástico...).",
+    "Tooltip_FASodaJerkMagazine": "Una revista llena de recetas de bebidas gaseosas, incluidos siropes de refresco."
 }
