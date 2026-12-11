@@ -689,4 +689,25 @@ Events.OnGameStart.Add(function()
     Events.OnFillWorldObjectContextMenu.Add(function(player, context, objects, test)
         if not test then safeApply(context) end
     end)
+    -- Some options are only added when the menu is first drawn (the game's workstation options such as the coffee
+    -- machine, and mods that add theirs late): check every menu again whenever its number of options changes.
+    if ISContextMenu and ISContextMenu.prerender and not ISContextMenu.bcmiExtPatched then
+        ISContextMenu.bcmiExtPatched = true
+        local origPrerender = ISContextMenu.prerender
+        ISContextMenu.prerender = function(self, ...)
+            local r = origPrerender(self, ...)
+            if self.numOptions ~= self.bcmiExtSeen then
+                self.bcmiExtSeen = self.numOptions
+                safeApply(self)
+            end
+            return r
+        end
+        if ISContextMenu.clear then
+            local origClear = ISContextMenu.clear
+            ISContextMenu.clear = function(self, ...)
+                self.bcmiExtSeen = nil -- a reused menu is checked again even with the same number of options
+                return origClear(self, ...)
+            end
+        end
+    end
 end)

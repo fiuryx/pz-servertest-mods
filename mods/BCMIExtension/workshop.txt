@@ -36,6 +36,7 @@ description=[*]1.3: icons for Better Building Plus, RC Structure Framework, Plys
 description=[*]1.4: workstations (coffee machine, toaster, well, water dispenser, furnaces, kilns, looms, drying racks...) show their own icon on the option that opens them.
 description=[*]1.4.1: fixed "tried to call nil" errors when opening containers or right-clicking with other mods that pass their own objects to the menu (Viewpoint, Unified Carts, Railroader...).
 description=[*]1.4.2: the coffee machine gets its icon (its own icon has a typo in the game); icons for the Tidy Up Meister re-equip toggle.
+description=[*]1.4.3: icons also for options that the game or other mods add when the menu is shown (the coffee machine and other workstations, Tidy Up Meister).
 description=[/list]
 description=
 description=[b]Requires[/b] Better Context Menu Icons by SuperOl3g. All credit for the original icon set goes to its author.
