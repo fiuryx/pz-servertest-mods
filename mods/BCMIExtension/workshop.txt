@@ -35,6 +35,7 @@ description=[*]1.2: icons for Zombiecell Rechargeable Batteries (open/make packs
 description=[*]1.3: icons for Better Building Plus, RC Structure Framework, Plysken Solar Revolution and the Real Coolers car adapter.
 description=[*]1.4: workstations (coffee machine, toaster, well, water dispenser, furnaces, kilns, looms, drying racks...) show their own icon on the option that opens them.
 description=[*]1.4.1: fixed "tried to call nil" errors when opening containers or right-clicking with other mods that pass their own objects to the menu (Viewpoint, Unified Carts, Railroader...).
+description=[*]1.4.2: the coffee machine gets its icon (its own icon has a typo in the game).
 description=[/list]
 description=
 description=[b]Requires[/b] Better Context Menu Icons by SuperOl3g. All credit for the original icon set goes to its author.

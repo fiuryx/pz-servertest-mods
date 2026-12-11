@@ -627,6 +627,11 @@ end
 
 -- Workstations of the game (coffee machine, toaster, well, furnaces, kilns, looms...): the option that
 -- opens their window gets the icon the game gives that workstation in its own window.
+-- Workstations whose own icon is broken in the game (the coffee machine points to "Item_MugFulll", a typo)
+local STYLE_ICON_FIX = {
+    ES_Coffee_Machine = "Item_MugWhiteFull",
+}
+
 local function entityIcon(option)
     local obj = option.param1
     if type(obj) ~= "userdata" or not instanceof(obj, "GameEntity") then return nil end
@@ -637,9 +642,12 @@ local function entityIcon(option)
     local ui = obj:getComponent(ComponentType.UiConfig)
     if not ui or not ui.getEntityUiStyle then return nil end
     local style = ui:getEntityUiStyle()
-    if not style or not style.getIcon then return nil end
-    local t = style:getIcon()
-    if not t or not t.getName or t:getName() == "Item_Dice" then return nil end -- Item_Dice = no icon of its own
+    local t = style and style.getIcon and style:getIcon() or nil
+    if t and (not t.getName or t:getName() == "Item_Dice") then t = nil end -- Item_Dice = no icon of its own
+    if not t and ui.getEntityStyleName then
+        local fix = STYLE_ICON_FIX[ui:getEntityStyleName() or ""]
+        if fix then t = getTexture(fix) end
+    end
     return t
 end
 
