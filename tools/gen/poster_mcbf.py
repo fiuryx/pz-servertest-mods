@@ -1,6 +1,6 @@
 import sys; sys.path.insert(0,'/home/claude/pzrepo/tools/gen')
 from posterkit import *
-p=Poster(); d=p.d; p.title("MANAGE CONTAINERS","BETTER FILTERS",c2=YEL)
+p=Poster(); d=p.d; p.title("MANAGE CONTAINERS","PLUS",c2=YEL)
 p.panel([50,230,974,800])
 # left: containers within reach
 lx0,ly0,lx1,ly1=80,260,380,770

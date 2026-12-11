@@ -1,9 +1,12 @@
 version=1
 id=3846166847
-title=Manage Containers - Better Filters (B42)
-description=[h1]Manage Containers - Better Filters (B42)[/h1]
+title=Manage Containers - Plus (B42)
+description=[h1]Manage Containers - Plus (B42)[/h1]
 description=Extension for [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2650547917]Manage Containers[/url] that makes its window easier to use and fixes how it works with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3650035249]Extended Categories[/url].
-description=Formerly [i]Manage Containers - Wider Category List[/i]: everything it did is still here.
+description=Formerly [i]Manage Containers - Wider Category List[/i] and [i]Manage Containers - Better Filters[/i]: everything they did is still here.
+description=
+description=[h2]Best with Manage Containers - Range[/h2]
+description=Add [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850793631]Manage Containers - Range[/url] so "Put in assigned containers" uses every configured container within a radius (the character walks to each one), not only the ones next to you. With it, the containers column of this mod lists every container within that radius, so you can set up a whole room or warehouse from one window, and items are checked against the exact Extended Categories category.
 description=
 description=[h2]Wider category list[/h2]
 description=[list]
@@ -44,13 +47,13 @@ description=[*]The category filter shows translated names and has a new "Selecte
 description=[*]Right click on the items to include, exclude or unassign them, or to add their categories.
 description=[/list]
 description=
-description=Requires Manage Containers. Extended Categories is optional: without it you still get everything else. Works with [i]Manage Containers - Range[/i]. Client-side, multiplayer safe, safe to add to an existing save. English and Spanish.
+description=Requires Manage Containers. Extended Categories is optional: without it you still get everything else. Works with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850793631]Manage Containers - Range[/url] (recommended). Client-side, multiplayer safe, safe to add to an existing save. English and Spanish.
 description=
 description=[b]Changelog[/b]
 description=[list]
 description=[*]1: wider category list.
 description=[*]2: merged with Manage Containers - Better Filters (presets column with search, Extended Categories at any detail, missing categories, advanced view marks, mods combo with search). New name.
-description=[*]3: column with the containers within reach, copy / paste / apply to identical containers, category conflicts, loot window marks, blinking Save button, right click in the advanced view, presets "Load".
+description=[*]3: column with the containers within reach, copy / paste / apply to identical containers, category conflicts, loot window marks, blinking Save button, right click in the advanced view, presets "Load". New name: Manage Containers - Plus.
 description=[/list]
 tags=Build 42;Interface;Multiplayer
 visibility=public

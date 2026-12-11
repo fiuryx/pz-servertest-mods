@@ -30,7 +30,7 @@ Cada carpeta de `mods/` es una carpeta de subida al Workshop tal cual (`workshop
 | AnimalTransportVehicles | Animal Transport in Vehicles (B42) | AnimalTransportVehicles | [3845282147](https://steamcommunity.com/sharedfiles/filedetails/?id=3845282147) |
 | CarryVisibleBoxes | Carry Visible Boxes and Bags (B42) | CarryVisibleBoxes | [3845324410](https://steamcommunity.com/sharedfiles/filedetails/?id=3845324410) |
 | ServerItemNameFix | Server Item Name Fix (B42) | ServerItemNameFix | [3845657678](https://steamcommunity.com/sharedfiles/filedetails/?id=3845657678) |
-| ManageContainersWidthFix | Manage Containers - Better Filters (B42) | ManageContainersWidthFix | [3846166847](https://steamcommunity.com/sharedfiles/filedetails/?id=3846166847) |
+| ManageContainersWidthFix | Manage Containers - Plus (B42) | ManageContainersWidthFix | [3846166847](https://steamcommunity.com/sharedfiles/filedetails/?id=3846166847) |
 | ZombieCorpseLootFix | Zombie Corpse Loot Fix (B42) | ZombieCorpseLootFix | [3846328367](https://steamcommunity.com/sharedfiles/filedetails/?id=3846328367) |
 | AutoCookRange | AutoCook - Range & Extras (B42) (usa la página de Workshop del antiguo AutoCook & Manage Containers - Range) | AutoCookRange | [3846802651](https://steamcommunity.com/sharedfiles/filedetails/?id=3846802651) |
 | ManageContainersRange | Manage Containers - Range (B42) | ManageContainersRange | [3850793631](https://steamcommunity.com/sharedfiles/filedetails/?id=3850793631) |
