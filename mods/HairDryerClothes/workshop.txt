@@ -1,4 +1,5 @@
 version=1
+id=3854594395
 title=Hair Dryer & Straightener Clothes Drying (B42)
 description=[h1]Hair Dryer & Straightener Clothes Drying (B42)[/h1]
 description=Use a hair dryer or a hair straightener to dry wet clothes.

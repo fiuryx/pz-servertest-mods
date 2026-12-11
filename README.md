@@ -50,11 +50,11 @@ Cada carpeta de `mods/` es una carpeta de subida al Workshop tal cual (`workshop
 | MediaBinders | Media Binders - CD & VHS Storage (B42) | MediaBinders | [3853380752](https://steamcommunity.com/sharedfiles/filedetails/?id=3853380752) |
 | PrintMediaMapReveal | Print Media Map Reveal (B42 MP) | PrintMediaMapReveal | [3853441916](https://steamcommunity.com/sharedfiles/filedetails/?id=3853441916) |
 | InsulatedThermos | Insulated Thermos (B42) | InsulatedThermos | [3854116997](https://steamcommunity.com/sharedfiles/filedetails/?id=3854116997) |
-| HairDryerClothes | Hair Dryer & Straightener Clothes Drying (B42) | HairDryerClothes | pendiente |
-| WhistleNecklace | Whistle Necklace (B42) | WhistleNecklace | pendiente |
-| AnimalPenCleanup | Rake Feathers & Shovel Dung (B42) | AnimalPenCleanup | pendiente |
+| HairDryerClothes | Hair Dryer & Straightener Clothes Drying (B42) | HairDryerClothes | [3854594395](https://steamcommunity.com/sharedfiles/filedetails/?id=3854594395) |
+| WhistleNecklace | Whistle Necklace (B42) | WhistleNecklace | [3854594682](https://steamcommunity.com/sharedfiles/filedetails/?id=3854594682) |
+| AnimalPenCleanup | Rake Feathers & Shovel Dung (B42) | AnimalPenCleanup | [3854598206](https://steamcommunity.com/sharedfiles/filedetails/?id=3854598206) |
 | UnifiedCartsEquipFix | Unified Carts - Fixes (B42) | UnifiedCartsEquipFix | [3847049460](https://steamcommunity.com/sharedfiles/filedetails/?id=3847049460) |
-| CleanUIContainerOrderFix | CleanUI - Container Order Fix (B42) | CleanUIContainerOrderFix | pendiente |
+| CleanUIContainerOrderFix | CleanUI - Container Order Fix (B42) | CleanUIContainerOrderFix | [3854596070](https://steamcommunity.com/sharedfiles/filedetails/?id=3854596070) |
 
 KeyRingPlusReborn, LightSwitchBacklightFixed y BCMIExtension parten del código de sus autores originales; el crédito está en su `workshop.txt`.
 
