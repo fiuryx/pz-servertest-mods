@@ -2,6 +2,6 @@ name=Modern Status - Extra Needs (B42)
 id=ModernStatusExtraNeeds
 require=\ModernStatus
 loadModAfter=\ModernStatus;\Defecation
-description=Adds indicators to Modern Status for needs it does not show: need to defecate (Defecation) and nicotine withdrawal. Lets you change the size of the icons of all Modern Status indicators, and turns on Hide Vanilla Moodles the first time. Client side only.
+description=Adds indicators to Modern Status for what it does not show (need to defecate, nicotine and alcohol withdrawal, food sickness, zombie infection and fever, body heat, and the game's moodles), a default layout with a bars matrix and a moodles matrix, icon size options and a stronger text outline. Client side only.
 poster=poster.png
 versionMin=42.13

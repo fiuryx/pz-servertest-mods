@@ -1,4 +1,11 @@
 {
-    "IGUI_MSEN_Defecate": "Need to defecate",
-    "IGUI_MSEN_Nicotine": "Nicotine withdrawal"
+    "IGUI_MSEN_Defecate": "Defecate",
+    "IGUI_MSEN_Nicotine": "Nicotine withdr.",
+    "IGUI_MSEN_Alcohol": "Alcohol withdr.",
+    "IGUI_MSEN_FoodSickness": "Food sickness",
+    "IGUI_MSEN_ZombieInfection": "Zombie infection",
+    "IGUI_MSEN_ZombieFever": "Zombie fever",
+    "IGUI_MSEN_BodyHeat": "Body heat",
+    "IGUI_MSEN_MatrixBars": "Bars",
+    "IGUI_MSEN_MatrixMoodles": "Moodles"
 }

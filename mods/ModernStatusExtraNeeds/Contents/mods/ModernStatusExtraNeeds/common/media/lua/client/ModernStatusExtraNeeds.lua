@@ -1,7 +1,9 @@
 -- Modern Status - Extra Needs (B42)
 -- Adds indicators to Modern Status for needs that other mods keep on the player and Modern Status does not show:
 --   * Need to defecate (Defecation)
---   * Nicotine withdrawal (the game's own stat for smokers, which Modern Status does not show)
+--   * Nicotine withdrawal, food sickness, zombie infection, zombie fever and body heat (the game's own values,
+--     which Modern Status does not show), alcohol withdrawal (Evolving Traits World)
+--   * The game's moodles as indicators of their own (see MOODLES below)
 -- (Lifestyle: Hobbies bladder and hygiene are built into Modern Status; moodles made with a moodle framework,
 -- like Evolving Traits World's, are shown in Modern Status by "Moodle Framework - Modern Status".)
 -- Each indicator is only added when its mod is active. Only reads values; nothing is changed.
@@ -33,16 +35,113 @@ local function nicotine(player)
     return clamp01((tonumber(v) or 0) / 0.51)
 end
 
+local function stat(player, s, max)
+    local v = player:getStats():get(s)
+    return clamp01((tonumber(v) or 0) / max)
+end
+
+-- Evolving Traits World: alcohol withdrawal severity, 0 to 100
+local function alcohol(player)
+    local etw = player:getModData().EvolvingTraitsWorld
+    local sev = etw and etw.AlcoholicSystem and tonumber(etw.AlcoholicSystem.WithdrawalSeverity)
+    return clamp01((sev or 0) / 100)
+end
+
+-- body heat the character generates (metabolism): 0.5 is resting, more when working hard
+local function bodyHeat(player)
+    local t = player:getBodyDamage():getThermoregulator()
+    return t and clamp01(t:getHeatGenerationUI()) or 0
+end
+
 -- type, mod (nil = always), name key, colour, Modern Status icon name, own icon path (used when it exists), value
 local DEFS = {
     { type = "ISMSENDefecateStatusIndicator", mod = "Defecation", name = "IGUI_MSEN_Defecate",
-      color = { r = 0.55, g = 0.38, b = 0.2 }, icon = "Defecation", value = defecate,
-      -- Defecation Fixes with Moodle Framework already shows it as a moodle (a Modern Status indicator)
-      skip = function() return isActive("DefecationTextFix") and isActive("MoodleFramework") end },
+      color = { r = 0.55, g = 0.38, b = 0.2 }, icon = "Defecation", value = defecate },
     { type = "ISMSENNicotineStatusIndicator", name = "IGUI_MSEN_Nicotine",
       color = { r = 0.75, g = 0.6, b = 0.45 }, icon = "Mood_Stressed", path = "media/ui/MSEN_Nicotine.png", value = nicotine,
       autoHide = true },   -- only smokers have it: shown while there is withdrawal
+    { type = "ISMSENAlcoholStatusIndicator", mod = "EvolvingTraitsWorld", name = "IGUI_MSEN_Alcohol",
+      color = { r = 0.75, g = 0.5, b = 0.25 }, icon = "Mood_Drunk", path = "media/ui/Moodles/AlcoholismWithdrawalMoodle.png",
+      value = alcohol, autoHide = true },
+    { type = "ISMSENFoodSicknessStatusIndicator", name = "IGUI_MSEN_FoodSickness",
+      color = { r = 0.55, g = 0.75, b = 0.3 }, icon = "Mood_Nauseous",
+      value = function(p) return stat(p, CharacterStat.FOOD_SICKNESS, 100) end },
+    { type = "ISMSENZombieInfectionStatusIndicator", name = "IGUI_MSEN_ZombieInfection",
+      color = { r = 0.6, g = 0.15, b = 0.15 }, icon = "Status_Poison",
+      value = function(p) return stat(p, CharacterStat.ZOMBIE_INFECTION, 100) end },
+    { type = "ISMSENZombieFeverStatusIndicator", name = "IGUI_MSEN_ZombieFever",
+      color = { r = 0.85, g = 0.35, b = 0.2 }, icon = "Mood_Ill",
+      value = function(p) return stat(p, CharacterStat.ZOMBIE_FEVER, 100) end },
+    { type = "ISMSENBodyHeatStatusIndicator", name = "IGUI_MSEN_BodyHeat",
+      color = { r = 0.9, g = 0.6, b = 0.2 }, icon = "temperature_icon", value = bodyHeat },
 }
+
+-- The game's own moodles as Modern Status indicators ("MSENMoodle_<moodle>"), so they can sit in a matrix of
+-- their own (circles where the moodles used to be) while the bars show the values. Each fills by the moodle's
+-- level (1 to 4), green when good and red when bad, uses the game's moodle picture and shows the moodle's own
+-- title and description. By default it only shows from level 2 (auto-hide threshold 30 percent), when something has to be done.
+local MOODLES = {
+    { "Endurance", "Status_DifficultyBreathing" }, { "Tired", "Mood_Sleepy" }, { "Hungry", "Status_Hunger" },
+    { "Thirst", "Status_Thirst" }, { "Panic", "Mood_Panicked" }, { "Stress", "Mood_Stressed" },
+    { "Sick", "Mood_Nauseous" }, { "Bored", "Mood_Bored" }, { "Unhappy", "Mood_Sad" },
+    { "Bleeding", "Status_Bleeding" }, { "Wet", "Status_Wet" }, { "HasACold", "Mood_Ill" },
+    { "Angry", "Mood_Angry" }, { "Injured", "Status_InjuredMinor" }, { "Pain", "Mood_Pained" },
+    { "HeavyLoad", "Status_HeavyLoad" }, { "Drunk", "Mood_Drunk" }, { "Hyperthermia", "Status_TemperatureHot" },
+    { "Hypothermia", "Status_TemperatureLow" }, { "Windchill", "Status_Windchill" },
+    { "CantSprint", "Status_MovementRestricted" }, { "Uncomfortable", "Mood_Discomfort" },
+    { "NoxiousSmell", "Mood_NoxiousSmell" }, { "FoodEaten", "Status_Hunger" },
+}
+local GOOD = { { r = 0.55, g = 0.8, b = 0.45 }, { r = 0.45, g = 0.8, b = 0.35 }, { r = 0.35, g = 0.85, b = 0.3 }, { r = 0.25, g = 0.9, b = 0.25 } }
+local BAD = { { r = 0.9, g = 0.75, b = 0.3 }, { r = 0.9, g = 0.55, b = 0.25 }, { r = 0.9, g = 0.35, b = 0.2 }, { r = 0.9, g = 0.15, b = 0.15 } }
+
+local moodleTypes = {}
+local function moodleType(name)
+    if moodleTypes[name] == nil then
+        moodleTypes[name] = false
+        pcall(function()
+            local values = Registries.MOODLE_TYPE:values()
+            for i = 0, values:size() - 1 do
+                local t = values:get(i)
+                if t:getTranslationName() == name then moodleTypes[name] = t; break end
+            end
+        end)
+    end
+    return moodleTypes[name] or nil
+end
+
+local function moodleInfo(player, name)
+    local t = moodleType(name)
+    local m = t and player:getMoodles()
+    if not m then return 0, 0 end
+    return tonumber(m:getMoodleLevel(t)) or 0, tonumber(m:getGoodBadNeutral(t)) or 0
+end
+
+MSEN = MSEN or {}
+MSEN.moodleTypes = {}
+for _, e in ipairs(MOODLES) do
+    local name, icon = e[1], e[2]
+    local t = "MSENMoodle_" .. name
+    table.insert(MSEN.moodleTypes, t)
+    table.insert(DEFS, {
+        type = t, literalName = "Moodle: " .. getText("Moodles_" .. name .. "_lvl1"),
+        color = { r = 0.9, g = 0.55, b = 0.25 }, icon = icon, path = "media/ui/Moodles/128/" .. icon .. ".png",
+        autoHide = true, autoHideThreshold = 30,
+        value = function(p) local lvl = moodleInfo(p, name); return lvl / 4 end,
+        colorFn = function(p)
+            local lvl, gbn = moodleInfo(p, name)
+            if lvl == 0 then return nil end
+            local c = (gbn == 1 and GOOD or BAD)[math.min(4, lvl)]
+            return { r = c.r, g = c.g, b = c.b }
+        end,
+        rows = function(p)
+            local mt = moodleType(name)
+            local lvl = moodleInfo(p, name)
+            if not mt or lvl == 0 then return nil end
+            local m = p:getMoodles()
+            return m:getMoodleDisplayString(mt), m:getMoodleDescriptionString(mt)
+        end,
+    })
+end
 
 local active = {}
 for _, d in ipairs(DEFS) do
@@ -84,6 +183,12 @@ for _, d in ipairs(DEFS) do
                 if not settings or settings.showMoodleTitle ~= false then add(title, TITLE) end
                 if not settings or settings.showMoodleDescription ~= false then add(desc, DESC) end
                 return #rows > 0 and rows or nil
+            end
+        end
+        if d.colorFn then
+            function cls:getResolvedIndicatorColor(baseValue, visualValue)
+                local c = self.player and d.colorFn(self.player)
+                return c or MS_StatusIndicator.getResolvedIndicatorColor(self, baseValue, visualValue)
             end
         end
         function cls:getValue()
@@ -156,7 +261,7 @@ local function integrate()
     initialized = true
 
     for i, d in ipairs(active) do
-        MS_IndicatorSettingsPanel.IndicatorNames[d.type] = d.name
+        MS_IndicatorSettingsPanel.IndicatorNames[d.type] = d.literalName or d.name
         giveOwnSlot(d.type)
         d.slot = i - 1
     end
@@ -169,10 +274,11 @@ local function integrate()
             if indicatorType == d.type and config then
                 config.color = { r = d.color.r, g = d.color.g, b = d.color.b }
                 -- on the right side, next to the moodles (left of Moodle Framework - Modern Status' columns)
-                config.position = { x = getCore():getScreenWidth() - 70 - 5 * 60, y = 120 + (d.slot or 0) * 60 }
+                local k = d.slot or 0
+                config.position = { x = getCore():getScreenWidth() - 70 - (5 + math.floor(k / 14)) * 60, y = 120 + (k % 14) * 60 }
                 if d.autoHide then
                     config.autoHide = true
-                    config.autoHideThreshold = 0
+                    config.autoHideThreshold = d.autoHideThreshold or 0
                 end
             end
         end
@@ -196,9 +302,9 @@ local function integrate()
                 if d.autoHide and not config.msenAutoHideSet then
                     MSConfig.updateIndicatorConfig(playerIndex, d.type, "msenAutoHideSet", true)
                     MSConfig.updateIndicatorConfig(playerIndex, d.type, "autoHide", true)
-                    MSConfig.updateIndicatorConfig(playerIndex, d.type, "autoHideThreshold", 0)
+                    MSConfig.updateIndicatorConfig(playerIndex, d.type, "autoHideThreshold", d.autoHideThreshold or 0)
                     ind.autoHide = true
-                    ind.autoHideThreshold = 0
+                    ind.autoHideThreshold = d.autoHideThreshold or 0
                 end
             end
         end

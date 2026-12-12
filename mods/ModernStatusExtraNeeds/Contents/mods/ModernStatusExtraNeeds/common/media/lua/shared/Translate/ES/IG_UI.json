@@ -1,4 +1,11 @@
 {
-    "IGUI_MSEN_Defecate": "Ganas de defecar",
-    "IGUI_MSEN_Nicotine": "Abstinencia de nicotina"
+    "IGUI_MSEN_Defecate": "Defecar",
+    "IGUI_MSEN_Nicotine": "Abs. nicotina",
+    "IGUI_MSEN_Alcohol": "Abs. alcohol",
+    "IGUI_MSEN_FoodSickness": "Intox. alimentaria",
+    "IGUI_MSEN_ZombieInfection": "Infección zombi",
+    "IGUI_MSEN_ZombieFever": "Fiebre zombi",
+    "IGUI_MSEN_BodyHeat": "Calor corporal",
+    "IGUI_MSEN_MatrixBars": "Barras",
+    "IGUI_MSEN_MatrixMoodles": "Moodles"
 }
