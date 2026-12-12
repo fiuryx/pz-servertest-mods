@@ -56,7 +56,6 @@ Cada carpeta de `mods/` es una carpeta de subida al Workshop tal cual (`workshop
 | CleanUIContainerOrderFix | CleanUI - Container Order Fix (B42) | CleanUIContainerOrderFix | [3854596070](https://steamcommunity.com/sharedfiles/filedetails/?id=3854596070) |
 | ThimbleSewing | Thimble Sewing (B42) | ThimbleSewing | [3854615234](https://steamcommunity.com/sharedfiles/filedetails/?id=3854615234) |
 | ModernStatusExtraNeeds | Modern Status - Extra Needs (B42) | ModernStatusExtraNeeds | [3854891814](https://steamcommunity.com/sharedfiles/filedetails/?id=3854891814) |
-| ModernStatusIconSize | Modern Status - Icon Size (B42) | ModernStatusIconSize | pendiente |
 | MoodleFrameworkMS | Moodle Framework - Modern Status (B42) | MoodleFramework | [3855006622](https://steamcommunity.com/sharedfiles/filedetails/?id=3855006622) |
 
 KeyRingPlusReborn, LightSwitchBacklightFixed y BCMIExtension parten del código de sus autores originales; el crédito está en su `workshop.txt`.

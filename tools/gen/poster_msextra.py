@@ -15,5 +15,5 @@ def ring(cx,cy,frac,col,icon,label,new=False):
 ring(205,470,0.9,GREEN,'health_icon.png',"Health")
 ring(512,470,0.68,(150,100,50),'Defecation.png',"Defecate")
 ring(819,470,0.45,(190,150,110),'Mood_Stressed.png',"Nicotine",True)
-p.band("DEFECATION AND NICOTINE","Needs Modern Status does not show",color=GREEN)
+p.band("DEFECATION AND NICOTINE","Plus icon size for every indicator",color=GREEN)
 p.save('/home/claude/pzrepo/mods/ModernStatusExtraNeeds/Contents/mods/ModernStatusExtraNeeds/42/poster.png','/home/claude/pzrepo/mods/ModernStatusExtraNeeds/preview.png')

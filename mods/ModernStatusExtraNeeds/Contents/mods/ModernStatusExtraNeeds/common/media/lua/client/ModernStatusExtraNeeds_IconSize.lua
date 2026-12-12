@@ -1,10 +1,10 @@
--- Modern Status - Icon Size (B42)
+-- Modern Status - Extra Needs (B42) - icon size
 -- Modern Status draws the icon of a bar 1.4 times the bar's thickness and the icon of a circle as big as the
 -- circle, with no option to change it. This adds two sliders to the mod options (bars and circles, 50 to 200
 -- percent). The icon keeps its place: next to a bar it grows away from the bar, inside a circle from its centre.
 -- Only the drawing of the icon changes; nothing is saved in Modern Status' settings.
 
-local options = PZAPI.ModOptions:create("ModernStatusIconSize", getText("UI_MSIconSize_Title"))
+local options = PZAPI.ModOptions:create("ModernStatusExtraNeeds", getText("UI_MSIconSize_Title"))
 local barSize = options:addSlider("BarIconSize", getText("UI_MSIconSize_Bar"), 50, 200, 5, 100, getText("UI_MSIconSize_Bar_tooltip"))
 local circleSize = options:addSlider("CircleIconSize", getText("UI_MSIconSize_Circle"), 50, 200, 5, 100, getText("UI_MSIconSize_Circle_tooltip"))
 

@@ -1,7 +1,0 @@
-name=Modern Status - Icon Size (B42)
-id=ModernStatusIconSize
-require=\ModernStatus
-loadModAfter=\ModernStatus
-description=Lets you change the size of the icons of Modern Status indicators, separately for bars and circles, from the mod options. Client side only.
-poster=poster.png
-versionMin=42.13
