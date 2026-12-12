@@ -1,6 +1,6 @@
 {
-    "ContextMenu_APC_Feathers": "Rake up feathers (%1)",
-    "ContextMenu_APC_Dung": "Shovel up dung (%1)",
-    "ContextMenu_APC_Feathers_Zone": "Rake up feathers in the animal zone (%1)",
-    "ContextMenu_APC_Dung_Zone": "Shovel up dung in the animal zone (%1)"
+    "ContextMenu_APC_Feathers": "Rake up all the feathers (%1)",
+    "ContextMenu_APC_Dung": "Shovel up all the dung (%1)",
+    "ContextMenu_APC_Feathers_Zone": "Rake up all the feathers in the animal zone (%1)",
+    "ContextMenu_APC_Dung_Zone": "Shovel up all the dung in the animal zone (%1)"
 }

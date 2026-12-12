@@ -1,6 +1,6 @@
 {
-    "ContextMenu_APC_Feathers": "Rastrillar las plumas (%1)",
-    "ContextMenu_APC_Dung": "Recoger los excrementos con la pala (%1)",
-    "ContextMenu_APC_Feathers_Zone": "Rastrillar las plumas de la zona de animales (%1)",
-    "ContextMenu_APC_Dung_Zone": "Recoger los excrementos de la zona de animales (%1)"
+    "ContextMenu_APC_Feathers": "Rastrillar todas las plumas (%1)",
+    "ContextMenu_APC_Dung": "Recoger todo el estiércol (%1)",
+    "ContextMenu_APC_Feathers_Zone": "Rastrillar todas las plumas de la zona de animales (%1)",
+    "ContextMenu_APC_Dung_Zone": "Recoger todo el estiércol de la zona de animales (%1)"
 }

@@ -56,12 +56,28 @@ local function onClean(player, centre, kind)
     end
 end
 
+-- The base game groups tool actions in a submenu per tool ("Shovel", "Rake"), where "Pick up dung" goes square by
+-- square. Our "whole area" option goes in that same submenu, next to it; on the main menu only if there is none.
+local SUBMENU = { dung = "ContextMenu_Shovel", feathers = "ContextMenu_Rake" }
+
+local function toolSubMenu(context, kind)
+    local title = getText(SUBMENU[kind])
+    for _, o in ipairs(context.options or {}) do
+        if o and o.name == title and o.subOption then
+            local sub = context:getSubMenu(o.subOption)
+            if sub then return sub end
+        end
+    end
+    return nil
+end
+
 local function addOption(context, player, centre, kind, textKey)
     local tool = A.findTool(player, kind)
     if not tool then return end
     local list, inZone = A.areaTargets(centre, kind)
     local n = #list
     if n == 0 then return end
+    context = toolSubMenu(context, kind) or context
     local opt = context:addOption(getText(textKey .. (inZone and "_Zone" or ""), n), player, onClean, centre, kind)
     opt.iconTexture = tool:getTex()
     if not A.findBag(player) then
