@@ -82,18 +82,7 @@ local function makeClass(name)
     return cls
 end
 
--- Modern Status puts every indicator it doesn't know in the same default slot (past the bottom of a 1080p
--- screen), so each of ours gets its own slot after Modern Status' list, and one saved off-screen is moved back.
-local function giveOwnSlot(t)
-    local order = MS_IndicatorOrder and MS_IndicatorOrder.ORIGINAL_SORT_ORDER
-    if not order or order[t] then return end
-    local maxv = 0
-    for _, v in pairs(order) do
-        if type(v) == "number" and v < 10000 and v > maxv then maxv = v end
-    end
-    order[t] = maxv + 1
-end
-
+-- an indicator saved off-screen is moved back to its default place
 local function indicatorConfig(playerIndex, t)
     local config = MSConfig.getIndicatorConfig(playerIndex, t)
     local w, h
@@ -121,6 +110,14 @@ local function coveredByMS(name)
     return cls ~= nil and _G[cls] ~= nil
 end
 
+-- default places for our indicators: a block of 8 rows to the right of Modern Status' own grid
+local slots, slotCount = {}, 0
+local function slotPosition(t)
+    local k = slots[t]
+    if not k then return nil end
+    return 480 + math.floor(k / 8) * 60, 120 + (k % 8) * 60
+end
+
 local installed = false
 local function install()
     if installed then return end
@@ -132,7 +129,7 @@ local function install()
         if coveredByMS(name) then return end
         makeClass(name)
         MS_IndicatorSettingsPanel.IndicatorNames[typeOf(name)] = MF.getDisplayKey(name)
-        giveOwnSlot(typeOf(name))
+        if not slots[typeOf(name)] then slotCount = slotCount + 1; slots[typeOf(name)] = slotCount - 1 end
     end
     for _, name in ipairs(MF.createdOrder) do register(name) end
     local prev = MF.onMoodleCreated
@@ -156,6 +153,19 @@ local function install()
                 StatusWidget.indicators[playerIndex][t] = ind
             end
         end
+    end
+
+    -- a moodle only shows while it is active (like the game's moodles): hidden at 0 by default
+    local oldIndicatorDefault = MSConfig.getDefaultIndicatorConfig
+    MSConfig.getDefaultIndicatorConfig = function(indicatorType)
+        local config = oldIndicatorDefault(indicatorType)
+        if config and type(indicatorType) == "string" and indicatorType:sub(1, 3) == "MF_" then
+            config.autoHide = true
+            config.autoHideThreshold = 0
+            local x, y = slotPosition(indicatorType)
+            if x then config.position = { x = x, y = y } end
+        end
+        return config
     end
 
     local oldDefault = MSConfig.createDefaultConfig
