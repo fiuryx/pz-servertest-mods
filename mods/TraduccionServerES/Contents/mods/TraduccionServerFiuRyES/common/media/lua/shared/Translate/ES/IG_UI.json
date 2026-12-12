@@ -13661,11 +13661,6 @@
     "IGUI_VehicleNameTrailerHomeHartman": "Caravana Hartman",
     "IGUI_VehicleNameTrailerHomeExplorer": "Caravana Explorer",
     "IGUI_VehicleNameTrailerGenerator": "Remolque generador",
-    "IGUI_SS_BARTITLE_DEFECATION_NEED": "Defecar",
-    "IGUI_SS_BARTITLE_ALCOHOL_WITHDRAWAL": "Abs.Alcohol",
-    "IGUI_SS_BARTITLE_SLEEP_SCHEDULE": "Horario sueño",
-    "IGUI_SS_BARTITLE_HYGIENE_NEED": "Higiene",
-    "IGUI_SS_BARTITLE_BLADDER_NEED": "Orinar",
     "IGUI_QNW_DebugMenu_ModeSwitch_ReserveAmmo": "Munición de reserva ilimitada",
     "IGUI_CraftCategory_Tailoring": "Sastrería",
     "IGUI_HotbarAttachment_AZWebbingLeft": "Ranura de cinturón izquierdo",
@@ -15045,5 +15040,8 @@
     "IGUI_ContainerTitle_largeBulletinBoard": "Tablón de anuncios",
     "IGUI_ContainerTitle_pegBoard": "Panel perforado",
     "IGUI_ContainerTitle_poolCueStand": "Taquera de billar",
-    "IGUI_ContainerTitle_slurpNBurp": "Slurp N Burp"
+    "IGUI_ContainerTitle_slurpNBurp": "Slurp N Burp",
+    "IGUI_MSEN_Defecate": "Ganas de defecar",
+    "IGUI_MSEN_AlcoholWithdrawal": "Abstinencia de alcohol",
+    "IGUI_MSEN_SleepSchedule": "Horario de sueño"
 }

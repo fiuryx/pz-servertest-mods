@@ -21,7 +21,7 @@ Cada carpeta de `mods/` es una carpeta de subida al Workshop tal cual (`workshop
 | PlayersOnMapNetFix | Players On Map - Network Fix (B42) | PlayersOnMapNetFix | [3842678948](https://steamcommunity.com/sharedfiles/filedetails/?id=3842678948) |
 | ProxInvRememberForce | Proximity Inventory - Remember Force Selected (B42) | ProxInvRememberForce | [3842229919](https://steamcommunity.com/sharedfiles/filedetails/?id=3842229919) |
 | RepairWallMPFix | Repair Wall - MP Fix (B42) | RepairWallMPFix | [3842499049](https://steamcommunity.com/sharedfiles/filedetails/?id=3842499049) |
-| SimpleStatusExtraNeeds | Simple Status - Extra Needs (B42) | SimpleStatusExtraNeeds | [3843223837](https://steamcommunity.com/sharedfiles/filedetails/?id=3843223837) |
+| SimpleStatusExtraNeeds | Modern Status - Extra Needs (B42) (antes Simple Status - Extra Needs) | SimpleStatusExtraNeeds | [3843223837](https://steamcommunity.com/sharedfiles/filedetails/?id=3843223837) |
 | SortedModOptions | Sorted Mod Options (B42) | SortedModOptions | [3843168098](https://steamcommunity.com/sharedfiles/filedetails/?id=3843168098) |
 | TakeAnyAmountFix | Take Any Amount - Fix (B42) | TakeAnyAmountFix | [3842230284](https://steamcommunity.com/sharedfiles/filedetails/?id=3842230284) |
 | TraduccionServerES | Multiple Traduccion ES - B42 | TraduccionServerFiuRyES | [3834692364](https://steamcommunity.com/sharedfiles/filedetails/?id=3834692364) |
