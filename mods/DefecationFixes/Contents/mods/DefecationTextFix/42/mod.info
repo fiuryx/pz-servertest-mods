@@ -1,7 +1,7 @@
 name=Defecation Fixes (B42)
 id=DefecationTextFix
 require=\Defecation
-loadModAfter=\Defecation
-description=Fixes for the Defecation mod in Build 42.22: translates the toilet "Defecate" option, restores the "Clean the feces" option on water sources, takes the trousers off before defecating and back on after, fixes "Defecate" on toilets, toilets need toilet paper or a rag too (the rag stays clean) and stops the endless fatigue on servers without sleep.
+loadModAfter=\Defecation;\MoodleFramework
+description=Fixes for the Defecation mod in Build 42.22: translates the toilet "Defecate" option, restores the "Clean the feces" option on water sources, takes the trousers off before defecating and back on after, fixes "Defecate" on toilets, toilets need toilet paper or a rag too (the rag stays clean) and stops the endless fatigue on servers without sleep. With Moodle Framework, shows the need to defecate and diarrhoea as moodles instead of the status windows.
 poster=poster.png
 versionMin=42.0

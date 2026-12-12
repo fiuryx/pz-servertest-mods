@@ -1,0 +1,15 @@
+{
+    "Moodles_DefecationNeed_Bad_lvl1": "Ganas de ir al baño",
+    "Moodles_DefecationNeed_Bad_desc_lvl1": "Dentro de poco necesitarás un váter.",
+    "Moodles_DefecationNeed_Bad_lvl2": "Necesidad de defecar",
+    "Moodles_DefecationNeed_Bad_desc_lvl2": "Ya puedes defecar: en un váter o fuera, con papel higiénico o algo para limpiarte. Causa estrés.",
+    "Moodles_DefecationNeed_Bad_lvl3": "Necesidad urgente de defecar",
+    "Moodles_DefecationNeed_Bad_desc_lvl3": "Si entras en pánico, puedes hacértelo encima. Causa estrés.",
+    "Moodles_DefecationNeed_Bad_lvl4": "A punto de hacértelo encima",
+    "Moodles_DefecationNeed_Bad_desc_lvl4": "Puedes hacértelo encima en cualquier momento. ¡Busca un váter ya!",
+    "Moodles_DefecationNeed_Percent": "Necesidad: %1 %%",
+    "Moodles_DefecationDiarrhea_Bad_lvl1": "Diarrea (controlada)",
+    "Moodles_DefecationDiarrhea_Bad_desc_lvl1": "Las pastillas antidiarreicas hacen efecto: la necesidad aumenta con normalidad. <LINE>Efecto restante: %1 h %2 min",
+    "Moodles_DefecationDiarrhea_Bad_lvl2": "Diarrea",
+    "Moodles_DefecationDiarrhea_Bad_desc_lvl2": "Intoxicación alimentaria: la necesidad de defecar aumenta hasta 4 veces más rápido y te lo haces encima antes. Las pastillas antidiarreicas la detienen."
+}

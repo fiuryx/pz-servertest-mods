@@ -29,12 +29,14 @@ end
 -- type, mod, name key, colour, Modern Status icon name, own icon path (used when it exists), value
 local DEFS = {
     { type = "ISMSENDefecateStatusIndicator", mod = "Defecation", name = "IGUI_MSEN_Defecate",
-      color = { r = 0.55, g = 0.38, b = 0.2 }, icon = "Defecation", value = defecate },
+      color = { r = 0.55, g = 0.38, b = 0.2 }, icon = "Defecation", value = defecate,
+      -- Defecation Fixes with Moodle Framework already shows it as a moodle (a Modern Status indicator)
+      skip = function() return isActive("DefecationTextFix") and isActive("MoodleFramework") end },
 }
 
 local active = {}
 for _, d in ipairs(DEFS) do
-    if isActive(d.mod) then
+    if isActive(d.mod) and not (d.skip and d.skip()) then
         local cls = MS_StatusIndicator:derive(d.type)
         function cls:new(x, y, width, height, player)
             local o = MS_StatusIndicator.new(self, x, y, width, height, player)
