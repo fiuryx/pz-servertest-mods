@@ -7,6 +7,7 @@ description=[list]
 description=[*][b]With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3451167732]Modern Status[/url][/b]: each moodle is a Modern Status indicator. It fills by level (1 to 4), green when good and red when bad, uses the moodle's picture and shows its title and description in the tooltip. Style, size, position, auto hide... from Modern Status' settings like any other indicator.
 description=[*][b]Without Modern Status[/b]: normal moodles in the usual column, under the game's ones, with their tooltip.
 description=[/list]
+description=The game's own moodles are not touched (like Moodle Framework). To hide them and keep only Modern Status, use Modern Status' [i]Hide Vanilla Moodles[/i] (global settings, or a key in its mod options); it also hides Moodles in Lua.
 description=
 description=[h2]Replaces Moodle Framework[/h2]
 description=It uses the same mod ID ([i]MoodleFramework[/i]) so the mods that require Moodle Framework accept it. Use one or the other, not both: unsubscribe from the original if you use this one.
