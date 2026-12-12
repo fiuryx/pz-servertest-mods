@@ -1,0 +1,7 @@
+name=Modern Status - Extra Needs (B42)
+id=ModernStatusExtraNeeds
+require=\ModernStatus
+loadModAfter=\ModernStatus;\Defecation;\EvolvingTraitsWorld
+description=Adds indicators to Modern Status for needs from other mods: need to defecate (Defecation), alcohol withdrawal and sleep schedule (Evolving Traits World). Each one only appears if its mod is active. Client side only.
+poster=poster.png
+versionMin=42.13

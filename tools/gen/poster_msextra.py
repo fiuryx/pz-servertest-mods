@@ -18,4 +18,4 @@ ring(819,345,0.25,ORANGE if 'ORANGE' in globals() else (230,150,40),'Mood_Drunk.
 ring(358,610,0.8,(80,150,230),'Status_Thirst.png',"Thirst")
 ring(666,610,0.55,(130,130,230),'Mood_Sleepy.png',"Sleep sched.",True)
 p.band("DEFECATION · ETW","Defecate, alcohol withdrawal, sleep schedule",color=GREEN)
-p.save('/home/claude/pzrepo/mods/SimpleStatusExtraNeeds/Contents/mods/SimpleStatusExtraNeeds/42/poster.png','/home/claude/pzrepo/mods/SimpleStatusExtraNeeds/preview.png')
+p.save('/home/claude/pzrepo/mods/ModernStatusExtraNeeds/Contents/mods/ModernStatusExtraNeeds/42/poster.png','/home/claude/pzrepo/mods/ModernStatusExtraNeeds/preview.png')

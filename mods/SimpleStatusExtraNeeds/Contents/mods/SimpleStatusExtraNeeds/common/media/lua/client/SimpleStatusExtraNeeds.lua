@@ -1,13 +1,18 @@
--- Modern Status - Extra Needs (B42)
--- Adds indicators to Modern Status for needs that other mods keep on the player and Modern Status does not show:
+-- Simple Status - Extra Needs (B42)
+-- Adds bars to Simple Status through its public API (SimpleStatus:addStat):
 --   * Need to defecate   (Defecation)
 --   * Alcohol withdrawal (Evolving Traits World)
---   * Sleep schedule     (Evolving Traits World)
--- (Lifestyle: Hobbies bladder and hygiene are already built into Modern Status.)
--- Each indicator is only added when its mod is active. Only reads values; nothing is changed.
--- Same way Modern Status adds its own integrations (MS/Patch/*Support.lua).
+--   * Sleep schedule     (Evolving Traits World, hidden by default)
+--   * Hygiene need       (Lifestyle: Hobbies)
+--   * Bladder need       (Lifestyle: Hobbies)
+-- Each bar is only added when its mod is active.
+-- Both only read values those mods already keep on the player; nothing is changed.
 
-require "MS/MS_StatusIndicator"
+require "SimpleStatus"
+
+local okUtils, utils = pcall(require, "ss.utils")
+local color = okUtils and utils and utils.color or nil
+local getPColor = okUtils and utils and utils.fn and utils.fn.getPColor or nil
 
 local function clamp01(x) return math.max(0, math.min(1, x)) end
 
@@ -19,145 +24,199 @@ local function isActive(id)
     return ok and res == true
 end
 
--- Defecation stores the need in player modData "Defecate", from 0 up to 0.6
--- (0.4 = can use the toilet, about 0.57 = may soil yourself).
-local function defecate(player)
-    local v = player:getModData()["Defecate"]
-    if type(v) ~= "number" then return 0 end
-    return clamp01(v / 0.6)
+-- green -> yellow -> orange -> red as the bar fills (same scale Simple Status uses)
+local function needColor(p)
+    if not color or not getPColor then return nil end
+    if p < 0.25 then return color.green
+    elseif p < 0.5 then return getPColor(color.green, color.yellow, (p - 0.25) * 4)
+    elseif p < 0.75 then return getPColor(color.yellow, color.orange, (p - 0.5) * 4)
+    else return getPColor(color.orange, color.red, (p - 0.75) * 4) end
 end
 
--- Evolving Traits World: Alcoholic withdrawal severity (0-100) in modData EvolvingTraitsWorld.AlcoholicSystem.
--- Follows ETW's moodle: 0 while not an alcoholic or drunk enough to reset the withdrawal.
-local function alcoholicStage(player)
-    local ok, st = pcall(function()
-        local t = ETW_Registry and ETW_Registry.traits
-        if not t then return 0 end
-        if player:hasTrait(t.ALCOHOLIC_SEVERE) then return 3 end
-        if player:hasTrait(t.ALCOHOLIC_MODERATE) then return 2 end
-        if player:hasTrait(t.ALCOHOLIC_MILD) then return 1 end
-        return 0
-    end)
-    return ok and st or 0
+local function makeStat(percentFn)
+    local stat = { type = "custom", shown = false }  -- hidden by default; enable from the Simple Status menu
+    -- ruler: marks at 25/50/75 (where the colour changes) and, above all, makes Simple
+    -- Status draw the separator line above the bar like it does for its own needs
+    stat.ruler = { 25, 50, 75 }
+    stat.valueFn = function(player) return percentFn(player) end
+    stat.percentFn = function(player) return percentFn(player) end
+    stat.textFn = function(player) return tostring(math.floor(percentFn(player) * 100 + 0.5)) .. " / 100" end
+    stat.colorFn = function(player) return needColor(percentFn(player)) end
+    return stat
 end
 
-local function withdrawal(player)
-    local stage = alcoholicStage(player)
-    if stage <= 0 then return 0 end
-    local md = player:getModData()
-    local etw = md and md.EvolvingTraitsWorld
-    local sys = etw and etw.AlcoholicSystem
-    local sev = sys and tonumber(sys.WithdrawalSeverity) or 0
-    if sev <= 0 then return 0 end
-    local sb = SandboxVars and SandboxVars.EvolvingTraitsWorld or {}
-    local positive = (tonumber(sb.AlcoholicPositiveEffectBaseIntoxicationPercent) or 20)
-        + (tonumber(sb.AlcoholicPositiveEffectIntoxicationPercentPerStage) or 10) * stage
-    local reset = positive * (tonumber(sb.AlcoholicWithdrawalResetThresholdPercent) or 50) / 100
-    local okI, intox = pcall(function() return player:getStats():get(CharacterStat.INTOXICATION) end)
-    if okI and intox and intox >= reset then return 0 end
-    return clamp01(sev / 100)
+local function register()
+    if not SimpleStatus or type(SimpleStatus.addStat) ~= "function" then return end
+
+    -- Defecation stores the need in player modData "Defecate", from 0 up to 0.6
+    -- (0.4 = can use the toilet, about 0.57 = may soil yourself).
+    if isActive("Defecation") then
+        local stat = makeStat(function(player)
+            local v = player:getModData()["Defecate"]
+            if type(v) ~= "number" then return 0 end
+            return clamp01(v / 0.6)
+        end)
+        stat.icon = "media/ui/ss-Excrementum_Feces.png"
+        SimpleStatus:addStat("defecation_need", stat)
+    end
+
+    -- Evolving Traits World keeps the Alcoholic withdrawal severity (0-100) in
+    -- player modData EvolvingTraitsWorld.AlcoholicSystem, synced by the server.
+    -- The bar follows ETW's own moodle: 0 while you are not an alcoholic or have
+    -- drunk enough to reset the withdrawal, and its colour changes at the moodle
+    -- levels (mild above 0, moderate from 67, severe at 100), not at 25/50/75.
+    if isActive("EvolvingTraitsWorld") then
+        local function alcoholicStage(player)
+            local ok, st = pcall(function()
+                local t = ETW_Registry and ETW_Registry.traits
+                if not t then return 0 end
+                if player:hasTrait(t.ALCOHOLIC_SEVERE) then return 3 end
+                if player:hasTrait(t.ALCOHOLIC_MODERATE) then return 2 end
+                if player:hasTrait(t.ALCOHOLIC_MILD) then return 1 end
+                return 0
+            end)
+            return ok and st or 0
+        end
+        local function withdrawal(player)
+            local stage = alcoholicStage(player)
+            if stage <= 0 then return 0 end
+            local md = player:getModData()
+            local etw = md and md.EvolvingTraitsWorld
+            local sys = etw and etw.AlcoholicSystem
+            local sev = sys and tonumber(sys.WithdrawalSeverity) or 0
+            if sev <= 0 then return 0 end
+            -- drunk enough: ETW shows its positive moodle instead of the withdrawal one
+            local sb = SandboxVars and SandboxVars.EvolvingTraitsWorld or {}
+            local positive = (tonumber(sb.AlcoholicPositiveEffectBaseIntoxicationPercent) or 20)
+                + (tonumber(sb.AlcoholicPositiveEffectIntoxicationPercentPerStage) or 10) * stage
+            local reset = positive * (tonumber(sb.AlcoholicWithdrawalResetThresholdPercent) or 50) / 100
+            local okI, intox = pcall(function() return player:getStats():get(CharacterStat.INTOXICATION) end)
+            if okI and intox and intox >= reset then return 0 end
+            return clamp01(sev / 100)
+        end
+        local stat = makeStat(withdrawal)
+        stat.ruler = { 33, 67 }
+        stat.colorFn = function(player)
+            if not color then return nil end
+            local p = withdrawal(player)
+            if p <= 0 then return color.green
+            elseif p < 0.67 then return color.yellow
+            elseif p < 1 then return color.orange
+            else return color.red end
+        end
+        stat.icon = "media/ui/Moodles/AlcoholismWithdrawalMoodle.png"
+        SimpleStatus:addStat("alcohol_withdrawal", stat)
+    end
+
+    if isActive("EvolvingTraitsWorld") then
+        -- ETW sleep health moodle: value 12 - hours away from the preferred
+        -- bedtime (0..12). The bar shows how far off schedule you are.
+        local stat = makeStat(function(player)
+            local md = player:getModData()
+            local moodles = md and md.Moodles
+            local m = moodles and moodles.SleepHealthMoodle
+            local v = m and tonumber(m.Value)
+            if not v then return 0 end
+            return clamp01((12 - v) / 12)
+        end)
+        stat.icon = "media/ui/Moodles/SleepHealthMoodle.png"
+        SimpleStatus:addStat("sleep_schedule", stat)
+    end
+
+    -- Lifestyle: Hobbies keeps its needs (0-100) directly in player modData.
+    if isActive("LifestyleHobbies") then
+        local hyg = makeStat(function(player)
+            local v = player:getModData().hygieneNeed
+            if type(v) ~= "number" then return 0 end
+            return clamp01(v / 100)
+        end)
+        hyg.icon = "media/ui/moodles/HygieneBad.png"
+        SimpleStatus:addStat("hygiene_need", hyg)
+
+        local bl = makeStat(function(player)
+            local v = player:getModData().bathroomNeed
+            if type(v) ~= "number" then return 0 end
+            return clamp01(v / 100)
+        end)
+        bl.icon = "media/ui/moodles/BladderNeed.png"
+        SimpleStatus:addStat("bladder_need", bl)
+    end
 end
 
--- ETW sleep health moodle: value 12 - hours away from the preferred bedtime (0..12).
-local function sleepSchedule(player)
-    local md = player:getModData()
-    local moodles = md and md.Moodles
-    local m = moodles and moodles.SleepHealthMoodle
-    local v = m and tonumber(m.Value)
-    if not v then return 0 end
-    return clamp01((12 - v) / 12)
+local ok, err = pcall(register)
+if not ok then print("[SimpleStatusExtraNeeds] " .. tostring(err)) end
+
+-- Simple Status only draws the separator line above a bar when that stat has a
+-- "ruler". Some bars (weight, carry capacity, dirtiness and bars added by other
+-- mods) have none, so the list looked uneven. Give those an empty ruler: the line
+-- is drawn and no marks are added. Temperature bars are drawn differently and are
+-- left alone.
+local function addSeparators()
+    local okStats, stats = pcall(require, "ss.stats")
+    if not okStats or type(stats) ~= "table" or type(stats._values) ~= "table" then return end
+    for _, name in ipairs(stats._values) do
+        local st = stats[name]
+        -- not for "simple" bars: Simple Status uses their ruler to pick the colour
+        local t = type(st) == "table" and tostring(st.type or "") or ""
+        if t ~= "" and st.ruler == nil and t ~= "temp" and t:sub(1, 6) ~= "simple" then
+            st.ruler = {}
+        end
+    end
 end
 
--- type, mod, name key, colour, Modern Status icon name, own icon path (used when it exists), value
-local DEFS = {
-    { type = "ISMSENDefecateStatusIndicator", mod = "Defecation", name = "IGUI_MSEN_Defecate",
-      color = { r = 0.55, g = 0.38, b = 0.2 }, icon = "Defecation", value = defecate },
-    { type = "ISMSENAlcoholWithdrawalStatusIndicator", mod = "EvolvingTraitsWorld", name = "IGUI_MSEN_AlcoholWithdrawal",
-      color = { r = 0.8, g = 0.5, b = 0.2 }, icon = "Mood_Drunk",
-      path = "media/ui/Moodles/AlcoholismWithdrawalMoodle.png", value = withdrawal },
-    { type = "ISMSENSleepScheduleStatusIndicator", mod = "EvolvingTraitsWorld", name = "IGUI_MSEN_SleepSchedule",
-      color = { r = 0.5, g = 0.5, b = 0.9 }, icon = "Mood_Sleepy",
-      path = "media/ui/Moodles/SleepHealthMoodle.png", value = sleepSchedule },
+-- Simple Status shows the bars in the order they were added (its own, then each
+-- mod's). Put them in groups so related bars sit together. Bars not listed here
+-- (from other mods) keep their order at the end. The list is changed in place,
+-- because Simple Status keeps a reference to it.
+local ORDER = {
+    -- body
+    "health", "endurance", "fatigue", "rest", "pain", "fitness",
+    -- needs
+    "hunger", "thirst", "defecation_need", "bladder_need", "hygiene_need", "sleep_schedule",
+    -- mood
+    "happy", "unhappy", "morale", "stress", "panic", "anger", "boredom", "idleness", "discomfort", "sanity",
+    -- illness and addictions
+    "sickness", "food_sickness", "poison", "intoxication", "zombie_infection", "zombie_fever",
+    "nicotine_withdrawal", "alcohol_withdrawal",
+    -- temperature and state of the body
+    "bodytemp", "bodyheatgen", "wetness", "dirtiness", "cleanliness",
+    -- weight and nutrition
+    "weight", "weight_capacity", "calories", "proteins", "carbohydrates", "lipids",
 }
 
-local active = {}
-for _, d in ipairs(DEFS) do
-    if isActive(d.mod) then
-        local cls = MS_StatusIndicator:derive(d.type)
-        function cls:new(x, y, width, height, player)
-            local o = MS_StatusIndicator.new(self, x, y, width, height, player)
-            o.baseIconName = d.icon
-            o.__type = d.type
-            o.indicatorColor = { r = d.color.r, g = d.color.g, b = d.color.b }
-            return o
+local function sortBars()
+    local okStats, stats = pcall(require, "ss.stats")
+    if not okStats or type(stats) ~= "table" or type(stats._values) ~= "table" then return end
+    local values = stats._values
+    local present, rest, sorted = {}, {}, {}
+    for _, name in ipairs(values) do present[name] = true end
+    local used = {}
+    for _, name in ipairs(ORDER) do
+        if present[name] and not used[name] then
+            table.insert(sorted, name); used[name] = true
         end
-        function cls:updateIconPath()
-            if d.path and not self.useMonoIcon then
-                local tex = getTexture(d.path)
-                if tex then
-                    self.iconPath = d.path
-                    self.iconTexture = tex
-                    return
-                end
-            end
-            MS_StatusIndicator.updateIconPath(self)
-        end
-        function cls:getValue()
-            if not self.player or self.player:isDead() then return 0 end
-            local ok, v = pcall(d.value, self.player)
-            return ok and v or 0
-        end
-        _G[d.type] = cls
-        d.class = cls
-        table.insert(active, d)
     end
+    for _, name in ipairs(values) do
+        if not used[name] then table.insert(rest, name); used[name] = true end
+    end
+    for _, name in ipairs(rest) do table.insert(sorted, name) end
+    for i = #values, 1, -1 do values[i] = nil end
+    for i, name in ipairs(sorted) do values[i] = name end
 end
 
-local initialized = false
-local function integrate()
-    if initialized or #active == 0 then return end
-    if not (StatusWidget and MSConfig and MS_IndicatorSettingsPanel) then return end
-    initialized = true
-
-    for _, d in ipairs(active) do
-        MS_IndicatorSettingsPanel.IndicatorNames[d.type] = d.name
-    end
-
-    local oldCreateUI = StatusWidget.createUI
-    StatusWidget.createUI = function(playerIndex, player)
-        oldCreateUI(playerIndex, player)
-        StatusWidget.indicators[playerIndex] = StatusWidget.indicators[playerIndex] or {}
-        for _, d in ipairs(active) do
-            if not StatusWidget.indicators[playerIndex][d.type] then
-                local config = MSConfig.getIndicatorConfig(playerIndex, d.type)
-                local w, h
-                if config.style == "bar" then
-                    w, h = config.barSize.width, config.barSize.height
-                else
-                    w, h = config.circularSize, config.circularSize
-                end
-                local ind = d.class:new(config.position.x, config.position.y, w, h, player)
-                ind:initialise()
-                ind:addToUIManager()
-                StatusWidget.indicators[playerIndex][d.type] = ind
-            end
-        end
-    end
-
-    local oldDefault = MSConfig.createDefaultConfig
-    MSConfig.createDefaultConfig = function(playerNum)
-        local config = oldDefault(playerNum)
-        for _, d in ipairs(active) do
-            if config and config.indicators and not config.indicators[d.type] then
-                config.indicators[d.type] = MSConfig.getDefaultIndicatorConfig(d.type)
-                config.indicators[d.type].color = { r = d.color.r, g = d.color.g, b = d.color.b }
-            end
-        end
-        return config
-    end
+local function tidy()
+    pcall(addSeparators)
+    pcall(sortBars)
 end
 
-Events.OnGameBoot.Add(function()
-    local ok, err = pcall(integrate)
-    if not ok then print("[ModernStatusExtraNeeds] " .. tostring(err)) end
-end)
+tidy()
+Events.OnGameStart.Add(tidy)
+-- once more a little later, for bars that other mods add when the game starts
+local waitTicks = 0
+local function lateSeparators()
+    waitTicks = waitTicks + 1
+    if waitTicks < 120 then return end
+    Events.OnTick.Remove(lateSeparators)
+    tidy()
+end
+Events.OnTick.Add(lateSeparators)
