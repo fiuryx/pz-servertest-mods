@@ -1,5 +1,5 @@
--- Server side of "cook in the oven/microwave": turns the appliance on with its timer set so that it turns off by
--- itself when the dish is cooked and before it can burn (vanilla timer, same as setting it by hand).
+-- Server side of "cook in the oven/microwave": turns the appliance on with its timer set to the minutes the dish
+-- needs at that temperature, turns it off as soon as the dish is cooked, and keeps the player's kitchen timer in step.
 if isClient() then return end
 
 local function findStove(x, y, z)
@@ -13,39 +13,49 @@ local function findStove(x, y, z)
     return nil
 end
 
--- Minutes for the timer. The dish only cooks once the appliance is hot, so the timer goes halfway between
--- "cooked" and "burnt": the heating time and the heat left after switching off both fit in that margin.
-local function timerMinutes(food, micro)
-    local done = food:getCookingTime() or 0
-    local toCook = math.max(1, (food:getMinutesToCook() or 0) - done)
-    local toBurn = (food:getMinutesToBurn() or 0) - done
-    local minutes
-    if toBurn > toCook + 2 then
-        minutes = toCook + (toBurn - toCook) / 2
-    else
-        minutes = toCook * 1.5 + 10
-    end
-    minutes = math.ceil(minutes)
-    return math.max(1, math.min(minutes, micro and 60 or 120))
+-- How the game cooks: the appliance heats up to its temperature (an oven at 200 C reaches it in a few minutes, a
+-- microwave at once); the dish warms up towards it and, once hot enough, cooks at heat / 1.5 minutes per minute.
+-- Appliance temperature T (C) gives heat (T + 100) / 100, at most 3: 200 C cooks twice as fast as written in
+-- the recipe, 100 C (microwave) 1.33 times. Below about 60 C nothing cooks.
+local WARMUP = { oven = 6, micro = 2 }
+
+local function cookRate(stove)
+    local t = stove:getMaxTemperature()
+    if not t or t <= 0 then t = stove:isMicrowave() and 100 or 200 end
+    return math.min(3, (t + 100) / 100) / 1.5
 end
 
--- Dishes being cooked, by appliance: the timer above is only the longest wait. The dish usually cooks sooner (the
--- appliance gets hot quickly), so every minute we check it and turn the appliance off as soon as it is cooked; the
--- player's kitchen timer rings then too.
+-- minutes until the dish is cooked, with the temperature it is set to
+local function minutesLeft(food, stove)
+    local left = math.max(0, (food:getMinutesToCook() or 0) - (food:getCookingTime() or 0))
+    local rate = cookRate(stove)
+    if rate <= 1.6 / 1.5 then rate = 1 end
+    local heat = food.getHeat and food:getHeat() or 1
+    local warm = 0
+    if heat < 1.6 then warm = stove:isMicrowave() and WARMUP.micro or WARMUP.oven end
+    local minutes = math.ceil(warm + left / rate) + 1
+    return math.max(1, math.min(minutes, stove:isMicrowave() and 60 or 180))
+end
+
+-- Dishes being cooked, by appliance. Every minute: as soon as the dish is cooked the appliance turns off and the
+-- player's kitchen timer rings; if the timer is about to run out and it is not cooked yet, both get the minutes
+-- still needed, so the appliance and the kitchen timer always show the same time.
 local cooking = {}
 
 local function keyOf(x, y, z) return x .. "," .. y .. "," .. z end
 
-local function notifyDone(player, key, micro)
+local function tell(player, command, args)
     if not player then return end
     if isServer() then
-        pcall(sendServerCommand, player, "AutoCookRange", "cookDone", { key = key, micro = micro })
-    elseif AutoCookRange and AutoCookRange.cookDone then
-        AutoCookRange.cookDone(key)
+        pcall(sendServerCommand, player, "AutoCookRange", command, args)
+    elseif AutoCookRange then
+        if command == "cookDone" and AutoCookRange.cookDone then AutoCookRange.cookDone(args.key) end
+        if command == "cookTimer" and AutoCookRange.setTimer then AutoCookRange.setTimer(args.key, args.minutes) end
     end
 end
 
 local function checkCooking()
+    local now = getGameTime():getWorldAgeHours()
     for key, e in pairs(cooking) do
         local stove = findStove(e.x, e.y, e.z)
         local c = stove and stove:getContainer()
@@ -55,7 +65,12 @@ local function checkCooking()
         elseif food:isCooked() or food:isBurnt() then
             stove:setActivated(false)
             cooking[key] = nil
-            notifyDone(e.player, key, e.micro)
+            tell(e.player, "cookDone", { key = key })
+        elseif now >= e.endAge - 1.5 / 60 then
+            local minutes = minutesLeft(food, stove)
+            stove:setTimer(minutes * 60)
+            e.endAge = now + minutes / 60
+            tell(e.player, "cookTimer", { key = key, minutes = minutes })
         end
     end
 end
@@ -73,12 +88,13 @@ local function startCook(player, args)
     local food = c:getItemById(args.id)
     if not food or not instanceof(food, "Food") or food:isCooked() or food:isBurnt() then return end
     local micro = stove:isMicrowave()
-    local minutes = timerMinutes(food, micro)
-    stove:setTimer(minutes * 60)
     stove:setMaxTemperature(micro and 100 or 200)
+    local minutes = minutesLeft(food, stove)
+    stove:setTimer(minutes * 60)
     stove:Toggle()
     local key = keyOf(args.x, args.y, args.z)
-    cooking[key] = { x = args.x, y = args.y, z = args.z, id = args.id, player = player, micro = micro }
+    cooking[key] = { x = args.x, y = args.y, z = args.z, id = args.id, player = player, micro = micro,
+        endAge = getGameTime():getWorldAgeHours() + minutes / 60 }
     -- the player's kitchen timer counts down the same minutes (ACR_Cook.lua)
     if isServer() then
         sendServerCommand(player, "AutoCookRange", "cookStarted", { minutes = minutes, micro = micro, key = key })

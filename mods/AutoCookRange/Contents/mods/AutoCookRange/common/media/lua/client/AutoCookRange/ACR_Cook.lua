@@ -154,6 +154,17 @@ function R.updateTimers()
 end
 Events.EveryOneMinute.Add(R.updateTimers)
 
+-- the server gave the appliance more minutes (the dish was not cooked yet): the kitchen timer shows the same
+function R.setTimer(key, minutes)
+    minutes = tonumber(minutes)
+    if not key or not minutes then return end
+    local now = getGameTime():getWorldAgeHours()
+    for _, data in pairs(R.timers) do
+        if data.key == key then data.endAge = now + minutes / 60 end
+    end
+    R.updateTimers()
+end
+
 -- the dish is cooked and the appliance turned itself off: the kitchen timer timing it rings now
 function R.cookDone(key)
     if not key then return end
@@ -170,6 +181,8 @@ Events.OnServerCommand.Add(function(module, command, args)
         R.startTimer(getPlayer(), tonumber(args.minutes), args.micro, args.key)
     elseif command == "cookDone" then
         R.cookDone(args.key)
+    elseif command == "cookTimer" then
+        R.setTimer(args.key, args.minutes)
     end
 end)
 
