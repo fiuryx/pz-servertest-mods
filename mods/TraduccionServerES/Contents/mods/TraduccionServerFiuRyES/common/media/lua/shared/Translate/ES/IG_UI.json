@@ -15042,6 +15042,6 @@
     "IGUI_ContainerTitle_poolCueStand": "Taquera de billar",
     "IGUI_ContainerTitle_slurpNBurp": "Slurp N Burp",
     "IGUI_MSEN_Defecate": "Ganas de defecar",
-    "IGUI_MSEN_AlcoholWithdrawal": "Abstinencia de alcohol",
-    "IGUI_MSEN_SleepSchedule": "Horario de sueño"
+    "IGUI_MF_AlcoholicWithdrawal": "Abstinencia de alcohol",
+    "IGUI_MF_SleepHealth": "Horario de sueño"
 }

@@ -1,0 +1,5 @@
+name=Moodle Framework - Modern Status (B42)
+id=MoodleFramework
+description=A moodle framework with the same API as Moodle Framework, so the mods that use it (Evolving Traits World...) work unchanged. With Modern Status their moodles are shown as Modern Status indicators; without it, as normal moodles under the game's ones. Replaces Moodle Framework: use one or the other.
+poster=poster.png
+versionMin=42.13

@@ -1,0 +1,142 @@
+-- Moodle Framework - Modern Status (B42): with Modern Status active, every moodle made with this framework is a
+-- Modern Status indicator ("MF_<moodle name>"): it fills by level (1 to 4), green when good and red when bad,
+-- uses the moodle's picture and shows its title and description in the tooltip. The moodle column is not drawn.
+-- Same way Modern Status adds its own integrations (StatusWidget.createUI / MSConfig.createDefaultConfig).
+require "MF_ISMoodle"
+
+local GOOD = { { r = 0.55, g = 0.8, b = 0.45 }, { r = 0.45, g = 0.8, b = 0.35 }, { r = 0.35, g = 0.85, b = 0.3 }, { r = 0.25, g = 0.9, b = 0.25 } }
+local BAD = { { r = 0.9, g = 0.75, b = 0.3 }, { r = 0.9, g = 0.55, b = 0.25 }, { r = 0.9, g = 0.35, b = 0.2 }, { r = 0.9, g = 0.15, b = 0.15 } }
+local TITLE = { r = 1.0, g = 0.86, b = 0.18 }
+local DESC = { r = 0.74, g = 0.60, b = 0.24 }
+
+local classes = {}
+
+local function typeOf(name) return "MF_" .. name end
+
+local function makeClass(name)
+    if classes[name] then return classes[name] end
+    local cls = MS_StatusIndicator:derive(typeOf(name))
+
+    function cls:new(x, y, w, h, player)
+        local o = MS_StatusIndicator.new(self, x, y, w, h, player)
+        o.__type = typeOf(name)
+        o.mfName = name
+        o.baseIconName = name
+        o.indicatorColor = { r = 0.9, g = 0.55, b = 0.25 }
+        return o
+    end
+
+    function cls:moodle()
+        if not self.player then return nil end
+        return MF.getMoodle(name, self.player:getPlayerNum())
+    end
+
+    function cls:updateIconPath()
+        local m = self:moodle()
+        local pic = m and m:getPicture() or nil
+        if pic then
+            self.iconTexture = pic
+            self.iconPath = name
+        else
+            MS_StatusIndicator.updateIconPath(self)
+        end
+    end
+
+    function cls:getValue()
+        local m = self:moodle()
+        if not m or m.disable or not self.player or self.player:isDead() then return 0 end
+        local lvl = m:getLevel()
+        if lvl > 0 then
+            local pic = m:getPicture()
+            if pic and pic ~= self.iconTexture and not self.useMonoIcon then self.iconTexture = pic end
+        end
+        return lvl / 4
+    end
+
+    function cls:getResolvedIndicatorColor(baseValue, visualValue)
+        local m = self:moodle()
+        local lvl = m and m:getLevel() or 0
+        if not m or lvl == 0 then return MS_StatusIndicator.getResolvedIndicatorColor(self, baseValue, visualValue) end
+        local set = m:getGoodBadNeutral() == 1 and GOOD or BAD
+        local c = set[math.min(4, lvl)]
+        return { r = c.r, g = c.g, b = c.b }
+    end
+
+    function cls:getTooltipMoodleRows(value, settings)
+        local m = self:moodle()
+        if not m or m:getLevel() == 0 then return nil end
+        local rows = {}
+        local function add(text, color)
+            text = tostring(text or ""):gsub("<br>", "\n"):gsub("%s*<LINE>%s*", "\n")
+            for line in string.gmatch(text .. "\n", "([^\n]*)\n") do
+                if line ~= "" then rows[#rows + 1] = { label = line, leftOnly = true, labelColor = color } end
+            end
+        end
+        if not settings or settings.showMoodleTitle ~= false then add(m:getTitle(), TITLE) end
+        if not settings or settings.showMoodleDescription ~= false then add(m:getDescription(), DESC) end
+        return #rows > 0 and rows or nil
+    end
+
+    _G[typeOf(name)] = cls
+    classes[name] = cls
+    return cls
+end
+
+local installed = false
+local function install()
+    if installed then return end
+    if not (StatusWidget and StatusWidget.createUI and MSConfig and MS_IndicatorSettingsPanel and MS_StatusIndicator) then return end
+    installed = true
+    MF.useModernStatus = true
+
+    local function register(name)
+        makeClass(name)
+        MS_IndicatorSettingsPanel.IndicatorNames[typeOf(name)] = MF.getDisplayKey(name)
+    end
+    for _, name in ipairs(MF.createdOrder) do register(name) end
+    local prev = MF.onMoodleCreated
+    MF.onMoodleCreated = function(name)
+        if prev then prev(name) end
+        register(name)
+    end
+
+    local oldCreateUI = StatusWidget.createUI
+    StatusWidget.createUI = function(playerIndex, player)
+        oldCreateUI(playerIndex, player)
+        StatusWidget.indicators[playerIndex] = StatusWidget.indicators[playerIndex] or {}
+        for _, name in ipairs(MF.createdOrder) do
+            local t = typeOf(name)
+            if not StatusWidget.indicators[playerIndex][t] then
+                local cls = makeClass(name)
+                local config = MSConfig.getIndicatorConfig(playerIndex, t)
+                local w, h
+                if config.style == "bar" then
+                    w, h = config.barSize.width, config.barSize.height
+                else
+                    w, h = config.circularSize, config.circularSize
+                end
+                local ind = cls:new(config.position.x, config.position.y, w, h, player)
+                ind:initialise()
+                ind:addToUIManager()
+                StatusWidget.indicators[playerIndex][t] = ind
+            end
+        end
+    end
+
+    local oldDefault = MSConfig.createDefaultConfig
+    MSConfig.createDefaultConfig = function(playerNum)
+        local config = oldDefault(playerNum)
+        for _, name in ipairs(MF.createdOrder) do
+            local t = typeOf(name)
+            if config and config.indicators and not config.indicators[t] then
+                config.indicators[t] = MSConfig.getDefaultIndicatorConfig(t)
+            end
+        end
+        return config
+    end
+end
+
+Events.OnGameBoot.Add(function()
+    local ok, err = pcall(install)
+    if not ok then print("[MoodleFramework-MS] " .. tostring(err)) end
+end)
