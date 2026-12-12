@@ -3,10 +3,21 @@
 -- circle, with no option to change it. This adds two sliders to the mod options (bars and circles, 50 to 200
 -- percent). The icon keeps its place: next to a bar it grows away from the bar, inside a circle from its centre.
 -- Only the drawing of the icon changes; nothing is saved in Modern Status' settings.
+-- Also "Text outline": Modern Status draws the bar names with a 2-sided shadow (and values with 4), which reads
+-- badly over light bar colours. With the option on (default), names and values get a full black outline
+-- (8 sides) instead, same font and size.
 
 local options = PZAPI.ModOptions:create("ModernStatusExtraNeeds", getText("UI_MSIconSize_Title"))
 local barSize = options:addSlider("BarIconSize", getText("UI_MSIconSize_Bar"), 50, 200, 5, 100, getText("UI_MSIconSize_Bar_tooltip"))
 local circleSize = options:addSlider("CircleIconSize", getText("UI_MSIconSize_Circle"), 50, 200, 5, 100, getText("UI_MSIconSize_Circle_tooltip"))
+local outline = options:addTickBox("TextOutline", getText("UI_MSEN_TextOutline"), true, getText("UI_MSEN_TextOutline_tooltip"))
+
+local function outlineOn()
+    local ok, v = pcall(function() return outline:getValue() end)
+    return not ok or v ~= false
+end
+
+local OFFSETS = { { -1, -1 }, { 0, -1 }, { 1, -1 }, { -1, 0 }, { 1, 0 }, { -1, 1 }, { 0, 1 }, { 1, 1 } }
 
 local function percent(opt)
     local ok, v = pcall(function() return opt:getValue() end)
@@ -36,6 +47,18 @@ local function install()
             end
         end
         return base(self, tex, x, y, w, h, a, r, g, b)
+    end
+
+    local baseText = MS_StatusIndicator.drawTextZoomed or ISUIElement.drawTextZoomed
+    MS_StatusIndicator.drawTextZoomed = function(self, text, x, y, zoom, r, g, b, a, font)
+        if outlineOn() then
+            -- Modern Status' own black shadow passes are replaced by the outline drawn with the text
+            if r == 0 and g == 0 and b == 0 then return end
+            for _, o in ipairs(OFFSETS) do
+                baseText(self, text, x + o[1], y + o[2], zoom, 0, 0, 0, a, font)
+            end
+        end
+        return baseText(self, text, x, y, zoom, r, g, b, a, font)
     end
 end
 

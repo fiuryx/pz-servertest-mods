@@ -3,5 +3,7 @@
     "UI_MSIconSize_Bar": "Bar icon size (%%)",
     "UI_MSIconSize_Bar_tooltip": "Size of the icon next to Modern Status bars. 100 is Modern Status' own size.",
     "UI_MSIconSize_Circle": "Circle icon size (%%)",
-    "UI_MSIconSize_Circle_tooltip": "Size of the icon inside Modern Status circles. 100 is Modern Status' own size."
+    "UI_MSIconSize_Circle_tooltip": "Size of the icon inside Modern Status circles. 100 is Modern Status' own size.",
+    "UI_MSEN_TextOutline": "Text outline",
+    "UI_MSEN_TextOutline_tooltip": "Draws the names and values of Modern Status bars with a full black outline, easier to read over light colours."
 }

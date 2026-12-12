@@ -8170,5 +8170,7 @@
     "UI_MSIconSize_Bar": "Tamaño del icono de las barras (%%)",
     "UI_MSIconSize_Bar_tooltip": "Tamaño del icono junto a las barras de Modern Status. 100 es el tamaño original de Modern Status.",
     "UI_MSIconSize_Circle": "Tamaño del icono de los círculos (%%)",
-    "UI_MSIconSize_Circle_tooltip": "Tamaño del icono dentro de los círculos de Modern Status. 100 es el tamaño original de Modern Status."
+    "UI_MSIconSize_Circle_tooltip": "Tamaño del icono dentro de los círculos de Modern Status. 100 es el tamaño original de Modern Status.",
+    "UI_MSEN_TextOutline": "Contorno del texto",
+    "UI_MSEN_TextOutline_tooltip": "Dibuja los nombres y valores de las barras de Modern Status con un contorno negro completo, más fácil de leer sobre colores claros."
 }
