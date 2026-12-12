@@ -40,7 +40,7 @@ local DEFS = {
       -- Defecation Fixes with Moodle Framework already shows it as a moodle (a Modern Status indicator)
       skip = function() return isActive("DefecationTextFix") and isActive("MoodleFramework") end },
     { type = "ISMSENNicotineStatusIndicator", name = "IGUI_MSEN_Nicotine",
-      color = { r = 0.75, g = 0.6, b = 0.45 }, icon = "Mood_Stressed", path = "Item_Cigarette", value = nicotine,
+      color = { r = 0.75, g = 0.6, b = 0.45 }, icon = "Mood_Stressed", path = "media/ui/MSEN_Nicotine.png", value = nicotine,
       autoHide = true },   -- only smokers have it: shown while there is withdrawal
 }
 
@@ -192,6 +192,14 @@ local function integrate()
                 ind:addToUIManager()
                 StatusWidget.indicators[playerIndex][d.type] = ind
                 if not config.msenMatrixChecked then newOnes[#newOnes + 1] = ind end
+                -- hidden while at 0 also for players whose config was made before that default
+                if d.autoHide and not config.msenAutoHideSet then
+                    MSConfig.updateIndicatorConfig(playerIndex, d.type, "msenAutoHideSet", true)
+                    MSConfig.updateIndicatorConfig(playerIndex, d.type, "autoHide", true)
+                    MSConfig.updateIndicatorConfig(playerIndex, d.type, "autoHideThreshold", 0)
+                    ind.autoHide = true
+                    ind.autoHideThreshold = 0
+                end
             end
         end
         if #newOnes > 0 then pcall(joinMatrix, playerIndex, newOnes) end

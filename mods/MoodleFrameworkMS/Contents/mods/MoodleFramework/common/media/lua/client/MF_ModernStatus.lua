@@ -196,6 +196,14 @@ local function install()
                 if not config.mfMatrixChecked then
                     newOnes[#newOnes + 1] = ind
                 end
+                -- hidden while inactive also for players whose config was made before that default
+                if not config.mfAutoHideSet then
+                    MSConfig.updateIndicatorConfig(playerIndex, t, "mfAutoHideSet", true)
+                    MSConfig.updateIndicatorConfig(playerIndex, t, "autoHide", true)
+                    MSConfig.updateIndicatorConfig(playerIndex, t, "autoHideThreshold", 0)
+                    ind.autoHide = true
+                    ind.autoHideThreshold = 0
+                end
             end
         end
         if #newOnes > 0 then pcall(joinMatrix, playerIndex, newOnes) end
