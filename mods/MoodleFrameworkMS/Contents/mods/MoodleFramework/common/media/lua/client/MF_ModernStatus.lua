@@ -118,6 +118,30 @@ local function slotPosition(t)
     return 480 + math.floor(k / 8) * 60, 120 + (k % 8) * 60
 end
 
+-- the first time each of our indicators appears, it joins the player's matrix if the player uses one (the
+-- selected matrix has indicators), so the moodles line up with the rest; afterwards the player decides
+local function joinMatrix(playerIndex, list)
+    local MM = MS_MatrixManager
+    local sel = MM and MM.getSelectedMatrixId and MM.getSelectedMatrixId(playerIndex)
+    local use = false
+    if sel then
+        for t, _ in pairs(StatusWidget.indicators[playerIndex] or {}) do
+            local c = MSConfig.getIndicatorConfig(playerIndex, t)
+            if c and c.matrixLinked == true and c.matrixId == sel then use = true; break end
+        end
+    end
+    local joined = false
+    for _, ind in ipairs(list) do
+        local t = ind:getType()
+        if use and not ind.matrixLinked and MM.setIndicatorMatrix(playerIndex, ind, sel, true) then joined = true end
+        MSConfig.updateIndicatorConfig(playerIndex, t, "mfMatrixChecked", true)
+    end
+    if joined then
+        if MM.requestDeferredStartupRefresh then MM.requestDeferredStartupRefresh(playerIndex)
+        elseif MM.applyMatrixLayout then MM.applyMatrixLayout(playerIndex, sel) end
+    end
+end
+
 local installed = false
 local function install()
     if installed then return end
@@ -142,6 +166,7 @@ local function install()
     StatusWidget.createUI = function(playerIndex, player)
         oldCreateUI(playerIndex, player)
         StatusWidget.indicators[playerIndex] = StatusWidget.indicators[playerIndex] or {}
+        local newOnes = {}
         for _, name in ipairs(MF.createdOrder) do
             local t = typeOf(name)
             if not coveredByMS(name) and not StatusWidget.indicators[playerIndex][t] then
@@ -151,8 +176,12 @@ local function install()
                 ind:initialise()
                 ind:addToUIManager()
                 StatusWidget.indicators[playerIndex][t] = ind
+                if not config.mfMatrixChecked then
+                    newOnes[#newOnes + 1] = ind
+                end
             end
         end
+        if #newOnes > 0 then pcall(joinMatrix, playerIndex, newOnes) end
     end
 
     -- a moodle only shows while it is active (like the game's moodles): hidden at 0 by default
