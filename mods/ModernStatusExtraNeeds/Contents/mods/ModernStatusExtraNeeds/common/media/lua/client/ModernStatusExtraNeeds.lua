@@ -109,6 +109,29 @@ local function giveOwnSlot(t)
     order[t] = maxv + 1
 end
 
+-- the first time each indicator appears, it joins the player's matrix if the player uses one, so it lines up
+-- with the rest; afterwards the player decides
+local function joinMatrix(playerIndex, list)
+    local MM = MS_MatrixManager
+    local sel = MM and MM.getSelectedMatrixId and MM.getSelectedMatrixId(playerIndex)
+    local use = false
+    if sel then
+        for t, _ in pairs(StatusWidget.indicators[playerIndex] or {}) do
+            local c = MSConfig.getIndicatorConfig(playerIndex, t)
+            if c and c.matrixLinked == true and c.matrixId == sel then use = true; break end
+        end
+    end
+    local joined = false
+    for _, ind in ipairs(list) do
+        if use and not ind.matrixLinked and MM.setIndicatorMatrix(playerIndex, ind, sel, true) then joined = true end
+        MSConfig.updateIndicatorConfig(playerIndex, ind:getType(), "msenMatrixChecked", true)
+    end
+    if joined then
+        if MM.requestDeferredStartupRefresh then MM.requestDeferredStartupRefresh(playerIndex)
+        elseif MM.applyMatrixLayout then MM.applyMatrixLayout(playerIndex, sel) end
+    end
+end
+
 local function indicatorConfig(playerIndex, t)
     local config = MSConfig.getIndicatorConfig(playerIndex, t)
     local w, h
@@ -132,9 +155,10 @@ local function integrate()
     if not (StatusWidget and MSConfig and MS_IndicatorSettingsPanel) then return end
     initialized = true
 
-    for _, d in ipairs(active) do
+    for i, d in ipairs(active) do
         MS_IndicatorSettingsPanel.IndicatorNames[d.type] = d.name
         giveOwnSlot(d.type)
+        d.slot = i - 1
     end
 
     -- own colour also when the player already has a Modern Status config
@@ -144,6 +168,8 @@ local function integrate()
         for _, d in ipairs(active) do
             if indicatorType == d.type and config then
                 config.color = { r = d.color.r, g = d.color.g, b = d.color.b }
+                -- on the right side, next to the moodles (left of Moodle Framework - Modern Status' columns)
+                config.position = { x = getCore():getScreenWidth() - 70 - 5 * 60, y = 120 + (d.slot or 0) * 60 }
                 if d.autoHide then
                     config.autoHide = true
                     config.autoHideThreshold = 0
@@ -157,6 +183,7 @@ local function integrate()
     StatusWidget.createUI = function(playerIndex, player)
         oldCreateUI(playerIndex, player)
         StatusWidget.indicators[playerIndex] = StatusWidget.indicators[playerIndex] or {}
+        local newOnes = {}
         for _, d in ipairs(active) do
             if not StatusWidget.indicators[playerIndex][d.type] then
                 local config, w, h = indicatorConfig(playerIndex, d.type)
@@ -164,8 +191,10 @@ local function integrate()
                 ind:initialise()
                 ind:addToUIManager()
                 StatusWidget.indicators[playerIndex][d.type] = ind
+                if not config.msenMatrixChecked then newOnes[#newOnes + 1] = ind end
             end
         end
+        if #newOnes > 0 then pcall(joinMatrix, playerIndex, newOnes) end
     end
 
     local oldDefault = MSConfig.createDefaultConfig

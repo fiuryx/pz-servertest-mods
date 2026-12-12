@@ -125,12 +125,14 @@ local function coveredByMS(name)
     return cls ~= nil and _G[cls] ~= nil
 end
 
--- default places for our indicators: a block of 8 rows to the right of Modern Status' own grid
+-- default places for our indicators (when they are not in a matrix): columns of 8 on the right side of the
+-- screen, where the game's moodles are, the first column against the edge
 local slots, slotCount = {}, 0
 local function slotPosition(t)
     local k = slots[t]
     if not k then return nil end
-    return 480 + math.floor(k / 8) * 60, 120 + (k % 8) * 60
+    local w = getCore():getScreenWidth()
+    return w - 70 - math.floor(k / 8) * 60, 120 + (k % 8) * 60
 end
 
 -- the first time each of our indicators appears, it joins the player's matrix if the player uses one (the
