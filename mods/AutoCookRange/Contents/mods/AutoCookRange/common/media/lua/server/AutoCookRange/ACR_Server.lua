@@ -29,6 +29,41 @@ local function timerMinutes(food, micro)
     return math.max(1, math.min(minutes, micro and 60 or 120))
 end
 
+-- Dishes being cooked, by appliance: the timer above is only the longest wait. The dish usually cooks sooner (the
+-- appliance gets hot quickly), so every minute we check it and turn the appliance off as soon as it is cooked; the
+-- player's kitchen timer rings then too.
+local cooking = {}
+
+local function keyOf(x, y, z) return x .. "," .. y .. "," .. z end
+
+local function notifyDone(player, key, micro)
+    if not player then return end
+    if isServer() then
+        pcall(sendServerCommand, player, "AutoCookRange", "cookDone", { key = key, micro = micro })
+    elseif AutoCookRange and AutoCookRange.cookDone then
+        AutoCookRange.cookDone(key)
+    end
+end
+
+local function checkCooking()
+    for key, e in pairs(cooking) do
+        local stove = findStove(e.x, e.y, e.z)
+        local c = stove and stove:getContainer()
+        local food = c and c:getItemById(e.id)
+        if not stove or not stove:Activated() or not food then
+            cooking[key] = nil
+        elseif food:isCooked() or food:isBurnt() then
+            stove:setActivated(false)
+            cooking[key] = nil
+            notifyDone(e.player, key, e.micro)
+        end
+    end
+end
+Events.EveryOneMinute.Add(function()
+    local ok, err = pcall(checkCooking)
+    if not ok then print("[AutoCookRange] " .. tostring(err)) end
+end)
+
 local function startCook(player, args)
     if type(args) ~= "table" or not args.id then return end
     local stove = findStove(args.x, args.y, args.z)
@@ -42,11 +77,13 @@ local function startCook(player, args)
     stove:setTimer(minutes * 60)
     stove:setMaxTemperature(micro and 100 or 200)
     stove:Toggle()
+    local key = keyOf(args.x, args.y, args.z)
+    cooking[key] = { x = args.x, y = args.y, z = args.z, id = args.id, player = player, micro = micro }
     -- the player's kitchen timer counts down the same minutes (ACR_Cook.lua)
     if isServer() then
-        sendServerCommand(player, "AutoCookRange", "cookStarted", { minutes = minutes, micro = micro })
+        sendServerCommand(player, "AutoCookRange", "cookStarted", { minutes = minutes, micro = micro, key = key })
     elseif AutoCookRange and AutoCookRange.startTimer then
-        AutoCookRange.startTimer(player, minutes, micro)
+        AutoCookRange.startTimer(player, minutes, micro, key)
     end
 end
 

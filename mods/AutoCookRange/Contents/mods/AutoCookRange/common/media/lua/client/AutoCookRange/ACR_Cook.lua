@@ -117,13 +117,13 @@ local function findItem(player, id)
     return nil
 end
 
-function R.startTimer(player, minutes, micro)
+function R.startTimer(player, minutes, micro, key)
     if not player or not minutes or not R.enabled("KitchenTimer") then return end
     local t = freeTimerIn(player:getInventory(), true)
     if not t then return end
     R.timers[t:getID()] = {
         endAge = getGameTime():getWorldAgeHours() + minutes / 60,
-        name = t:getName(), micro = micro,
+        name = t:getName(), micro = micro, key = key,
     }
     R.updateTimers()
 end
@@ -154,9 +154,23 @@ function R.updateTimers()
 end
 Events.EveryOneMinute.Add(R.updateTimers)
 
+-- the dish is cooked and the appliance turned itself off: the kitchen timer timing it rings now
+function R.cookDone(key)
+    if not key then return end
+    local now = getGameTime():getWorldAgeHours()
+    for _, data in pairs(R.timers) do
+        if data.key == key then data.endAge = now end
+    end
+    R.updateTimers()
+end
+
 Events.OnServerCommand.Add(function(module, command, args)
-    if module ~= "AutoCookRange" or command ~= "cookStarted" or type(args) ~= "table" then return end
-    R.startTimer(getPlayer(), tonumber(args.minutes), args.micro)
+    if module ~= "AutoCookRange" or type(args) ~= "table" then return end
+    if command == "cookStarted" then
+        R.startTimer(getPlayer(), tonumber(args.minutes), args.micro, args.key)
+    elseif command == "cookDone" then
+        R.cookDone(args.key)
+    end
 end)
 
 function R.cookInAppliance(player, food)
