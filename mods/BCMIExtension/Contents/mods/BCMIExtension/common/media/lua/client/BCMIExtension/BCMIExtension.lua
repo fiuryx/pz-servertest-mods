@@ -297,6 +297,7 @@ local MAP = {
     ContextMenu_CutBranchFromTree = { "i:Base.Saw", "i:Base.Axe", "t:Item_Wrench" },
     ContextMenu_SearchInTree = { "b:Info" },
     ContextMenu_Shovel = { "t:Item_Shovel2" },
+    ContextMenu_Rake = { "i:Base.LeafRake", "i:Base.Rake" },
     ContextMenu_Take_some_clay = { "t:Item_Shovel2" },
     ContextMenu_Take_some_dirt = { "t:Item_Shovel2" },
     ContextMenu_Take_some_gravel = { "t:Item_Shovel2" },
