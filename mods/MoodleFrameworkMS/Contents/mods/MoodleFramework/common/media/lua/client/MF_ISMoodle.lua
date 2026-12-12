@@ -110,8 +110,16 @@ function Moodle:setChevronCount(n) self.chevronCount = tonumber(n) or 0 end
 function Moodle:setChevronIsUp(up) self.chevronIsUp = up and true or false end
 function Moodle:doWiggle() if self:getGoodBadNeutral() ~= 0 then self.wiggle = 1 end end
 function Moodle:suspend() self.disable = true end
+-- returns this moodle's data and the player's table of all of them (modData "Moodles"), like Moodle Framework
 function Moodle:getMoodleData()
-    return { Level = self:getLevel(), GoodBadNeutral = self:getGoodBadNeutral(), Value = self:getValue() }
+    local all = {}
+    pcall(function()
+        local char = self.char or getSpecificPlayer(0)
+        local md = char and char:getModData()
+        if md and type(md.Moodles) == "table" then all = md.Moodles end
+    end)
+    if not self.thGood then return { Level = 0, GoodBadNeutral = 0, Value = 0.5 }, all end
+    return { Level = self:getLevel(), GoodBadNeutral = self:getGoodBadNeutral(), Value = self:getValue() }, all
 end
 function Moodle:activate() self.disable = false end
 
@@ -238,6 +246,21 @@ local function vanillaMoodlesShown(player)
     return n
 end
 
+-- Lifestyle: Hobbies draws its moodles under the game's ones too (before the modded ones, unless its sandbox
+-- option Debug.MoodlePriority is on)
+local function lifestyleMoodlesShown(player)
+    local n = 0
+    pcall(function()
+        if SandboxVars.Debug and SandboxVars.Debug.MoodlePriority then return end
+        local t = player:getModData().LSMoodles
+        if type(t) ~= "table" then return end
+        for _, v in pairs(t) do
+            if type(v) == "table" and v.Level and v.Level ~= 0 then n = n + 1 end
+        end
+    end)
+    return n
+end
+
 function Column:new(playerNum)
     local o = ISUIElement.new(self, 0, 0, 1, 1)
     o.playerNum = playerNum
@@ -264,7 +287,7 @@ function Column:prerender()
     self.size = size
     local step = 10 + size
     local x = getPlayerScreenLeft(self.playerNum) + getPlayerScreenWidth(self.playerNum) - 10 - size
-    local y = getPlayerScreenTop(self.playerNum) + 120 + vanillaMoodlesShown(player) * step
+    local y = getPlayerScreenTop(self.playerNum) + 120 + (vanillaMoodlesShown(player) + lifestyleMoodlesShown(player)) * step
     self:setX(x)
     self:setY(y)
     self:setWidth(size)
@@ -288,9 +311,14 @@ function Column:render()
             wx = math.sin(m.wiggle * 20) * 4 * m.wiggle
             m.wiggle = math.max(0, m.wiggle - 0.02)
         end
-        local b = m.bkg[gbn][lvl] or bg
+        local custom = m.bkg[gbn][lvl]
         local c = BG_COLOR[gbn][math.max(1, math.min(4, lvl))]
-        if b then self:drawTextureScaled(b, wx, y, size, size, 1, c[1], c[2], c[3]) end
+        if custom then
+            -- a background set by a mod (Moodles in Lua's borders) already has its colour
+            self:drawTextureScaled(custom, wx, y, size, size, 1, 1, 1, 1)
+        elseif bg then
+            self:drawTextureScaled(bg, wx, y, size, size, 1, c[1], c[2], c[3])
+        end
         if border then self:drawTextureScaled(border, wx, y, size, size, 1, 1, 1, 1) end
         local pic = m:getPicture(gbn, lvl)
         if pic then self:drawTextureScaled(pic, wx, y, size, size, 1, 1, 1, 1) end

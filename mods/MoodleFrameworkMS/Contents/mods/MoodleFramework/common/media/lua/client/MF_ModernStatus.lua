@@ -111,6 +111,16 @@ local function indicatorConfig(playerIndex, t)
     return config, w, h
 end
 
+-- moodles that Modern Status already shows with its own indicator: not added twice
+-- (moodle name -> Modern Status indicator class)
+MF.shownByModernStatus = MF.shownByModernStatus or {
+    BodyGrime = "ISTABASBodyGrimeStatusIndicator",   -- Take A Bath And Shower
+}
+local function coveredByMS(name)
+    local cls = MF.shownByModernStatus[name]
+    return cls ~= nil and _G[cls] ~= nil
+end
+
 local installed = false
 local function install()
     if installed then return end
@@ -119,6 +129,7 @@ local function install()
     MF.useModernStatus = true
 
     local function register(name)
+        if coveredByMS(name) then return end
         makeClass(name)
         MS_IndicatorSettingsPanel.IndicatorNames[typeOf(name)] = MF.getDisplayKey(name)
         giveOwnSlot(typeOf(name))
@@ -136,7 +147,7 @@ local function install()
         StatusWidget.indicators[playerIndex] = StatusWidget.indicators[playerIndex] or {}
         for _, name in ipairs(MF.createdOrder) do
             local t = typeOf(name)
-            if not StatusWidget.indicators[playerIndex][t] then
+            if not coveredByMS(name) and not StatusWidget.indicators[playerIndex][t] then
                 local cls = makeClass(name)
                 local config, w, h = indicatorConfig(playerIndex, t)
                 local ind = cls:new(config.position.x, config.position.y, w, h, player)
@@ -152,7 +163,7 @@ local function install()
         local config = oldDefault(playerNum)
         for _, name in ipairs(MF.createdOrder) do
             local t = typeOf(name)
-            if config and config.indicators and not config.indicators[t] then
+            if not coveredByMS(name) and config and config.indicators and not config.indicators[t] then
                 config.indicators[t] = MSConfig.getDefaultIndicatorConfig(t)
             end
         end
