@@ -15045,5 +15045,6 @@
     "IGUI_MF_AlcoholicWithdrawal": "Abstinencia de alcohol",
     "IGUI_MF_SleepHealth": "Horario de sueño",
     "IGUI_DefecationFix_Need": "Necesidad de defecar",
-    "IGUI_DefecationFix_Diarrhea": "Diarrea"
+    "IGUI_DefecationFix_Diarrhea": "Diarrea",
+    "IGUI_MSEN_Nicotine": "Abstinencia de nicotina"
 }

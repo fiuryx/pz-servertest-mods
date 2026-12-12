@@ -11,6 +11,16 @@ local DESC = { r = 0.74, g = 0.60, b = 0.24 }
 
 local classes = {}
 
+-- moodles whose mod keeps a finer value than the 4 levels: the indicator fills with it (0..1)
+MF.msValue = MF.msValue or {}
+-- Evolving Traits World: alcohol withdrawal severity, 0 to 100 (only while it is a bad moodle)
+MF.msValue.AlcoholicWithdrawalMoodle = MF.msValue.AlcoholicWithdrawalMoodle or function(player, m)
+    if m:getGoodBadNeutral() ~= 2 then return nil end
+    local etw = player:getModData().EvolvingTraitsWorld
+    local sev = etw and etw.AlcoholicSystem and tonumber(etw.AlcoholicSystem.WithdrawalSeverity)
+    return sev and sev / 100 or nil
+end
+
 local function typeOf(name) return "MF_" .. name end
 
 local function makeClass(name)
@@ -49,6 +59,11 @@ local function makeClass(name)
         if lvl > 0 then
             local pic = m:getPicture()
             if pic and pic ~= self.iconTexture and not self.useMonoIcon then self.iconTexture = pic end
+        end
+        local f = lvl > 0 and MF.msValue[name]
+        if f then
+            local ok, v = pcall(f, self.player, m)
+            if ok and type(v) == "number" then return math.max(0, math.min(1, v)) end
         end
         return lvl / 4
     end

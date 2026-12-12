@@ -1,6 +1,7 @@
 -- Modern Status - Extra Needs (B42)
 -- Adds indicators to Modern Status for needs that other mods keep on the player and Modern Status does not show:
 --   * Need to defecate (Defecation)
+--   * Nicotine withdrawal (the game's own stat for smokers, which Modern Status does not show)
 -- (Lifestyle: Hobbies bladder and hygiene are built into Modern Status; moodles made with a moodle framework,
 -- like Evolving Traits World's, are shown in Modern Status by "Moodle Framework - Modern Status".)
 -- Each indicator is only added when its mod is active. Only reads values; nothing is changed.
@@ -26,17 +27,26 @@ local function defecate(player)
     return clamp01(v / 0.6)
 end
 
--- type, mod, name key, colour, Modern Status icon name, own icon path (used when it exists), value
+-- The game adds nicotine withdrawal (0 to 0.51) to smokers while they go without smoking; it counts as stress.
+local function nicotine(player)
+    local v = player:getStats():get(CharacterStat.NICOTINE_WITHDRAWAL)
+    return clamp01((tonumber(v) or 0) / 0.51)
+end
+
+-- type, mod (nil = always), name key, colour, Modern Status icon name, own icon path (used when it exists), value
 local DEFS = {
     { type = "ISMSENDefecateStatusIndicator", mod = "Defecation", name = "IGUI_MSEN_Defecate",
       color = { r = 0.55, g = 0.38, b = 0.2 }, icon = "Defecation", value = defecate,
       -- Defecation Fixes with Moodle Framework already shows it as a moodle (a Modern Status indicator)
       skip = function() return isActive("DefecationTextFix") and isActive("MoodleFramework") end },
+    { type = "ISMSENNicotineStatusIndicator", name = "IGUI_MSEN_Nicotine",
+      color = { r = 0.75, g = 0.6, b = 0.45 }, icon = "Mood_Stressed", path = "Item_Cigarette", value = nicotine,
+      autoHide = true },   -- only smokers have it: shown while there is withdrawal
 }
 
 local active = {}
 for _, d in ipairs(DEFS) do
-    if isActive(d.mod) and not (d.skip and d.skip()) then
+    if (d.mod == nil or isActive(d.mod)) and not (d.skip and d.skip()) then
         local cls = MS_StatusIndicator:derive(d.type)
         function cls:new(x, y, width, height, player)
             local o = MS_StatusIndicator.new(self, x, y, width, height, player)
@@ -134,6 +144,10 @@ local function integrate()
         for _, d in ipairs(active) do
             if indicatorType == d.type and config then
                 config.color = { r = d.color.r, g = d.color.g, b = d.color.b }
+                if d.autoHide then
+                    config.autoHide = true
+                    config.autoHideThreshold = 0
+                end
             end
         end
         return config

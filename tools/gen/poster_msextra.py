@@ -13,7 +13,7 @@ def ring(cx,cy,frac,col,icon,label,new=False):
     if new:
         d.rounded_rectangle([cx+45,cy-R-14,cx+120,cy-R+18],radius=8,fill=YEL); p.fit(cx+82,cy-R+2,"NEW",22,76,DARK if 'DARK' in globals() else (30,30,34),'mm')
 ring(205,470,0.9,GREEN,'health_icon.png',"Health")
-ring(512,470,0.68,(150,100,50),'Defecation.png',"Defecate",True)
-ring(819,470,0.6,(80,150,230),'Status_Thirst.png',"Thirst")
-p.band("DEFECATION","Need to defecate in Modern Status",color=GREEN)
+ring(512,470,0.68,(150,100,50),'Defecation.png',"Defecate")
+ring(819,470,0.45,(190,150,110),'Mood_Stressed.png',"Nicotine",True)
+p.band("DEFECATION AND NICOTINE","Needs Modern Status does not show",color=GREEN)
 p.save('/home/claude/pzrepo/mods/ModernStatusExtraNeeds/Contents/mods/ModernStatusExtraNeeds/42/poster.png','/home/claude/pzrepo/mods/ModernStatusExtraNeeds/preview.png')
