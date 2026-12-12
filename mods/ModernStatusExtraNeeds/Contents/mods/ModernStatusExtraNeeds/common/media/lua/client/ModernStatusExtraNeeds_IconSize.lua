@@ -1,4 +1,4 @@
--- Modern Status - Extra Needs (B42) - icon size
+-- Modern Status - Extra Needs (B42) - icon size and text outline
 -- Modern Status draws the icon of a bar 1.4 times the bar's thickness and the icon of a circle as big as the
 -- circle, with no option to change it. This adds two sliders to the mod options (bars and circles, 50 to 200
 -- percent). The icon keeps its place: next to a bar it grows away from the bar, inside a circle from its centre.
