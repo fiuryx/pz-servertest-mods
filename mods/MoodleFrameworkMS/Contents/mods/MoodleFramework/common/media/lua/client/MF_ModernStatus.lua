@@ -82,6 +82,35 @@ local function makeClass(name)
     return cls
 end
 
+-- Modern Status puts every indicator it doesn't know in the same default slot (past the bottom of a 1080p
+-- screen), so each of ours gets its own slot after Modern Status' list, and one saved off-screen is moved back.
+local function giveOwnSlot(t)
+    local order = MS_IndicatorOrder and MS_IndicatorOrder.ORIGINAL_SORT_ORDER
+    if not order or order[t] then return end
+    local maxv = 0
+    for _, v in pairs(order) do
+        if type(v) == "number" and v < 10000 and v > maxv then maxv = v end
+    end
+    order[t] = maxv + 1
+end
+
+local function indicatorConfig(playerIndex, t)
+    local config = MSConfig.getIndicatorConfig(playerIndex, t)
+    local w, h
+    if config.style == "bar" then
+        w, h = config.barSize.width, config.barSize.height
+    else
+        w, h = config.circularSize, config.circularSize
+    end
+    local p = config.position
+    if not config.matrixLinked and p and (p.x < 0 or p.y < 0 or p.x + w > getCore():getScreenWidth() or p.y + h > getCore():getScreenHeight()) then
+        local def = MSConfig.getDefaultIndicatorConfig(t).position
+        MSConfig.updateIndicatorConfig(playerIndex, t, "position", { x = def.x, y = def.y })
+        config = MSConfig.getIndicatorConfig(playerIndex, t)
+    end
+    return config, w, h
+end
+
 local installed = false
 local function install()
     if installed then return end
@@ -92,6 +121,7 @@ local function install()
     local function register(name)
         makeClass(name)
         MS_IndicatorSettingsPanel.IndicatorNames[typeOf(name)] = MF.getDisplayKey(name)
+        giveOwnSlot(typeOf(name))
     end
     for _, name in ipairs(MF.createdOrder) do register(name) end
     local prev = MF.onMoodleCreated
@@ -108,13 +138,7 @@ local function install()
             local t = typeOf(name)
             if not StatusWidget.indicators[playerIndex][t] then
                 local cls = makeClass(name)
-                local config = MSConfig.getIndicatorConfig(playerIndex, t)
-                local w, h
-                if config.style == "bar" then
-                    w, h = config.barSize.width, config.barSize.height
-                else
-                    w, h = config.circularSize, config.circularSize
-                end
+                local config, w, h = indicatorConfig(playerIndex, t)
                 local ind = cls:new(config.position.x, config.position.y, w, h, player)
                 ind:initialise()
                 ind:addToUIManager()

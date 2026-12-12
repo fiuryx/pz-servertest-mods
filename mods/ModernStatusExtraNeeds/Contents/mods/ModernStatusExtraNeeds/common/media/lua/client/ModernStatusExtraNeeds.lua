@@ -85,6 +85,35 @@ for _, d in ipairs(DEFS) do
     end
 end
 
+-- Modern Status puts every indicator it doesn't know in the same default slot (past the bottom of a 1080p
+-- screen), so each of ours gets its own slot after Modern Status' list, and one saved off-screen is moved back.
+local function giveOwnSlot(t)
+    local order = MS_IndicatorOrder and MS_IndicatorOrder.ORIGINAL_SORT_ORDER
+    if not order or order[t] then return end
+    local maxv = 0
+    for _, v in pairs(order) do
+        if type(v) == "number" and v < 10000 and v > maxv then maxv = v end
+    end
+    order[t] = maxv + 1
+end
+
+local function indicatorConfig(playerIndex, t)
+    local config = MSConfig.getIndicatorConfig(playerIndex, t)
+    local w, h
+    if config.style == "bar" then
+        w, h = config.barSize.width, config.barSize.height
+    else
+        w, h = config.circularSize, config.circularSize
+    end
+    local p = config.position
+    if not config.matrixLinked and p and (p.x < 0 or p.y < 0 or p.x + w > getCore():getScreenWidth() or p.y + h > getCore():getScreenHeight()) then
+        local def = MSConfig.getDefaultIndicatorConfig(t).position
+        MSConfig.updateIndicatorConfig(playerIndex, t, "position", { x = def.x, y = def.y })
+        config = MSConfig.getIndicatorConfig(playerIndex, t)
+    end
+    return config, w, h
+end
+
 local initialized = false
 local function integrate()
     if initialized or #active == 0 then return end
@@ -93,6 +122,19 @@ local function integrate()
 
     for _, d in ipairs(active) do
         MS_IndicatorSettingsPanel.IndicatorNames[d.type] = d.name
+        giveOwnSlot(d.type)
+    end
+
+    -- own colour also when the player already has a Modern Status config
+    local oldIndicatorDefault = MSConfig.getDefaultIndicatorConfig
+    MSConfig.getDefaultIndicatorConfig = function(indicatorType)
+        local config = oldIndicatorDefault(indicatorType)
+        for _, d in ipairs(active) do
+            if indicatorType == d.type and config then
+                config.color = { r = d.color.r, g = d.color.g, b = d.color.b }
+            end
+        end
+        return config
     end
 
     local oldCreateUI = StatusWidget.createUI
@@ -101,13 +143,7 @@ local function integrate()
         StatusWidget.indicators[playerIndex] = StatusWidget.indicators[playerIndex] or {}
         for _, d in ipairs(active) do
             if not StatusWidget.indicators[playerIndex][d.type] then
-                local config = MSConfig.getIndicatorConfig(playerIndex, d.type)
-                local w, h
-                if config.style == "bar" then
-                    w, h = config.barSize.width, config.barSize.height
-                else
-                    w, h = config.circularSize, config.circularSize
-                end
+                local config, w, h = indicatorConfig(playerIndex, d.type)
                 local ind = d.class:new(config.position.x, config.position.y, w, h, player)
                 ind:initialise()
                 ind:addToUIManager()
@@ -122,7 +158,6 @@ local function integrate()
         for _, d in ipairs(active) do
             if config and config.indicators and not config.indicators[d.type] then
                 config.indicators[d.type] = MSConfig.getDefaultIndicatorConfig(d.type)
-                config.indicators[d.type].color = { r = d.color.r, g = d.color.g, b = d.color.b }
             end
         end
         return config
