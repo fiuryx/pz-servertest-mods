@@ -1,4 +1,5 @@
 version=1
+id=3855006622
 title=Moodle Framework - Modern Status (B42)
 description=[h1]Moodle Framework - Modern Status (B42)[/h1]
 description=A moodle framework for Build 42 with the [b]same API as Moodle Framework[/b], so the mods made for it (like [b]Evolving Traits World[/b]) work without changes, and their moodles fit with the rest of your HUD:
