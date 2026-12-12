@@ -154,3 +154,25 @@ function ISDrinkFluidAction:stop()
     self.ITstartAmount = nil
     return r
 end
+
+-- Hang it from belts, bandoliers and bags like a bottle: the thermoses take the attachment type of the game's
+-- water bottle (which mods with bottle slots give one), or of the canteen when no mod gives the bottle a slot.
+local function attachLikeBottle()
+    local sm = getScriptManager and getScriptManager()
+    if not sm then return end
+    local kind
+    for _, fullType in ipairs({ "Base.WaterBottle", "Base.Canteen" }) do
+        local ok, it = pcall(instanceItem, fullType)
+        kind = ok and it and it.getAttachmentType and it:getAttachmentType() or nil
+        if kind and kind ~= "" then break end
+        kind = nil
+    end
+    if not kind then return end
+    for fullType in pairs(IT.TYPES) do
+        local script = sm:FindItem(fullType)
+        if script then script:DoParam("AttachmentType = " .. kind) end
+    end
+    print("[InsulatedThermos] thermoses attach like " .. kind)
+end
+Events.OnGameBoot.Add(function() pcall(attachLikeBottle) end)
+if Events.OnServerStarted then Events.OnServerStarted.Add(function() pcall(attachLikeBottle) end) end
