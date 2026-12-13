@@ -57,9 +57,9 @@ local function panelAlpha() return (tonumber(get(opt.panel, 45)) or 45) / 100 en
 -- ---------------------------------------------------------------------------------------------------------------
 -- each bar: coloured icon, its colour, and the moodle that goes with it
 local MOODLE = "media/ui/Moodles/128/"
-local OWN = DIR .. "icons/"
+local OWN = DIR .. "icons/ssnl_"
 local BARS = {
-    health = { icon = OWN .. "health.png", c = { 0.85, 0.25, 0.25 }, moodle = "Injured" },
+    health = { icon = OWN .. "health.png", c = { 0.85, 0.25, 0.25 }, moodle = "Injured", byValue = true },  -- colour by value: green when healthy
     endurance = { icon = MOODLE .. "Status_DifficultyBreathing.png", c = { 0.35, 0.75, 0.85 }, moodle = "Endurance" },
     hunger = { icon = MOODLE .. "Status_Hunger.png", c = { 0.95, 0.6, 0.2 }, moodle = "Hungry" },
     thirst = { icon = MOODLE .. "Status_Thirst.png", c = { 0.3, 0.6, 0.95 }, moodle = "Thirst" },
@@ -155,7 +155,10 @@ local function barColour(player, name, ssColour, mode)
     if mode == 1 then return ssColour end
     local def = BARS[name]
     if not def then return ssColour end
-    if mode == 2 then return { r = def.c[1], g = def.c[2], b = def.c[3] } end
+    if mode == 2 then
+        if def.byValue then return ssColour end
+        return { r = def.c[1], g = def.c[2], b = def.c[3] }
+    end
     local ok, lvl, gbn = pcall(moodleState, player, def)
     if not ok or lvl == nil then return ssColour end
     if lvl <= 0 then return GREY end
