@@ -6,7 +6,7 @@
 --   * Hygiene need       (Lifestyle: Hobbies)
 --   * Bladder need       (Lifestyle: Hobbies)
 -- Each bar is only added when its mod is active.
--- Also fixes Simple Status' stress bar (stress + nicotine withdrawal, like the game's moodle).
+-- Also fixes Simple Status' stress and sickness bars to show what the game's moodles use.
 -- Both only read values those mods already keep on the player; nothing is changed.
 
 require "SimpleStatus"
@@ -205,22 +205,41 @@ local function sortBars()
     for i, name in ipairs(sorted) do values[i] = name end
 end
 
--- Fix for Simple Status' stress bar: in B42 (42.22) the game's stress moodle uses the stress plus the nicotine
--- withdrawal (Stats:getNicotineStress(), up to 100), but Simple Status still reads only the stress, so a
--- smoker without tobacco saw a stressed moodle and a low or empty bar. The bar now shows what the moodle uses.
-local function fixStress()
+-- Fixes for Simple Status' stress and sickness bars, so they show the same value the game's moodles use
+-- (B42.22, read from the game's Moodle code):
+--   * Stress moodle: Stats:getNicotineStress() = stress + nicotine withdrawal, up to 100. Simple Status read
+--     only the stress, so a smoker without tobacco had a stressed moodle and a low or empty bar.
+--   * Sick moodle: BodyDamage:getApparentInfectionLevel() / 100 (the highest of food sickness, zombie
+--     infection and zombie fever) + sickness. Simple Status read only the sickness, so food poisoning
+--     (also from corpses) or an infection showed the Sick moodle with an empty bar.
+-- If those game functions are missing, the bars go back to Simple Status' own value.
+local function clampPercent(v) return math.floor(math.max(0, math.min(1, v)) * 100 + 0.5) end
+
+local function fixMoodleBars()
     local okStats, stats = pcall(require, "ss.stats")
-    if not okStats or type(stats) ~= "table" or type(stats.stress) ~= "table" then return end
-    if stats.stress.ssenFixed then return end
-    local oldFn = stats.stress.valueFn
-    stats.stress.valueFn = function(player)
-        local ok, v = pcall(function() return player:getStats():getNicotineStress() end)
-        if ok and type(v) == "number" then return math.floor(v * 100 + 0.5) end
-        return oldFn and oldFn(player) or 0
+    if not okStats or type(stats) ~= "table" then return end
+    if type(stats.stress) == "table" and not stats.stress.ssenFixed then
+        local oldFn = stats.stress.valueFn
+        stats.stress.valueFn = function(player)
+            local ok, v = pcall(function() return player:getStats():getNicotineStress() end)
+            if ok and type(v) == "number" then return clampPercent(v) end
+            return oldFn and oldFn(player) or 0
+        end
+        stats.stress.ssenFixed = true
     end
-    stats.stress.ssenFixed = true
+    if type(stats.sickness) == "table" and not stats.sickness.ssenFixed then
+        local oldFn = stats.sickness.valueFn
+        stats.sickness.valueFn = function(player)
+            local ok, v = pcall(function()
+                return player:getBodyDamage():getApparentInfectionLevel() / 100 + player:getStats():get(CharacterStat.SICKNESS)
+            end)
+            if ok and type(v) == "number" then return clampPercent(v) end
+            return oldFn and oldFn(player) or 0
+        end
+        stats.sickness.ssenFixed = true
+    end
 end
-pcall(fixStress)
+pcall(fixMoodleBars)
 
 local function tidy()
     pcall(addSeparators)
