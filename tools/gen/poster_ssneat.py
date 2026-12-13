@@ -22,5 +22,5 @@ for i,(ic,name,v,col,val) in enumerate(rows):
     for dx,dy in ((-2,0),(2,0),(0,-2),(0,2)):
         p.text(bx+20+dx,y+H//2+dy,name,34,(0,0,0),'lm'); p.text(bx+bl-20+dx,y+H//2+dy,val,30,(0,0,0),'rm')
     p.text(bx+20,y+H//2,name,34,WHITE,'lm'); p.text(bx+bl-20,y+H//2,val,30,WHITE,'rm')
-p.band("NEATUI LOOK","Colour icons, moodle colours, options",color=BLUE,tc=WHITE)
+p.band("NEATUI LOOK","Colour icons, moodle colours, neat menu",color=BLUE,tc=WHITE)
 p.save('/home/claude/pzrepo/mods/SimpleStatusNeatLook/Contents/mods/SimpleStatusNeatLook/42/poster.png','/home/claude/pzrepo/mods/SimpleStatusNeatLook/preview.png')

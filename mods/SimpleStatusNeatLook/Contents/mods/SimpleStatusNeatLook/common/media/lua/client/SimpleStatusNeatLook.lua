@@ -5,6 +5,7 @@
 -- and key bindings as Simple Status; only the drawing of the horizontal bars and the panel changes. The
 -- vertical mode is left as Simple Status draws it. Nothing is saved: removing the mod restores the old look.
 -- Mod options: show the icons or not, coloured or Simple Status' white icons, panel opacity (0 = no panel),
+-- the right-click menu with the same look and an icon on every option,
 -- and the bar colour: Simple Status' own, each bar's moodle colour, or the moodle level colour (like the
 -- background of the game's moodles: grey without moodle, yellow to red when bad, greens when good).
 
@@ -38,6 +39,7 @@ do
         opt.mode:addItem(getText("UI_SSNL_BarColour_Moodle"), true)
         opt.mode:addItem(getText("UI_SSNL_BarColour_Level"), false)
         opt.panel = o:addSlider("PanelOpacity", getText("UI_SSNL_PanelOpacity"), 0, 100, 5, 45, getText("UI_SSNL_PanelOpacity_tip"))
+        opt.menu = o:addTickBox("NeatMenu", getText("UI_SSNL_NeatMenu"), true, getText("UI_SSNL_NeatMenu_tip"))
     end
 end
 local function get(o, default)
@@ -49,6 +51,7 @@ end
 local function showIcons() return get(opt.icons, true) ~= false end
 local function colourIcons() return get(opt.color, true) ~= false end
 local function barMode() return tonumber(get(opt.mode, 2)) or 2 end          -- 1 Simple Status, 2 moodle, 3 level
+local function neatMenu() return get(opt.menu, true) ~= false end
 local function panelAlpha() return (tonumber(get(opt.panel, 45)) or 45) / 100 end
 
 -- ---------------------------------------------------------------------------------------------------------------
@@ -288,6 +291,119 @@ function SSBar:renderHBars()
         end
         self:drawTextWithShadow(title, barX + 6, y)
         self:drawTextWithShadow(valueText, barX + barL - getTextManager():MeasureStringX(self.font, valueText) - 8, y)
+    end
+end
+
+-- ---------------------------------------------------------------------------------------------------------------
+-- right-click menu: same rounded look, and an icon on every option. Simple Status' menu is the game's
+-- context menu; only the menus it opens are marked (the mark goes away when the game clears the menu for
+-- anything else), so other right-click menus keep their normal look. An option that is off shows its icon
+-- dimmed, one that is on shows it lit with a small green tick.
+local MENU_ICON = {
+    optClickVertical = OWN .. "vertical.png",
+    optClickRuler = OWN .. "ruler.png",
+}
+local FONT_ICON = { Small = OWN .. "font_small.png", Medium = OWN .. "font_medium.png", Large = OWN .. "font_large.png" }
+local menuTex = {}
+local function MT(path)
+    if menuTex[path] == nil then menuTex[path] = getTexture(path) or false end
+    return menuTex[path] or nil
+end
+local DIM = { r = 0.35, g = 0.35, b = 0.38 }
+
+local function decorate(bar, menu)
+    menu.ssnlNeat = true
+    for _, o in ipairs(menu.options or {}) do
+        local t
+        local f = o.onSelect
+        if f == nil and o.subOption ~= nil then
+            -- "[ Options ]" in the main menu, "Font size" in the options
+            t = MT(menu.parent == nil and (OWN .. "options.png") or (OWN .. "fontsize.png"))
+        elseif f == bar.optClick or f == bar.optClickToggle then
+            t = iconOf(o.param1)
+        elseif f == bar.optClickFontSize then
+            t = MT(FONT_ICON[o.param1] or (OWN .. "fontsize.png"))
+        elseif f == bar.optClickVertical then
+            t = MT(MENU_ICON.optClickVertical)
+        elseif f == bar.optClickRuler then
+            t = MT(MENU_ICON.optClickRuler)
+        end
+        if t then o.iconTexture = t end
+        if o.checkMark ~= nil then
+            o.ssnlOn = o.checkMark and true or false
+            o.checkMark = nil
+            if o.iconTexture and not o.ssnlOn then o.color = DIM end
+        end
+    end
+end
+
+local oldOpenMenu = SSBar.openSettingsMenu
+if oldOpenMenu then
+    function SSBar:openSettingsMenu()
+        oldOpenMenu(self)
+        if not neatMenu() then return end
+        local ok, err = pcall(function()
+            local root = getPlayerContextMenu(self.player:getPlayerNum())
+            if not root or root:isEmpty() then return end
+            decorate(self, root)
+            for _, sub in pairs(root.instanceMap or {}) do decorate(self, sub) end
+        end)
+        if not ok then print("[SimpleStatusNeatLook] menu: " .. tostring(err)) end
+    end
+end
+
+local oldClear = ISContextMenu.clear
+function ISContextMenu:clear()
+    self.ssnlNeat = nil
+    return oldClear(self)
+end
+
+local function noop() end
+local oldMenuRender = ISContextMenu.render
+function ISContextMenu:render()
+    if not self.ssnlNeat or self:isEmpty() then return oldMenuRender(self) end
+
+    local dy = (self:getScrollHeight() > self:getScrollAreaHeight()) and self.scrollIndicatorHgt or 0
+    ninePatch(self, 0, dy - self:getYScroll(), self.width, self.height - dy * 2, 0.9, 0.06, 0.06, 0.07)
+
+    -- the game's menu drawing, with its square background, icon column and borders left out and the
+    -- highlighted option drawn as a rounded pill
+    local realRect = ISContextMenu.drawRect
+    local itemHgt, width = self.itemHgt, self.width
+    self.drawRect = function(me, x, y, w, h, a, r, g, b)
+        if w == width and h == itemHgt then
+            if r == 1 and g == 1 and b == 1 then
+                threePatch(me, "Fill_", 3, y + 2, w - 6, h - 4, a * 0.35, 1, 1, 1)          -- blinking option
+            elseif a >= 0.5 then
+                threePatch(me, "Fill_", 3, y + 2, w - 6, h - 4, 0.55, 0.3, 0.5, 0.8)        -- mouse over
+            else
+                threePatch(me, "Fill_", 3, y + 2, w - 6, h - 4, 0.3, 0.3, 0.3, 0.35)       -- mouse over, disabled
+            end
+        elseif h == 1 or h == self.scrollIndicatorHgt then
+            realRect(me, x, y, w, h, a, r, g, b)                                           -- separator, scroll bars
+        end
+    end
+    self.drawRectBorder = noop
+    self.drawRectBorderStatic = noop
+    local ok, err = pcall(oldMenuRender, self)
+    self.drawRect = nil
+    self.drawRectBorder = nil
+    self.drawRectBorderStatic = nil
+    if not ok then print("[SimpleStatusNeatLook] menu render: " .. tostring(err)); return end
+
+    -- ticks for the options that are on
+    local iconSize = itemHgt - 12
+    local tick = self.tickTexture
+    local gc = getCore():getGoodHighlitedColor()
+    local y = self.padTopBottom + dy
+    local bottom = self.scrollIndicatorHgt + self.padTopBottom + self:getScrollAreaHeight()
+    local s = math.floor(iconSize * 0.6)
+    for _, o in ipairs(self.options) do
+        local sy = y + self:getYScroll()
+        if o.ssnlOn and tick and sy >= 0 and sy + itemHgt <= bottom then
+            self:drawTextureScaledAspect(tick, 2 + iconSize - s + 3, y + 6 + iconSize - s + 3, s, s, 1, gc:getR(), gc:getG(), gc:getB())
+        end
+        y = y + itemHgt
     end
 end
 
