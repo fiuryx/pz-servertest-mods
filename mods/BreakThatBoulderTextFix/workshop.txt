@@ -1,4 +1,5 @@
 version=1
+id=3855863791
 title=Break that Boulder - Translatable Texts
 description=[h1]Break that Boulder - Translatable Texts[/h1]
 description=Small patch for [b]Break that Boulder![/b] (required).
@@ -11,5 +12,5 @@ description=[*]Nothing else changes: tools, times, loot and multiplayer behaviou
 description=[/list]
 description=
 description=Client-side, works in singleplayer and multiplayer, can be added or removed at any time. Load it after Break that Boulder!. All credit for Break that Boulder! goes to its author.
-tags=Build 42;Misc;Multiplayer;Translation
+tags=Build 42;Misc;Multiplayer
 visibility=public
