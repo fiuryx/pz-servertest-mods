@@ -308,6 +308,23 @@ function SSBar:renderHBars()
     end
 end
 
+-- the same temperature bar standing up: hot at the top, cold at the bottom
+local function drawTempBarV(self, percent, x, y, barw, barl)
+    local radius, dark = 20, 0.6
+    threePatchV(self, "Track_", x, y, barw, barl, 1.0, 1.0, 1.0, 1.0)
+    threePatchV(self, "ssnlTemp_", x, y, barw, barl, 0.85, 1.0, 1.0, 1.0)
+    local v = round(PZMath.clampFloat(percent * barl, radius, barl - radius))   -- from the bottom
+    local belowH = v - radius
+    if belowH > 2 then
+        local hh = math.max(belowH, math.min(barl, barw))
+        threePatchV(self, "Fill_", x, y + barl - hh, barw, hh, dark, 0, 0, 0)
+    end
+    local aboveH = barl - v - radius
+    if aboveH > 2 then
+        threePatchV(self, "Fill_", x, y, barw, math.max(aboveH, math.min(barl, barw)), dark, 0, 0, 0)
+    end
+end
+
 -- vertical layout: the same columns as Simple Status (so its mouse-over tooltip still finds them), with the
 -- rounded track and fill growing from the bottom, the icon under each bar and the same options as horizontal
 function SSBar:renderVBars()
@@ -326,15 +343,18 @@ function SSBar:renderVBars()
         local c, percent, _type, name, ruler = v[3], v[4], v[5], v[6], v[7]
         local x = (w + 3) * i - w
         c = colours[i] or c
-        if _type == "temp" then percent = 1 end
 
-        threePatchV(self, "Track_", x, 3, w, barL, 1.0, 1.0, 1.0, 1.0)
-        local fillH = round(percent * barL)
-        if fillH > 0 then
-            fillH = math.max(fillH, math.min(barL, w))
-            threePatchV(self, "Fill_", x, 3 + barL - fillH, w, fillH, 0.8, c.r, c.g, c.b)
+        if _type == "temp" then
+            drawTempBarV(self, percent, x, 3, w, barL)
+        else
+            threePatchV(self, "Track_", x, 3, w, barL, 1.0, 1.0, 1.0, 1.0)
+            local fillH = round(percent * barL)
+            if fillH > 0 then
+                fillH = math.max(fillH, math.min(barL, w))
+                threePatchV(self, "Fill_", x, 3 + barL - fillH, w, fillH, 0.8, c.r, c.g, c.b)
+            end
         end
-        if ruler and self.config.isRulerOn then
+        if ruler and self.config.isRulerOn and _type ~= "temp" then
             for _, r in ipairs(ruler) do
                 self:drawRuler(x, 3, r / 100.0)
             end
