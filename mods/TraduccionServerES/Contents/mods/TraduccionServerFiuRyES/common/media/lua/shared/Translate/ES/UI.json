@@ -8187,5 +8187,10 @@
     "UI_SSNL_PanelOpacity_tip": "Opacidad del panel oscuro detrás de las barras, en porcentaje. 0: sin panel, totalmente transparente.",
     "UI_SSNL_NeatMenu": "Menú del botón derecho Neat",
     "UI_SSNL_NeatMenu_tip": "El menú del botón derecho de las barras con el mismo aspecto redondeado y un icono en cada opción.",
-    "UI_SSNL_Orientation": "Vertical / Horizontal"
+    "UI_SSNL_Orientation": "Vertical / Horizontal",
+    "UI_BTB_Break": "Romper roca",
+    "UI_BTB_Size_small": "pequeña",
+    "UI_BTB_Size_medium": "mediana",
+    "UI_BTB_Size_large": "grande",
+    "UI_BTB_NeedPickaxe": "necesitas un pico"
 }

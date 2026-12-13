@@ -1,0 +1,15 @@
+version=1
+title=Break that Boulder - Translatable Texts
+description=[h1]Break that Boulder - Translatable Texts[/h1]
+description=Small patch for [b]Break that Boulder![/b] (required).
+description=
+description=[list]
+description=[*]Break that Boulder! writes its right-click option in English inside its code ("Break Boulder (medium)", "... - requires a pickaxe"), so it cannot be translated.
+description=[*]This patch renames that option with translation keys: the option name, the boulder size and the pickaxe notice. English and Spanish included; other languages only need a UI.json with the UI_BTB_ keys.
+description=[*]Without a pickaxe the option shows greyed out, as not available.
+description=[*]Nothing else changes: tools, times, loot and multiplayer behaviour are Break that Boulder!'s own.
+description=[/list]
+description=
+description=Client-side, works in singleplayer and multiplayer, can be added or removed at any time. Load it after Break that Boulder!. All credit for Break that Boulder! goes to its author.
+tags=Build 42;Misc;Multiplayer;Translation
+visibility=public

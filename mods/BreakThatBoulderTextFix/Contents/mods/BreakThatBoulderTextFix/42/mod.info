@@ -1,0 +1,7 @@
+name=Break that Boulder - Translatable Texts
+id=BreakThatBoulderTextFix
+require=\BreakThatBoulder
+loadModAfter=\BreakThatBoulder
+description=Makes the right-click option of Break that Boulder! translatable (name, boulder size and the pickaxe notice). Requires Break that Boulder!.
+poster=poster.png
+versionMin=42.0
