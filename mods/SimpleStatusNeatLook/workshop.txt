@@ -1,4 +1,5 @@
 version=1
+id=3855287233
 title=Simple Status - Neat Look (B42)
 description=[h1]Simple Status - Neat Look (B42)[/h1]
 description=Gives the horizontal bars of [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2867431511]Simple Status[/url] the look of the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3508537032]NeatUI Framework[/url] mods (Neat Crafting, Neat Building...):
