@@ -4,6 +4,9 @@
 -- its left (Simple Status only shows icons in vertical mode). Same values, colours, names, rulers, options
 -- and key bindings as Simple Status; only the drawing of the horizontal bars and the panel changes. The
 -- vertical mode is left as Simple Status draws it. Nothing is saved: removing the mod restores the old look.
+-- Mod options: show the icons or not, coloured or Simple Status' white icons, panel opacity (0 = no panel),
+-- and the bar colour: Simple Status' own, each bar's moodle colour, or the moodle level colour (like the
+-- background of the game's moodles: grey without moodle, yellow to red when bad, greens when good).
 
 local ok, SSBar = pcall(require, "ISSSBar")
 if not ok or type(SSBar) ~= "table" or not SSBar.renderHBars then
@@ -19,8 +22,155 @@ local function T(name)
     return tex[name] or nil
 end
 
-local PANEL_ALPHA = 0.45
-local GAP = 3           -- between icon and bar, and around the panel
+local GAP = 3           -- between icon and bar
+
+-- ---------------------------------------------------------------------------------------------------------------
+-- options
+local opt = {}
+do
+    local MO = PZAPI and PZAPI.ModOptions
+    if MO and MO.create then
+        local o = MO:create("SimpleStatusNeatLook", getText("UI_SSNL_Title"))
+        opt.icons = o:addTickBox("ShowIcons", getText("UI_SSNL_ShowIcons"), true, getText("UI_SSNL_ShowIcons_tip"))
+        opt.color = o:addTickBox("ColourIcons", getText("UI_SSNL_ColourIcons"), true, getText("UI_SSNL_ColourIcons_tip"))
+        opt.mode = o:addComboBox("BarColour", getText("UI_SSNL_BarColour"), getText("UI_SSNL_BarColour_tip"))
+        opt.mode:addItem(getText("UI_SSNL_BarColour_SS"), false)
+        opt.mode:addItem(getText("UI_SSNL_BarColour_Moodle"), true)
+        opt.mode:addItem(getText("UI_SSNL_BarColour_Level"), false)
+        opt.panel = o:addSlider("PanelOpacity", getText("UI_SSNL_PanelOpacity"), 0, 100, 5, 45, getText("UI_SSNL_PanelOpacity_tip"))
+    end
+end
+local function get(o, default)
+    if not o then return default end
+    local ok, v = pcall(function() return o:getValue() end)
+    if ok and v ~= nil then return v end
+    return default
+end
+local function showIcons() return get(opt.icons, true) ~= false end
+local function colourIcons() return get(opt.color, true) ~= false end
+local function barMode() return tonumber(get(opt.mode, 2)) or 2 end          -- 1 Simple Status, 2 moodle, 3 level
+local function panelAlpha() return (tonumber(get(opt.panel, 45)) or 45) / 100 end
+
+-- ---------------------------------------------------------------------------------------------------------------
+-- each bar: coloured icon, its colour, and the moodle that goes with it
+local MOODLE = "media/ui/Moodles/128/"
+local OWN = DIR .. "icons/"
+local BARS = {
+    health = { icon = OWN .. "health.png", c = { 0.85, 0.25, 0.25 }, moodle = "Injured" },
+    endurance = { icon = MOODLE .. "Status_DifficultyBreathing.png", c = { 0.35, 0.75, 0.85 }, moodle = "Endurance" },
+    hunger = { icon = MOODLE .. "Status_Hunger.png", c = { 0.95, 0.6, 0.2 }, moodle = "Hungry" },
+    thirst = { icon = MOODLE .. "Status_Thirst.png", c = { 0.3, 0.6, 0.95 }, moodle = "Thirst" },
+    fatigue = { icon = MOODLE .. "Mood_Sleepy.png", c = { 0.55, 0.5, 0.9 }, moodle = "Tired" },
+    rest = { icon = MOODLE .. "Mood_Sleepy.png", c = { 0.55, 0.5, 0.9 }, moodle = "Tired" },
+    happy = { icon = MOODLE .. "Mood_Sad.png", c = { 0.95, 0.8, 0.3 }, moodle = "Unhappy" },
+    unhappy = { icon = MOODLE .. "Mood_Sad.png", c = { 0.4, 0.55, 0.9 }, moodle = "Unhappy" },
+    boredom = { icon = MOODLE .. "Mood_Bored.png", c = { 0.65, 0.65, 0.72 }, moodle = "Bored" },
+    pain = { icon = MOODLE .. "Mood_Pained.png", c = { 0.9, 0.45, 0.3 }, moodle = "Pain" },
+    panic = { icon = MOODLE .. "Mood_Panicked.png", c = { 0.9, 0.75, 0.3 }, moodle = "Panic" },
+    stress = { icon = MOODLE .. "Mood_Stressed.png", c = { 0.75, 0.4, 0.85 }, moodle = "Stress" },
+    sickness = { icon = MOODLE .. "Mood_Nauseous.png", c = { 0.5, 0.8, 0.3 }, moodle = "Sick" },
+    anger = { icon = MOODLE .. "Mood_Angry.png", c = { 0.9, 0.25, 0.2 }, moodle = "Angry" },
+    sanity = { icon = OWN .. "sanity.png", c = { 0.9, 0.55, 0.7 } },
+    proteins = { icon = OWN .. "proteins.png", c = { 0.8, 0.5, 0.3 } },
+    calories = { icon = OWN .. "calories.png", c = { 0.95, 0.55, 0.15 } },
+    carbohydrates = { icon = OWN .. "carbohydrates.png", c = { 0.85, 0.65, 0.3 } },
+    lipids = { icon = OWN .. "lipids.png", c = { 0.95, 0.8, 0.2 } },
+    dirtiness = { icon = OWN .. "dirtiness.png", c = { 0.6, 0.42, 0.25 } },
+    cleanliness = { icon = OWN .. "cleanliness.png", c = { 0.55, 0.8, 0.95 } },
+    weight = { icon = OWN .. "weight.png", c = { 0.55, 0.6, 0.7 } },
+    weight_capacity = { icon = MOODLE .. "Status_HeavyLoad.png", c = { 0.6, 0.55, 0.45 }, moodle = "HeavyLoad" },
+    bodytemp = { icon = MOODLE .. "Status_TemperatureHot.png", c = { 0.9, 0.4, 0.3 }, moodle = "Hyperthermia", moodle2 = "Hypothermia" },
+    bodyheatgen = { icon = OWN .. "bodyheatgen.png", c = { 0.95, 0.4, 0.2 } },
+    wetness = { icon = MOODLE .. "Status_Wet.png", c = { 0.35, 0.65, 0.9 }, moodle = "Wet" },
+    intoxication = { icon = MOODLE .. "Mood_Drunk.png", c = { 0.85, 0.6, 0.3 }, moodle = "Drunk" },
+    poison = { icon = OWN .. "poison.png", c = { 0.55, 0.85, 0.3 } },
+    food_sickness = { icon = MOODLE .. "Mood_Nauseous.png", c = { 0.6, 0.8, 0.3 }, moodle = "Sick" },
+    zombie_infection = { icon = OWN .. "zombie_infection.png", c = { 0.7, 0.15, 0.15 } },
+    zombie_fever = { icon = OWN .. "zombie_fever.png", c = { 0.9, 0.35, 0.2 } },
+    nicotine_withdrawal = { icon = OWN .. "nicotine_withdrawal.png", c = { 0.8, 0.65, 0.45 } },
+    fitness = { icon = OWN .. "fitness.png", c = { 0.35, 0.75, 0.95 } },
+    morale = { icon = OWN .. "morale.png", c = { 1.0, 0.8, 0.25 } },
+    discomfort = { icon = MOODLE .. "Mood_Discomfort.png", c = { 0.75, 0.55, 0.5 }, moodle = "Uncomfortable" },
+    idleness = { icon = OWN .. "idleness.png", c = { 0.75, 0.85, 0.95 } },
+    -- Simple Status - Extra Needs
+    defecation_need = { icon = "media/ui/DefecationNeed.png", c = { 0.6, 0.42, 0.22 }, mf = "DefecationNeed" },
+    alcohol_withdrawal = { icon = "media/ui/Moodles/AlcoholismWithdrawalMoodle.png", c = { 0.8, 0.55, 0.3 }, mf = "AlcoholicWithdrawalMoodle" },
+    sleep_schedule = { icon = "media/ui/Moodles/SleepHealthMoodle.png", c = { 0.45, 0.5, 0.85 }, mf = "SleepHealthMoodle" },
+    bladder_need = { icon = "media/ui/moodles/128/BladderNeed.png", c = { 0.9, 0.85, 0.35 }, ls = "BladderNeed" },
+    hygiene_need = { icon = "media/ui/moodles/128/HygieneBad.png", c = { 0.55, 0.8, 0.95 }, ls = "HygieneBad" },
+}
+
+local GREY = { r = 0.5, g = 0.5, b = 0.52 }
+local GOOD = { { r = 0.55, g = 0.8, b = 0.45 }, { r = 0.45, g = 0.8, b = 0.35 }, { r = 0.35, g = 0.85, b = 0.3 }, { r = 0.25, g = 0.9, b = 0.25 } }
+local BAD = { { r = 0.95, g = 0.8, b = 0.3 }, { r = 0.95, g = 0.6, b = 0.25 }, { r = 0.95, g = 0.4, b = 0.2 }, { r = 0.9, g = 0.15, b = 0.15 } }
+
+local moodleTypes = {}
+local function moodleType(name)
+    if moodleTypes[name] == nil then
+        moodleTypes[name] = false
+        pcall(function()
+            local values = Registries.MOODLE_TYPE:values()
+            for i = 0, values:size() - 1 do
+                local t = values:get(i)
+                if t:getTranslationName() == name then moodleTypes[name] = t; break end
+            end
+        end)
+    end
+    return moodleTypes[name] or nil
+end
+
+-- level (0..4) and good (1) / bad (2) of the moodle that goes with a bar, or nil when it has none
+local function moodleState(player, def)
+    if def.moodle then
+        local m = player:getMoodles()
+        local best, gbn = 0, 0
+        for _, n in ipairs({ def.moodle, def.moodle2 }) do
+            local t = moodleType(n)
+            if t then
+                local l = tonumber(m:getMoodleLevel(t)) or 0
+                if l > best then best, gbn = l, tonumber(m:getGoodBadNeutral(t)) or 0 end
+            end
+        end
+        return best, gbn
+    elseif def.mf then
+        if not (MF and MF.getMoodle) then return nil end
+        local mm = MF.getMoodle(def.mf, player:getPlayerNum())
+        if not mm then return nil end
+        return mm:getLevel(), mm:getGoodBadNeutral()
+    elseif def.ls then
+        local t = player:getModData().LSMoodles
+        local e = t and t[def.ls]
+        if type(e) ~= "table" then return 0, 0 end
+        local v = tonumber(e.Value) or 0
+        local l = v >= 0.7 and 4 or v >= 0.5 and 3 or v >= 0.3 and 2 or v >= 0.15 and 1 or 0
+        return l, 2
+    end
+    return nil
+end
+
+local function barColour(player, name, ssColour, mode)
+    if mode == 1 then return ssColour end
+    local def = BARS[name]
+    if not def then return ssColour end
+    if mode == 2 then return { r = def.c[1], g = def.c[2], b = def.c[3] } end
+    local ok, lvl, gbn = pcall(moodleState, player, def)
+    if not ok or lvl == nil then return ssColour end
+    if lvl <= 0 then return GREY end
+    return (gbn == 1 and GOOD or BAD)[math.min(4, lvl)]
+end
+
+-- after Simple Status refreshes its values (every 10 frames), the colours are worked out once for those frames
+local oldPrepare = SSBar.prepareBarInfo
+function SSBar:prepareBarInfo()
+    oldPrepare(self)
+    local mode = barMode()
+    self.ssnlColours = {}
+    if mode ~= 1 and self.player then
+        for i, v in ipairs(self.barInfo or {}) do
+            if v[5] ~= "temp" then self.ssnlColours[i] = barColour(self.player, v[6], v[3], mode) end
+        end
+    end
+end
 
 local function threePatch(panel, prefix, x, y, w, h, a, r, g, b)
     if NeatTool and NeatTool.ThreePatch then
@@ -45,6 +195,13 @@ local function ninePatch(panel, x, y, w, h, a, r, g, b)
 end
 
 local function iconOf(name)
+    if colourIcons() then
+        local def = BARS[name]
+        if def then
+            if def._tex == nil then def._tex = getTexture(def.icon) or false end
+            if def._tex then return def._tex end
+        end
+    end
     local bar = stats[name]
     if not bar then return nil end
     local t = bar._tex
@@ -62,7 +219,8 @@ local oldAdjust = SSBar.adjustWindowSize
 function SSBar:adjustWindowSize()
     oldAdjust(self)
     if not self.config.isVertical then
-        self:setWidth(self.barLength + self.config.barWidth + GAP + 6)
+        local iconW = showIcons() and (self.config.barWidth + GAP) or 0
+        self:setWidth(self.barLength + iconW + 6)
     end
 end
 
@@ -94,17 +252,24 @@ end
 function SSBar:renderHBars()
     local barInfo = self.barInfo
     local h = self.config.barWidth
-    local barX = 3 + h + GAP
+    local icons = showIcons()
+    local barX = icons and (3 + h + GAP) or 3
     local barL = self.barLength
+    if self.width ~= barL + barX + 3 then self:adjustWindowSize() end
 
-    ninePatch(self, 0, 0, self.width, self.height, PANEL_ALPHA, 0, 0, 0)
+    local a = panelAlpha()
+    if a > 0 then ninePatch(self, 0, 0, self.width, self.height, a, 0, 0, 0) end
+    local colours = self.ssnlColours or {}
 
     for i, v in ipairs(barInfo) do
         local title, valueText, c, percent, _type, name, ruler = v[1], v[2], v[3], v[4], v[5], v[6], v[7]
         local y = (h + 3) * i - h
 
-        local icon = iconOf(name)
-        if icon then self:drawTextureScaled(icon, 3, y, h, h, 1.0, 1.0, 1.0, 1.0) end
+        if icons then
+            local icon = iconOf(name)
+            if icon then self:drawTextureScaled(icon, 3, y, h, h, 1.0, 1.0, 1.0, 1.0) end
+        end
+        c = colours[i] or c
 
         if _type == "temp" then
             drawTempBar(self, percent, barX, y, barL, h)

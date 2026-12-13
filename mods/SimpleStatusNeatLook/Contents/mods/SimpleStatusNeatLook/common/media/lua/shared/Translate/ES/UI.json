@@ -1,0 +1,14 @@
+{
+    "UI_SSNL_Title": "Simple Status - Neat Look",
+    "UI_SSNL_ShowIcons": "Mostrar iconos",
+    "UI_SSNL_ShowIcons_tip": "Muestra el icono de cada barra a su izquierda.",
+    "UI_SSNL_ColourIcons": "Iconos a color",
+    "UI_SSNL_ColourIcons_tip": "Iconos a color (los de los moodles del juego y los nuestros). Desactivado: los iconos blancos de Simple Status.",
+    "UI_SSNL_BarColour": "Color de las barras",
+    "UI_SSNL_BarColour_tip": "Simple Status: sus propios colores. Color del moodle: cada barra siempre del color de su moodle. Nivel del moodle: como los moodles del juego, gris sin moodle, de amarillo a rojo si es malo y verdes si es bueno.",
+    "UI_SSNL_BarColour_SS": "Simple Status",
+    "UI_SSNL_BarColour_Moodle": "Color del moodle",
+    "UI_SSNL_BarColour_Level": "Nivel del moodle",
+    "UI_SSNL_PanelOpacity": "Opacidad del panel",
+    "UI_SSNL_PanelOpacity_tip": "Opacidad del panel oscuro detrás de las barras, en porcentaje. 0: sin panel, totalmente transparente."
+}
