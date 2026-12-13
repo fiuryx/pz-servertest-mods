@@ -6,6 +6,7 @@
 --   * Hygiene need       (Lifestyle: Hobbies)
 --   * Bladder need       (Lifestyle: Hobbies)
 -- Each bar is only added when its mod is active.
+-- Also fixes Simple Status' stress bar (stress + nicotine withdrawal, like the game's moodle).
 -- Both only read values those mods already keep on the player; nothing is changed.
 
 require "SimpleStatus"
@@ -203,6 +204,23 @@ local function sortBars()
     for i = #values, 1, -1 do values[i] = nil end
     for i, name in ipairs(sorted) do values[i] = name end
 end
+
+-- Fix for Simple Status' stress bar: in B42 (42.22) the game's stress moodle uses the stress plus the nicotine
+-- withdrawal (Stats:getNicotineStress(), up to 100), but Simple Status still reads only the stress, so a
+-- smoker without tobacco saw a stressed moodle and a low or empty bar. The bar now shows what the moodle uses.
+local function fixStress()
+    local okStats, stats = pcall(require, "ss.stats")
+    if not okStats or type(stats) ~= "table" or type(stats.stress) ~= "table" then return end
+    if stats.stress.ssenFixed then return end
+    local oldFn = stats.stress.valueFn
+    stats.stress.valueFn = function(player)
+        local ok, v = pcall(function() return player:getStats():getNicotineStress() end)
+        if ok and type(v) == "number" then return math.floor(v * 100 + 0.5) end
+        return oldFn and oldFn(player) or 0
+    end
+    stats.stress.ssenFixed = true
+end
+pcall(fixStress)
 
 local function tidy()
     pcall(addSeparators)
