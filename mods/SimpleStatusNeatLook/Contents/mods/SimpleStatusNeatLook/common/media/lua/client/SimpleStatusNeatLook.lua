@@ -250,20 +250,44 @@ end
 
 -- temperature bars (body temperature, body heat): Simple Status draws the game's square heat bar; here it is a
 -- rounded bar like the rest with a softer blue-green-yellow-red gradient, darkened outside the current value
+local TEMP_RADIUS, TEMP_DARK, TEMP_FADE = 20, 0.6, 10
+
+-- darkens one end of a rounded bar, from the rounded end up to "len", with a straight soft edge inside
+-- (a whole rounded pill there looked like an oval). side: "L", "R" (horizontal), "B", "T" (vertical)
+local function darkEnd(self, side, x, y, w, h, len)
+    local horizontal = side == "L" or side == "R"
+    local cap = horizontal and math.floor(h / 2) or math.floor(w / 2)
+    if len < cap then return end
+    local fade = math.min(TEMP_FADE, len - cap)
+    local solid = len - cap - fade
+    local a = TEMP_DARK
+    if side == "L" then
+        self:drawTextureScaled(T("Fill_L"), x, y, cap, h, a, 0, 0, 0)
+        if solid > 0 then self:drawTextureScaled(T("Fill_M"), x + cap, y, solid, h, a, 0, 0, 0) end
+        if fade > 0 then self:drawTextureScaled(T("ssnlFade_R"), x + cap + solid, y, fade, h, a, 0, 0, 0) end
+    elseif side == "R" then
+        self:drawTextureScaled(T("Fill_R"), x + w - cap, y, cap, h, a, 0, 0, 0)
+        if solid > 0 then self:drawTextureScaled(T("Fill_M"), x + w - cap - solid, y, solid, h, a, 0, 0, 0) end
+        if fade > 0 then self:drawTextureScaled(T("ssnlFade_L"), x + w - len, y, fade, h, a, 0, 0, 0) end
+    elseif side == "B" then
+        self:drawTextureScaled(T("Fill_B"), x, y + h - cap, w, cap, a, 0, 0, 0)
+        if solid > 0 then self:drawTextureScaled(T("Fill_VM"), x, y + h - cap - solid, w, solid, a, 0, 0, 0) end
+        if fade > 0 then self:drawTextureScaled(T("ssnlFade_U"), x, y + h - len, w, fade, a, 0, 0, 0) end
+    else -- "T"
+        self:drawTextureScaled(T("Fill_T"), x, y, w, cap, a, 0, 0, 0)
+        if solid > 0 then self:drawTextureScaled(T("Fill_VM"), x, y + cap, w, solid, a, 0, 0, 0) end
+        if fade > 0 then self:drawTextureScaled(T("ssnlFade_D"), x, y + cap + solid, w, fade, a, 0, 0, 0) end
+    end
+end
+
+-- temperature bars (body temperature, body heat): Simple Status draws the game's square heat bar; here it is a
+-- rounded bar like the rest with a softer blue-green-yellow-red gradient, darkened away from the current value
 local function drawTempBar(self, percent, x, y, barl, barw)
-    local radius, dark = 20, 0.6
     threePatch(self, "Track_", x, y, barl, barw, 1.0, 1.0, 1.0, 1.0)
     threePatch(self, "ssnlTemp_", x, y, barl, barw, 0.85, 1.0, 1.0, 1.0)
-    local v = round(PZMath.clampFloat(percent * barl, radius, barl - radius))
-    local leftW = v - radius
-    if leftW > 2 then
-        threePatch(self, "Fill_", x, y, math.max(leftW, math.min(barl, barw)), barw, dark, 0, 0, 0)
-    end
-    local rightW = barl - v - radius
-    if rightW > 2 then
-        local w = math.max(rightW, math.min(barl, barw))
-        threePatch(self, "Fill_", x + barl - w, y, w, barw, dark, 0, 0, 0)
-    end
+    local v = round(PZMath.clampFloat(percent * barl, TEMP_RADIUS, barl - TEMP_RADIUS))
+    darkEnd(self, "L", x, y, barl, barw, v - TEMP_RADIUS)
+    darkEnd(self, "R", x, y, barl, barw, barl - v - TEMP_RADIUS)
 end
 
 function SSBar:renderHBars()
@@ -310,19 +334,11 @@ end
 
 -- the same temperature bar standing up: hot at the top, cold at the bottom
 local function drawTempBarV(self, percent, x, y, barw, barl)
-    local radius, dark = 20, 0.6
     threePatchV(self, "Track_", x, y, barw, barl, 1.0, 1.0, 1.0, 1.0)
     threePatchV(self, "ssnlTemp_", x, y, barw, barl, 0.85, 1.0, 1.0, 1.0)
-    local v = round(PZMath.clampFloat(percent * barl, radius, barl - radius))   -- from the bottom
-    local belowH = v - radius
-    if belowH > 2 then
-        local hh = math.max(belowH, math.min(barl, barw))
-        threePatchV(self, "Fill_", x, y + barl - hh, barw, hh, dark, 0, 0, 0)
-    end
-    local aboveH = barl - v - radius
-    if aboveH > 2 then
-        threePatchV(self, "Fill_", x, y, barw, math.max(aboveH, math.min(barl, barw)), dark, 0, 0, 0)
-    end
+    local v = round(PZMath.clampFloat(percent * barl, TEMP_RADIUS, barl - TEMP_RADIUS))   -- from the bottom
+    darkEnd(self, "B", x, y, barw, barl, v - TEMP_RADIUS)
+    darkEnd(self, "T", x, y, barw, barl, barl - v - TEMP_RADIUS)
 end
 
 -- vertical layout: the same columns as Simple Status (so its mouse-over tooltip still finds them), with the
