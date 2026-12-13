@@ -29,6 +29,7 @@ description=[*]2: coloured icons, options for icons, bar colour and panel opacit
 description=[*]3: neat right-click menu with icons.
 description=[*]4: the health bar shows its heart icon (the game had another picture with the same name) and is green when healthy with the moodle colours.
 description=[*]5: the vertical mode with the same look and options as the horizontal one; the menu option is now "Vertical / Horizontal", with an icon for the layout in use.
+description=[*]6: the temperature and body heat bars are rounded like the rest, with a softer gradient.
 description=[/list]
 tags=Build 42;Interface;Misc;Multiplayer
 visibility=public

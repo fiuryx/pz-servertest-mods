@@ -6,6 +6,7 @@
 --   * Hygiene need       (Lifestyle: Hobbies)
 --   * Bladder need       (Lifestyle: Hobbies)
 -- Each bar is only added when its mod is active.
+-- Also sets which bars a new character starts with (see DEFAULT_SHOWN).
 -- Also fixes Simple Status' stress and sickness bars to show what the game's moodles use.
 -- Both only read values those mods already keep on the player; nothing is changed.
 
@@ -35,7 +36,7 @@ local function needColor(p)
 end
 
 local function makeStat(percentFn)
-    local stat = { type = "custom", shown = false }  -- hidden by default; enable from the Simple Status menu
+    local stat = { type = "custom", shown = false }  -- see DEFAULT_SHOWN below for the ones shown by default
     -- ruler: marks at 25/50/75 (where the colour changes) and, above all, makes Simple
     -- Status draw the separator line above the bar like it does for its own needs
     stat.ruler = { 25, 50, 75 }
@@ -146,6 +147,34 @@ end
 
 local ok, err = pcall(register)
 if not ok then print("[SimpleStatusExtraNeeds] " .. tostring(err)) end
+
+-- Default bars for players who have not chosen their own yet (Simple Status keeps each player's choice;
+-- these only decide what a new character starts with): the needs, illness, addictions, temperature and
+-- weight. Bars of mods that are not active simply do not exist, so they are not shown.
+local DEFAULT_SHOWN = {
+    health = true, hunger = true, thirst = true,
+    defecation_need = true, bladder_need = true,
+    sickness = true, food_sickness = true, intoxication = true, zombie_infection = true, zombie_fever = true,
+    nicotine_withdrawal = true, alcohol_withdrawal = true,
+    bodytemp = true, bodyheatgen = true, wetness = true, dirtiness = true,
+    weight = true, weight_capacity = true, calories = true,
+}
+-- Simple Status' own bars and ours: the rest of them start hidden (bars from other mods keep their own default)
+local KNOWN = {
+    "health", "endurance", "hunger", "thirst", "fatigue", "rest", "happy", "unhappy", "boredom", "pain", "panic",
+    "stress", "sickness", "anger", "sanity", "proteins", "calories", "carbohydrates", "lipids", "dirtiness",
+    "cleanliness", "weight", "weight_capacity", "bodytemp", "bodyheatgen", "wetness", "intoxication", "poison",
+    "food_sickness", "zombie_infection", "zombie_fever", "nicotine_withdrawal", "fitness", "morale", "discomfort",
+    "idleness", "defecation_need", "alcohol_withdrawal", "sleep_schedule", "hygiene_need", "bladder_need",
+}
+local function setDefaults()
+    local okStats, stats = pcall(require, "ss.stats")
+    if not okStats or type(stats) ~= "table" then return end
+    for _, name in ipairs(KNOWN) do
+        if type(stats[name]) == "table" then stats[name].shown = DEFAULT_SHOWN[name] == true end
+    end
+end
+pcall(setDefaults)
 
 -- Simple Status only draws the separator line above a bar when that stat has a
 -- "ruler". Some bars (weight, carry capacity, dirtiness and bars added by other

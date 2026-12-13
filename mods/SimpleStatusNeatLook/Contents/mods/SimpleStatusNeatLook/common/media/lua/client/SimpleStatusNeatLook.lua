@@ -248,20 +248,22 @@ function SSBar:prerender()
     oldPrerender(self)
 end
 
+-- temperature bars (body temperature, body heat): Simple Status draws the game's square heat bar; here it is a
+-- rounded bar like the rest with a softer blue-green-yellow-red gradient, darkened outside the current value
 local function drawTempBar(self, percent, x, y, barl, barw)
-    local gradientTex = getTexture("media/ui/BodyInsulation/heatbar_horz")
-    local highlightTex = getTexture("media/ui/BodyInsulation/gradient_highlight")
-    local radius, darkAlpha = 20, 0.6
-    self:drawTextureScaled(gradientTex, x, y, barl, barw, 1.0, 1.0, 1.0, 1.0)
-    local valOffset = round(PZMath.clampFloat(percent * barl, radius, barl - radius))
-    if valOffset > radius then
-        self:drawTextureScaled(nil, x, y, valOffset - radius, barw, darkAlpha, 0.0, 0.0, 0.0)
+    local radius, dark = 20, 0.6
+    threePatch(self, "Track_", x, y, barl, barw, 1.0, 1.0, 1.0, 1.0)
+    threePatch(self, "ssnlTemp_", x, y, barl, barw, 0.85, 1.0, 1.0, 1.0)
+    local v = round(PZMath.clampFloat(percent * barl, radius, barl - radius))
+    local leftW = v - radius
+    if leftW > 2 then
+        threePatch(self, "Fill_", x, y, math.max(leftW, math.min(barl, barw)), barw, dark, 0, 0, 0)
     end
-    if valOffset < barl - radius then
-        self:drawTextureScaled(nil, x + valOffset + radius, y, barl - valOffset - radius, barw, darkAlpha, 0.0, 0.0, 0.0)
+    local rightW = barl - v - radius
+    if rightW > 2 then
+        local w = math.max(rightW, math.min(barl, barw))
+        threePatch(self, "Fill_", x + barl - w, y, w, barw, dark, 0, 0, 0)
     end
-    local hx = round(PZMath.clampFloat(x + valOffset - radius, x, x + barl - radius * 2))
-    self:drawTextureScaled(highlightTex, hx, y, 2 * radius, barw, darkAlpha, 0.0, 0.0, 0.0)
 end
 
 function SSBar:renderHBars()
