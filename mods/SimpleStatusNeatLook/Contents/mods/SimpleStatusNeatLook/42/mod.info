@@ -1,0 +1,7 @@
+name=Simple Status - Neat Look (B42)
+id=SimpleStatusNeatLook
+require=\simpleStatus,\NeatUI_Framework
+loadModAfter=\simpleStatus;\NeatUI_Framework;\SimpleStatusExtraNeeds
+description=Gives Simple Status' horizontal bars the look of NeatUI Framework mods: rounded panel, rounded bars and each bar's icon on its left. Same values, options and keys as Simple Status. Client side only.
+poster=poster.png
+versionMin=42.0

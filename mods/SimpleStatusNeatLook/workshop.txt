@@ -1,0 +1,21 @@
+version=1
+title=Simple Status - Neat Look (B42)
+description=[h1]Simple Status - Neat Look (B42)[/h1]
+description=Gives the horizontal bars of [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2867431511]Simple Status[/url] the look of the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3508537032]NeatUI Framework[/url] mods (Neat Crafting, Neat Building...):
+description=[list]
+description=[*]a rounded, see-through dark panel instead of the flat rectangle;
+description=[*]rounded bars, drawn with NeatUI's 3-patch and 9-patch tools, on a dark rounded track;
+description=[*]each bar's icon on its left (Simple Status only shows the icons in vertical mode).
+description=[/list]
+description=The values, colours, names, rulers, the bars you choose, the font size and the keys are still Simple Status' own, so everything in its right-click menu keeps working, also the bars added by other mods (like Simple Status - Extra Needs). The vertical mode is left as Simple Status draws it.
+description=
+description=Only the drawing changes; nothing is saved, so the mod can be added or removed at any time, also on servers. Client side only.
+description=
+description=[b]Requires[/b] Simple Status and NeatUI Framework.
+description=
+description=[b]Changelog[/b]
+description=[list]
+description=[*]1: first version.
+description=[/list]
+tags=Build 42;Interface;Misc;Multiplayer
+visibility=public
