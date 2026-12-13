@@ -187,6 +187,15 @@ local function threePatch(panel, prefix, x, y, w, h, a, r, g, b)
     panel:drawRectStatic(x, y, w, h, a, r, g, b)
 end
 
+local function threePatchV(panel, prefix, x, y, w, h, a, r, g, b)
+    if NeatTool and NeatTool.ThreePatch and NeatTool.ThreePatch.drawVertical then
+        if NeatTool.ThreePatch.drawVertical(panel, x, y, w, h, T(prefix .. "T"), T(prefix .. "VM"), T(prefix .. "B"), a, r, g, b) then
+            return
+        end
+    end
+    panel:drawRectStatic(x, y, w, h, a, r, g, b)
+end
+
 local function ninePatch(panel, x, y, w, h, a, r, g, b)
     local t = {
         topLeft = T("Panel_TL"), top = T("Panel_T"), topRight = T("Panel_TR"),
@@ -227,16 +236,16 @@ function SSBar:adjustWindowSize()
     if not self.config.isVertical then
         local iconW = showIcons() and (self.config.barWidth + GAP) or 0
         self:setWidth(self.barLength + iconW + 6)
+    elseif not showIcons() then
+        self:setHeight(self.barLength + 6)
     end
 end
 
--- Simple Status' own panel background is replaced by the rounded one (drawn in renderHBars)
+-- Simple Status' own panel background is replaced by the rounded one (drawn in renderHBars / renderVBars)
 local oldPrerender = SSBar.prerender
 function SSBar:prerender()
-    local vertical = self.config and self.config.isVertical
-    if not vertical then self.background = false end
+    self.background = false
     oldPrerender(self)
-    if vertical then self.background = true end
 end
 
 local function drawTempBar(self, percent, x, y, barl, barw)
@@ -297,6 +306,51 @@ function SSBar:renderHBars()
     end
 end
 
+-- vertical layout: the same columns as Simple Status (so its mouse-over tooltip still finds them), with the
+-- rounded track and fill growing from the bottom, the icon under each bar and the same options as horizontal
+function SSBar:renderVBars()
+    local barInfo = self.barInfo
+    local w = self.config.barWidth
+    local barL = self.barLength
+    local icons = showIcons()
+    local wantH = icons and (barL + w + 9) or (barL + 6)
+    if self.height ~= wantH then self:adjustWindowSize() end
+
+    local a = panelAlpha()
+    if a > 0 then ninePatch(self, 0, 0, self.width, self.height, a, 0, 0, 0) end
+    local colours = self.ssnlColours or {}
+
+    for i, v in ipairs(barInfo) do
+        local c, percent, _type, name, ruler = v[3], v[4], v[5], v[6], v[7]
+        local x = (w + 3) * i - w
+        c = colours[i] or c
+        if _type == "temp" then percent = 1 end
+
+        threePatchV(self, "Track_", x, 3, w, barL, 1.0, 1.0, 1.0, 1.0)
+        local fillH = round(percent * barL)
+        if fillH > 0 then
+            fillH = math.max(fillH, math.min(barL, w))
+            threePatchV(self, "Fill_", x, 3 + barL - fillH, w, fillH, 0.8, c.r, c.g, c.b)
+        end
+        if ruler and self.config.isRulerOn then
+            for _, r in ipairs(ruler) do
+                self:drawRuler(x, 3, r / 100.0)
+            end
+        end
+        if icons then
+            local icon = iconOf(name)
+            if icon then self:drawTextureScaled(icon, x, barL + 6, w, w, 1.0, 1.0, 1.0, 1.0) end
+        end
+    end
+
+    -- name and value of the bar under the mouse, as Simple Status shows it
+    local index, tx, ty = self:getHoverBar(w)
+    if index and tx and ty and barInfo[index] then
+        local bar = barInfo[index]
+        self:drawTextWithShadow(bar[1] .. " : " .. bar[2], tx - 5, ty - w - 5)
+    end
+end
+
 -- ---------------------------------------------------------------------------------------------------------------
 -- right-click menu: same rounded look, and an icon on every option. Simple Status' menu is the game's
 -- context menu; only the menus it opens are marked (the mark goes away when the game clears the menu for
@@ -327,7 +381,9 @@ local function decorate(bar, menu)
         elseif f == bar.optClickFontSize then
             t = MT(FONT_ICON[o.param1] or (OWN .. "fontsize.png"))
         elseif f == bar.optClickVertical then
-            t = MT(MENU_ICON.optClickVertical)
+            -- one option for both: the icon shows the layout in use
+            t = MT(bar.config.isVertical and MENU_ICON.optClickVertical or (OWN .. "horizontal.png"))
+            o.checkMark = nil
         elseif f == bar.optClickRuler then
             t = MT(MENU_ICON.optClickRuler)
         end
@@ -344,6 +400,13 @@ local oldOpenMenu = SSBar.openSettingsMenu
 if oldOpenMenu then
     function SSBar:openSettingsMenu()
         oldOpenMenu(self)
+        -- "Vertical" becomes "Vertical / Horizontal", also with the game's own menu look
+        pcall(function()
+            local root = getPlayerContextMenu(self.player:getPlayerNum())
+            for _, o in ipairs(root and root.options or {}) do
+                if o.onSelect == self.optClickVertical then o.name = getText("UI_SSNL_Orientation") end
+            end
+        end)
         if not neatMenu() then return end
         local ok, err = pcall(function()
             local root = getPlayerContextMenu(self.player:getPlayerNum())

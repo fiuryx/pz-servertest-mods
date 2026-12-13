@@ -12,5 +12,6 @@
     "UI_SSNL_PanelOpacity": "Opacidad del panel",
     "UI_SSNL_PanelOpacity_tip": "Opacidad del panel oscuro detrás de las barras, en porcentaje. 0: sin panel, totalmente transparente.",
     "UI_SSNL_NeatMenu": "Menú del botón derecho Neat",
-    "UI_SSNL_NeatMenu_tip": "El menú del botón derecho de las barras con el mismo aspecto redondeado y un icono en cada opción."
+    "UI_SSNL_NeatMenu_tip": "El menú del botón derecho de las barras con el mismo aspecto redondeado y un icono en cada opción.",
+    "UI_SSNL_Orientation": "Vertical / Horizontal"
 }

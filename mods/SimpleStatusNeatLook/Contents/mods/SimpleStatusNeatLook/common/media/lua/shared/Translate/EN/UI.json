@@ -12,5 +12,6 @@
     "UI_SSNL_PanelOpacity": "Panel opacity",
     "UI_SSNL_PanelOpacity_tip": "Opacity of the dark panel behind the bars, in percent. 0: no panel, fully transparent.",
     "UI_SSNL_NeatMenu": "Neat right-click menu",
-    "UI_SSNL_NeatMenu_tip": "The right-click menu of the bars with the same rounded look and an icon on every option."
+    "UI_SSNL_NeatMenu_tip": "The right-click menu of the bars with the same rounded look and an icon on every option.",
+    "UI_SSNL_Orientation": "Vertical / Horizontal"
 }
