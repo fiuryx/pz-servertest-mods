@@ -5,7 +5,8 @@
 -- nothing changes. Only reads Defecation's values; nothing in the game is changed.
 --
 -- Need (player modData "Defecate", 0 to 0.6), same steps Defecation uses:
---   lvl1 from 0.2 (its window turned yellow), lvl2 from 0.4 (you can defecate),
+--   the moodle only shows from 0.4, when you can defecate (lvl2; Defecation's yellow step from 0.2 is not
+--   shown, there is nothing to do yet),
 --   lvl3 from 0.48 (with panic you may soil yourself), lvl4 from 0.57 (you may soil yourself);
 --   with diarrhoea lvl3 and lvl4 start 0.06 earlier, as in Defecation.
 -- Diarrhoea (modData "DSick"): lvl2 without pills, lvl1 while antidiarrheal pills work ("DVitaminTime",
@@ -24,6 +25,11 @@ if MF.setDisplayName then
 end
 
 local function num(v) return type(v) == "number" and v or 0 end
+
+-- Moodle Framework draws the description as plain text: <LINE> from the texts becomes a new line
+local function lines(text)
+    return (tostring(text):gsub("%s*<LINE>%s*", "\n"))
+end
 
 local function showNumbers()
     local ok, v = pcall(function()
@@ -56,15 +62,15 @@ local function update(player)
         setup(need, NEED)
         -- value 1 (empty) .. 0 (full); bad moodle below the thresholds
         local function th(x) return 1 - x / MAX end
-        need:setThresholds(th(0.57 - s), th(0.48 - s), th(0.4), th(0.2))
+        need:setThresholds(th(0.57 - s), th(0.48 - s), th(0.4), th(0.4))
         need:setValue(th(d))
         local lvl = need:getLevel()
         if lvl > 0 then
             local desc = getText("Moodles_" .. NEED .. "_Bad_desc_lvl" .. lvl)
             if showNumbers() then
-                desc = desc .. " <LINE>" .. getText("Moodles_" .. NEED .. "_Percent", math.floor(d / MAX * 100 + 0.5))
+                desc = desc .. "\n" .. getText("Moodles_" .. NEED .. "_Percent", math.floor(d / MAX * 100 + 0.5))
             end
-            need:setDescription(2, lvl, desc)
+            need:setDescription(2, lvl, lines(desc))
         end
     end
 
@@ -77,10 +83,10 @@ local function update(player)
         elseif pills > 0 then
             dia:setValue(0.35)    -- level 1
             local mins = math.floor(pills * 10)
-            dia:setDescription(2, 1, getText("Moodles_" .. SICK .. "_Bad_desc_lvl1", math.floor(mins / 60), mins % 60))
+            dia:setDescription(2, 1, lines(getText("Moodles_" .. SICK .. "_Bad_desc_lvl1", math.floor(mins / 60), mins % 60)))
         else
             dia:setValue(0.25)    -- level 2
-            dia:setDescription(2, 2, getText("Moodles_" .. SICK .. "_Bad_desc_lvl2"))
+            dia:setDescription(2, 2, lines(getText("Moodles_" .. SICK .. "_Bad_desc_lvl2")))
         end
     end
 end
