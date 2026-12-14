@@ -709,6 +709,69 @@ local function entityIcon(option)
     return t
 end
 
+----------------------------------------------------------------------
+-- Report (Options > Mods > Better Context Menu Icons - Extension, off by default): writes to
+-- Zomboid/Lua/BCMIExtension_report.txt every context-menu option that is still left without an icon,
+-- with the mod file that added it, and every icon of this extension that cannot be found.
+----------------------------------------------------------------------
+local OPT_MOD = "BCMIExtension"
+local modOptions = nil
+local function setupOptions()
+    if modOptions or not (PZAPI and PZAPI.ModOptions) then return end
+    modOptions = PZAPI.ModOptions:create(OPT_MOD, getText("UI_BCMIX_Title"))
+    modOptions:addTickBox("report", getText("UI_BCMIX_Report"), false, getText("UI_BCMIX_Report_tooltip"))
+end
+setupOptions()
+
+local function reporting()
+    local o = modOptions and modOptions:getOption("report")
+    return o ~= nil and o:getValue() == true
+end
+
+local REPORT_FILE = "BCMIExtension_report.txt"
+local reported = {}
+local function report(line)
+    if reported[line] then return end
+    reported[line] = true
+    local ok = pcall(function()
+        local w = getFileWriter(REPORT_FILE, true, true)
+        w:write(line .. "\r\n")
+        w:close()
+    end)
+    if not ok then print("[BCMIExtension] " .. line) end
+end
+
+local function sourceOf(fn)
+    if type(fn) ~= "function" then return "?" end
+    local ok, file = pcall(getFilenameOfClosure, fn)
+    if not ok or not file then return "?" end
+    local okLine, line = pcall(getFirstLineOfClosure, fn)
+    -- keep the part from the mod folder on (the Workshop path before it says nothing useful)
+    file = tostring(file):gsub("\\", "/")
+    file = file:match("(mods/.*)$") or file:match("(media/lua/.*)$") or file
+    return file .. (okLine and line and (":" .. tostring(line)) or "")
+end
+
+-- Icons of this extension that cannot be found (a file of BCMI or of this mod missing or renamed).
+local function checkIcons()
+    for key, list in pairs(MAP) do
+        for _, spec in ipairs(list) do
+            local kind = spec:sub(1, 1)
+            if (kind == "b" or kind == "o" or kind == "t") and not resolve(spec) then
+                report("BROKEN ICON\t" .. spec .. "\t(" .. key .. ")")
+            end
+        end
+    end
+    for text, list in pairs(LITERAL) do
+        for _, spec in ipairs(list) do
+            local kind = spec:sub(1, 1)
+            if (kind == "b" or kind == "o" or kind == "t") and not resolve(spec) then
+                report("BROKEN ICON\t" .. spec .. "\t(" .. text .. ")")
+            end
+        end
+    end
+end
+
 local function apply(context)
     if not context or not context.options then return end
     for _, option in ipairs(context.options) do
@@ -728,6 +791,10 @@ local function apply(context)
                 if tex then option.iconTexture = tex end
             end
         end
+        if option.iconTexture == nil and option.itemForTexture == nil and type(option.name) == "string"
+            and option.name ~= "" and reporting() then
+            report("NO ICON\t" .. option.name .. "\t" .. sourceOf(option.onSelect))
+        end
         if option.subOption then apply(context:getSubMenu(option.subOption)) end
     end
 end
@@ -740,6 +807,7 @@ end
 -- Registered at game start so it runs after Better Context Menu Icons and the mods that add options.
 Events.OnGameStart.Add(function()
     build()
+    if reporting() then checkIcons() end
     Events.OnFillInventoryObjectContextMenu.Add(function(player, context) safeApply(context) end)
     Events.OnFillWorldObjectContextMenu.Add(function(player, context, objects, test)
         if not test then safeApply(context) end

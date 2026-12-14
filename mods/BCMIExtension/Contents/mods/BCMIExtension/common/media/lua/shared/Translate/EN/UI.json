@@ -1,0 +1,5 @@
+{
+    "UI_BCMIX_Title": "Better Context Menu Icons - Extension",
+    "UI_BCMIX_Report": "Report options without icon",
+    "UI_BCMIX_Report_tooltip": "Writes to Zomboid/Lua/BCMIExtension_report.txt each right-click option that has no icon (with the mod file that added it) and any icon that cannot be found. Leave it off when not needed."
+}

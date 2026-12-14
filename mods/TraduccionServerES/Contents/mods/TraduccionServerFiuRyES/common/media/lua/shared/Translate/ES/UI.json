@@ -8317,5 +8317,16 @@
     "UI_BC_CraftMissing": "En la base no hay lo que necesita esta receta",
     "UI_BC_CraftFailed": "No se pudo fabricar con lo que se ha traído",
     "UI_BC_CraftTooHeavy": "Pesa demasiado para llevar lo que necesita esta receta",
-    "UI_BC_CraftCantReach": "No se puede llegar a un contenedor con lo que hace falta"
+    "UI_BC_CraftCantReach": "No se puede llegar a un contenedor con lo que hace falta",
+    "UI_options_1436878551ShowNumericStatus_checkBox": "Estado en números",
+    "UI_options_1436878551ShowNumericStatus_checkBox_tooltip": "Desmárcalo para ocultar los números de la ventana 'Estado de defecación'.",
+    "UI_options_1436878551DefecationStatus_keybind": "Estado de defecación",
+    "UI_options_1436878551DefecationStatus_keybind_tooltip": "Tecla para mostrar u ocultar la ventana 'Estado de defecación'.",
+    "UI_options_1436878551StomachSounds_checkBox": "Sonidos del estómago",
+    "UI_options_1436878551StomachSounds_checkBox_tooltip": "Desmárcalo para que no suenen las tripas cuando necesites defecar.",
+    "UI_options_1436878551DefecateSounds_checkBox": "Sonidos al defecar",
+    "UI_options_1436878551DefecateSounds_checkBox_tooltip": "Desmárcalo para que no suenen los sonidos al defecar. <LINE><RED>¡Cuidado! Los zombis te oirán igualmente. Para cambiar el radio, ajusta 'Multiplicador del radio del sonido del pedo' en los ajustes de partida.",
+    "UI_BCMIX_Title": "Better Context Menu Icons - Extension",
+    "UI_BCMIX_Report": "Registrar opciones sin icono",
+    "UI_BCMIX_Report_tooltip": "Anota en Zomboid/Lua/BCMIExtension_report.txt cada opción del clic derecho que no tenga icono (con el fichero del mod que la añade) y cada icono que no se encuentre. Déjalo desactivado si no hace falta."
 }

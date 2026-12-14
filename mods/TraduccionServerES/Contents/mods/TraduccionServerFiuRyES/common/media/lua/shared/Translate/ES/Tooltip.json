@@ -2933,5 +2933,7 @@
     "Tooltip_WN_Cord": "Se puede llevar al cuello.",
     "Tooltip_WN_NeedsCord": "Primero ponle un cordel (Sastrería: hilo o cordel y una aguja de coser).",
     "Tooltip_APC_NeedBag": "Necesitas una bolsa o un saco donde meterlos (bolsa de basura, saco terrero, saco, bolsa de plástico...).",
-    "Tooltip_FASodaJerkMagazine": "Una revista llena de recetas de bebidas gaseosas, incluidos siropes de refresco."
+    "Tooltip_FASodaJerkMagazine": "Una revista llena de recetas de bebidas gaseosas, incluidos siropes de refresco.",
+    "Tooltip_DefecatedSelf": "Me he hecho encima...",
+    "Tooltip_DefecateBurnFeces": "Quemar heces"
 }
