@@ -2,12 +2,14 @@
 require "ISUI/ISPanelJoypad"
 require "ISUI/ISTextEntryBox"
 require "ISUI/ISComboBox"
+require "ISUI/ISTextBox"
 require "BaseComputer/BC_Shared"
 require "BaseComputer/BC_Widgets"
 require "BaseComputer/BC_Scan"
 require "BaseComputer/BC_Sort"
 require "BaseComputer/BC_Cursor"
 require "BaseComputer/BC_Compat"
+require "BaseComputer/BC_Job"
 
 local BC = BaseComputer
 local W = BC.Widgets
@@ -29,7 +31,17 @@ local function deepcopy(t)
     return o
 end
 
-local function coords(x, y, z) return tostring(x) .. ", " .. tostring(y) .. ", " .. tostring(z) end
+-- A row with a tick box, used by the category lists.
+local function tickRow(list, yy, on, text, r, g, b)
+    local mark = on and W.tex("media/ui/NeatUI/ICON/Icon_True.png")
+    if mark then
+        list:drawTextureScaledAspect(mark, 6, yy + 3, W.ROW - 6, W.ROW - 6, 1, 1, 1, 1)
+    else
+        list:drawRectBorder(8, yy + 5, W.ROW - 10, W.ROW - 10, 0.6, 1, 1, 1)
+        if on then list:drawRect(11, yy + 8, W.ROW - 16, W.ROW - 16, 0.9, W.ACCENT.r, W.ACCENT.g, W.ACCENT.b) end
+    end
+    list:drawText(text, W.ROW + 8, yy + 4, r or 1, g or 1, b or 1, on and 1 or 0.7, W.FONT)
+end
 
 ---------------------------------------------------------------------------------------------------
 -- Creation
@@ -53,6 +65,8 @@ function CW:new(player, computer)
     o.search = ""
     o.catFilter = ""
     o.sortBy = "name"
+    o.areaFilter = nil
+    o.sortSource = "inbox"
     o.message = nil
     o.tick = 0
     return o
@@ -150,8 +164,10 @@ function CW:statusText()
     local r = self.res
     if not r then return nil end
     if r.reason then return T(r.reason) end
-    local s = T("UI_BC_Status", r.total, r.kinds, self:countContainers())
-    if r.missing and r.missing > 0 then s = s .. "  |  " .. T("UI_BC_Missing", r.missing) end
+    local items, kinds = Scan.totals(self.views or {})
+    local s = T("UI_BC_Status", items, kinds, self:countContainers() + (r.cached or 0))
+    if r.cached and r.cached > 0 then s = s .. "  |  " .. T("UI_BC_FromMemory", r.cached) end
+    if r.missing and r.missing > 0 and (r.cached or 0) == 0 then s = s .. "  |  " .. T("UI_BC_Missing", r.missing) end
     if r.truncated then s = s .. "  |  " .. T("UI_BC_Truncated") end
     return s
 end
@@ -222,9 +238,12 @@ end
 
 function CW:rescan()
     if not self.profile then return end
-    self.res = Scan.run(self.profile, self.computer)
+    self.res = Scan.run(self.profile, self.computer, self.player, BC.caches[self.key])
+    -- teach the computer's memory what changed
+    if next(self.res.put) or #self.res.drop > 0 then BC.sendCache(self.player, self.key, self.res.put, self.res.drop) end
     self:fillInventory()
     if self.page == "sorting" then self:fillSorting() end
+    if self.page == "base" then self:fillBase() end
 end
 
 ---------------------------------------------------------------------------------------------------
@@ -233,7 +252,7 @@ end
 function CW:buildInventory(p)
     local P = W.PAD
     local y = 0
-    self.searchBox = ISTextEntryBox:new("", 0, y, W.FH * 14, W.BTN_H)
+    self.searchBox = ISTextEntryBox:new("", 0, y, W.FH * 11, W.BTN_H)
     self.searchBox:initialise()
     self.searchBox:instantiate()
     self.searchBox:setClearButton(true)
@@ -242,7 +261,7 @@ function CW:buildInventory(p)
     W.style(self.searchBox)
     p:addChild(self.searchBox)
 
-    self.catCombo = ISComboBox:new(self.searchBox:getRight() + P, y, W.FH * 12, W.BTN_H, self, CW.onCatCombo)
+    self.catCombo = ISComboBox:new(self.searchBox:getRight() + P, y, W.FH * 11, W.BTN_H, self, CW.onCatCombo)
     self.catCombo:initialise()
     W.style(self.catCombo)
     p:addChild(self.catCombo)
@@ -255,7 +274,12 @@ function CW:buildInventory(p)
     W.style(self.sortCombo)
     p:addChild(self.sortCombo)
 
-    self.refreshBtn = BC_NeatButton:new(self.sortCombo:getRight() + P, y, 10, W.BTN_H, T("UI_BC_Refresh"), self, CW.rescan)
+    self.areaCombo = ISComboBox:new(self.sortCombo:getRight() + P, y, W.FH * 10, W.BTN_H, self, CW.onAreaCombo)
+    self.areaCombo:initialise()
+    W.style(self.areaCombo)
+    p:addChild(self.areaCombo)
+
+    self.refreshBtn = BC_NeatButton:new(self.areaCombo:getRight() + P, y, 10, W.BTN_H, T("UI_BC_Refresh"), self, CW.rescan)
     self.refreshBtn:initialise()
     self.refreshBtn:fitWidth()
     p:addChild(self.refreshBtn)
@@ -265,11 +289,15 @@ function CW:buildInventory(p)
     local lh = p.height - y
     self.itemBox = { x = 0, y = y, w = lw, h = lh }
     self.itemList = W.list(4, y + 4, lw - 8, lh - 8, function(list, yy, item, sel)
-        local e = item.item
-        local tex = e.item and Scan.try(e.item.getTex, e.item)
+        local v = item.item
+        local tex = Scan.icon(v.e)
         if tex then list:drawTextureScaledAspect(tex, 6, yy + 3, W.ROW - 6, W.ROW - 6, 1, 1, 1, 1) end
-        list:drawText(e.name, W.ROW + 6, yy + 4, 1, 1, 1, 1, W.FONT)
-        list:drawTextRight(tostring(e.count), list.width - 18, yy + 4, 1, 0.85, 0.5, 1, W.FONT)
+        list:drawText(v.name, W.ROW + 6, yy + 4, 1, 1, 1, 1, W.FONT)
+        local zone = self:zoneText(v)
+        if zone then
+            list:drawTextRight(zone, list.width - 18 - W.FH * 4, yy + 4, 0.6, 0.6, 0.6, 1, W.FONT)
+        end
+        list:drawTextRight(tostring(v.count), list.width - 18, yy + 4, 1, 0.85, 0.5, 1, W.FONT)
     end)
     self.itemList:setOnMouseDownFunction(self, CW.onPickItem)
     p:addChild(self.itemList)
@@ -280,11 +308,12 @@ function CW:buildInventory(p)
     local by = y + lh - W.BTN_H - 4
     self.placeList = W.list(rx + 4, y + W.FH * 2 + 14, rw - 8, by - (y + W.FH * 2 + 14) - P, function(list, yy, item, sel)
         local pl = item.item
-        list:drawText(pl.label, 6, yy + 4, 1, 1, 1, 1, W.FONT)
-        local lx = 6 + getTextManager():MeasureStringX(W.FONT, pl.label) + W.PAD
-        list:drawText("(" .. coords(pl.x, pl.y, pl.z) .. ")", lx, yy + 4, 0.6, 0.6, 0.6, 1, W.FONT)
-        list:drawTextRight("x" .. tostring(pl.count), list.width - 18, yy + 4, 1, 0.85, 0.5, 1, W.FONT)
+        local a = pl.cached and 0.75 or 1
+        list:drawText(pl.label, 6, yy + 3, a, a, a, 1, W.FONT)
+        list:drawTextRight("x" .. tostring(pl.count), list.width - 18, yy + 3, 1, 0.85, 0.5, 1, W.FONT)
+        list:drawText(self:placeInfo(pl), 6, yy + W.FH + 4, 0.6, 0.6, 0.6, 1, W.FONT)
     end)
+    self.placeList.itemheight = W.FH * 2 + 8
     p:addChild(self.placeList)
 
     self.lightBtn = BC_NeatButton:new(rx + 4, by, 10, W.BTN_H, T("UI_BC_Highlight"), self, CW.onHighlight)
@@ -304,7 +333,7 @@ function CW:buildInventory(p)
         local dx, dy = this.detailBox.x + W.PAD, this.detailBox.y + 6
         if e then
             panel:drawText(e.name, dx, dy, 1, 1, 1, 1, W.FONT)
-            panel:drawText(T("UI_BC_ItemInfo", e.count, Scan.categoryName(e.cat), string.format("%.1f", e.weight)),
+            panel:drawText(T("UI_BC_ItemInfo", e.count, Scan.categoryName(e.cat), string.format("%.1f", e.weight or 0)),
                 dx, dy + W.FH + 2, 0.75, 0.75, 0.75, 1, W.FONT)
         else
             panel:drawText(T("UI_BC_PickItem"), dx, dy, 0.75, 0.75, 0.75, 1, W.FONT)
@@ -322,9 +351,63 @@ function CW:onSortCombo(combo)
     self:fillInventory()
 end
 
+function CW:onAreaCombo(combo)
+    self.areaFilter = combo:getOptionData(combo.selected)
+    self:fillInventory()
+end
+
+function CW:fillAreas()
+    local prof = self.profile
+    local areas = prof and prof.zoneMode == "areas" and prof.areas or {}
+    self.areaCombo:setVisible(#areas > 1)
+    self.areaCombo.options = {}
+    self.areaCombo:addOptionWithData(T("UI_BC_AllAreas"), nil)
+    local sel = 1
+    for i = 1, #areas do
+        self.areaCombo:addOptionWithData(Scan.areaName(prof, i), i)
+        if self.areaFilter == i then sel = i + 1 end
+    end
+    if sel == 1 then self.areaFilter = nil end
+    self.areaCombo.selected = sel
+end
+
+-- Zone column of the item list: the area that holds it, or "several".
+function CW:zoneText(v)
+    if not self.profile or self.profile.zoneMode ~= "areas" or self.areaFilter then return nil end
+    if v.nAreas > 1 then return T("UI_BC_SeveralAreas") end
+    if v.area then return Scan.areaName(self.profile, v.area) end
+    return nil
+end
+
+-- Second line of a place: area, distance or floor, and how old the information is.
+function CW:placeInfo(pl)
+    local parts = {}
+    local ai = Scan.areaAt(self.profile, pl.x, pl.y, pl.z)
+    if ai then parts[#parts + 1] = Scan.areaName(self.profile, ai) end
+    if pl.mine then
+        parts[#parts + 1] = T("UI_BC_Carried")
+    else
+        local px, py, pz = self.player:getX(), self.player:getY(), math.floor(self.player:getZ())
+        local d = math.floor(math.sqrt((pl.x + 0.5 - px) ^ 2 + (pl.y + 0.5 - py) ^ 2) + 0.5)
+        if pl.z ~= pz then
+            parts[#parts + 1] = T("UI_BC_OtherFloor", pl.z, d)
+        else
+            parts[#parts + 1] = T("UI_BC_Distance", d)
+        end
+    end
+    if pl.cached then
+        local h = math.max(0, math.floor(Scan.worldHours() - (pl.t or 0)))
+        parts[#parts + 1] = h < 1 and T("UI_BC_SeenNow") or T("UI_BC_SeenAgo", h)
+    end
+    return table.concat(parts, "  |  ")
+end
+
 function CW:fillCategories()
     local cats = {}
-    for cat, c in pairs(self.res and self.res.cats or {}) do cats[#cats + 1] = c end
+    local hidden = self.profile and self.profile.opts and self.profile.opts.hidden or {}
+    for cat, c in pairs(self.res and self.res.cats or {}) do
+        if not hidden[cat] then cats[#cats + 1] = c end
+    end
     table.sort(cats, function(a, b) return a.name < b.name end)
     local keep = self.catFilter
     self.catCombo.options = {}
@@ -341,10 +424,14 @@ end
 function CW:fillInventory()
     if not self.itemList then return end
     self:fillCategories()
+    self:fillAreas()
     local keep = self.selectedEntry and self.selectedEntry.key
     self.itemList:clear()
     self.selectedEntry = nil
-    for _, e in ipairs(Scan.list(self.res or {}, self.search, self.catFilter, self.sortBy)) do
+    self.views = Scan.list(self.res or {}, { search = self.search, cat = self.catFilter, sortBy = self.sortBy,
+        hidden = self.profile and self.profile.opts and self.profile.opts.hidden, area = self.areaFilter,
+        profile = self.profile })
+    for _, e in ipairs(self.views) do
         local row = self.itemList:addItem(e.name, e)
         if e.key == keep then
             self.itemList.selected = #self.itemList.items
@@ -364,8 +451,9 @@ function CW:fillPlaces()
     self.placeList:clear()
     local e = self.selectedEntry
     if not e then return end
-    local sq = self.computer:getSquare()
-    for _, pl in ipairs(Scan.places(e, sq:getX(), sq:getY())) do self.placeList:addItem(pl.label, pl) end
+    for _, pl in ipairs(Scan.places(e, self.player:getX(), self.player:getY(), math.floor(self.player:getZ()))) do
+        self.placeList:addItem(pl.label, pl)
+    end
     self.placeList.selected = 1
 end
 
@@ -387,6 +475,8 @@ function CW:onGoTo()
     if Sort.goTo(self.player, it.item) then
         Sort.highlight(self.player, { it.item }, 20)
         self:close()
+    else
+        self:say(T("UI_BC_TooFar"))
     end
 end
 
@@ -416,7 +506,8 @@ function CW:buildBase(p)
     self.areaList = W.list(4, y + 4, lw - 8, self.areaBox.h - 8, function(list, yy, item, sel)
         local a = item.item
         local floors = (a.z1 == a.z2) and T("UI_BC_Floor1", a.z1) or T("UI_BC_FloorN", a.z1, a.z2)
-        list:drawText(T("UI_BC_AreaRow", item.index, a.x2 - a.x1 + 1, a.y2 - a.y1 + 1, floors), 6, yy + 4, 1, 1, 1, 1, W.FONT)
+        list:drawText(T("UI_BC_AreaRow", Scan.areaName(self.profile, item.index), a.x2 - a.x1 + 1, a.y2 - a.y1 + 1, floors),
+            6, yy + 4, 1, 1, 1, 1, W.FONT)
     end)
     p:addChild(self.areaList)
 
@@ -428,14 +519,17 @@ function CW:buildBase(p)
     self.allFloorsBtn:initialise(); self.allFloorsBtn:fitWidth(W.FH * 7)
     self.allFloorsBtn.bcActive = true
     p:addChild(self.allFloorsBtn)
-    self.delAreaBtn = BC_NeatButton:new(self.allFloorsBtn:getRight() + P, by, 10, W.BTN_H, T("UI_BC_RemoveArea"), self, CW.onRemoveArea)
+    self.renameAreaBtn = BC_NeatButton:new(self.allFloorsBtn:getRight() + P, by, 10, W.BTN_H, T("UI_BC_RenameArea"), self, CW.onRenameArea)
+    self.renameAreaBtn:initialise(); self.renameAreaBtn:fitWidth(W.FH * 6)
+    p:addChild(self.renameAreaBtn)
+    self.delAreaBtn = BC_NeatButton:new(self.renameAreaBtn:getRight() + P, by, 10, W.BTN_H, T("UI_BC_RemoveArea"), self, CW.onRemoveArea)
     self.delAreaBtn:initialise(); self.delAreaBtn:fitWidth(W.FH * 7)
     p:addChild(self.delAreaBtn)
 
     local ox = lw + P
     self.optBtns = {}
     local oy = y
-    for _, opt in ipairs({ "floor", "vehicles", "skipTrash" }) do
+    for _, opt in ipairs({ "floor", "vehicles", "skipTrash", "playerInv" }) do
         local b = BC_NeatButton:new(ox, oy, p.width - ox, W.BTN_H, T("UI_BC_Opt_" .. opt), self, CW.onOption)
         b.internal = opt
         b:initialise()
@@ -443,6 +537,15 @@ function CW:buildBase(p)
         self.optBtns[opt] = b
         oy = oy + W.BTN_H + P
     end
+    -- which categories count in the totals
+    self.countCatsY = oy + W.FH + 4
+    self.countBox = { x = ox, y = self.countCatsY, w = p.width - ox, h = p.height - self.countCatsY }
+    self.countList = W.list(ox + 4, self.countCatsY + 4, p.width - ox - 8, p.height - self.countCatsY - 8,
+        function(list, yy, item, sel)
+            tickRow(list, yy, item.item.on, item.item.name .. " (" .. item.item.count .. ")")
+        end)
+    self.countList:setOnMouseDownFunction(self, CW.onToggleCounted)
+    p:addChild(self.countList)
 
     local this = self
     p.prerender = function(panel)
@@ -454,6 +557,8 @@ function CW:buildBase(p)
             end
         end
         panel:drawText(T("UI_BC_Options"), this.optBtns.floor.x, this.areaBox.y - W.FH - 4, 0.8, 0.8, 0.8, 1, W.FONT)
+        panel:drawText(T("UI_BC_CountedCats"), this.countBox.x, this.countCatsY - W.FH - 2, 0.8, 0.8, 0.8, 1, W.FONT)
+        W.inner(panel, this.countBox.x, this.countBox.y, this.countBox.w, this.countBox.h)
     end
 end
 
@@ -462,13 +567,63 @@ function CW:fillBase()
     for mode, b in pairs(self.modeBtns) do b.bcActive = (self.profile.zoneMode == mode) end
     local areas = self.profile.zoneMode == "areas"
     self.addAreaBtn:setVisible(areas); self.delAreaBtn:setVisible(areas); self.allFloorsBtn:setVisible(areas)
+    self.renameAreaBtn:setVisible(areas)
     self.areaList:setVisible(areas)
+    local keepArea = self.areaList.selected
     self.areaList:clear()
     for _, a in ipairs(self.profile.areas or {}) do self.areaList:addItem("", a) end
+    self.areaList.selected = math.min(keepArea or 1, #self.areaList.items)
     local o = self.profile.opts or {}
     self.optBtns.floor.bcActive = o.floor ~= false
     self.optBtns.vehicles.bcActive = o.vehicles == true
     self.optBtns.skipTrash.bcActive = o.skipTrash ~= false
+    self.optBtns.playerInv.bcActive = o.playerInv == true
+    -- categories: what the base holds plus the ones already hidden
+    local hidden = o.hidden or {}
+    local list = {}
+    for cat, c in pairs(self.res and self.res.cats or {}) do
+        list[#list + 1] = { cat = cat, name = c.name, count = c.count, on = not hidden[cat] }
+    end
+    for cat in pairs(hidden) do
+        if not (self.res and self.res.cats and self.res.cats[cat]) then
+            list[#list + 1] = { cat = cat, name = Scan.categoryName(cat), count = 0, on = false }
+        end
+    end
+    table.sort(list, function(a, b) return a.name < b.name end)
+    local scroll = self.countList:getYScroll()
+    self.countList:clear()
+    for _, it in ipairs(list) do self.countList:addItem(it.name, it) end
+    self.countList:setYScroll(scroll)
+end
+
+function CW:onToggleCounted(it)
+    local o = self.profile.opts
+    o.hidden = o.hidden or {}
+    if o.hidden[it.cat] then o.hidden[it.cat] = nil else o.hidden[it.cat] = true end
+    self:saveProfile()
+    self:fillBase()
+    self:fillInventory()
+end
+
+function CW:onRenameArea()
+    local i = self.areaList.selected
+    local a = i and self.profile.areas[i]
+    if not a then return end
+    local box = ISTextBox:new(0, 0, 320, 130, T("UI_BC_RenameAreaTitle"), Scan.areaName(self.profile, i), self,
+        CW.onRenameDone, self.playerNum, i)
+    box:initialise()
+    box:addToUIManager()
+    if box.entry and box.entry.setMaxTextLength then box.entry:setMaxTextLength(BC.MAX_NAME) end
+end
+
+function CW:onRenameDone(button, i)
+    if button.internal ~= "OK" then return end
+    local a = self.profile.areas[i]
+    if not a then return end
+    a.name = string.sub(button.parent.entry:getText() or "", 1, BC.MAX_NAME)
+    self:saveProfile()
+    self:fillBase()
+    self:fillInventory()
 end
 
 function CW:changed()
@@ -485,6 +640,7 @@ end
 function CW:onOption(button)
     local o = self.profile.opts
     if button.internal == "vehicles" then o.vehicles = not o.vehicles
+    elseif button.internal == "playerInv" then o.playerInv = not o.playerInv
     elseif button.internal == "floor" then o.floor = (o.floor == false)
     else o.skipTrash = (o.skipTrash == false) end
     self:changed()
@@ -555,12 +711,28 @@ function CW:buildSorting(p)
     self.mcBtn = btn(self.findBtn:getRight() + P, by, "UI_BC_OpenMC", CW.onOpenMC)
     self.sortBtn = btn(0, by + bh + P, "UI_BC_SortNow", CW.onSortNow)
     self.sortBtn.bcActive = true
+    self.sourceCombo = ISComboBox:new(self.sortBtn:getRight() + P, by + bh + P, W.FH * 11, bh, self, CW.onSourceCombo)
+    self.sourceCombo:initialise()
+    for _, src in ipairs({ "inbox", "inventory", "all" }) do
+        self.sourceCombo:addOptionWithData(T("UI_BC_Source_" .. src), src)
+    end
+    W.style(self.sourceCombo)
+    p:addChild(self.sourceCombo)
 
     -- storage settings of the selected container
     local rx = lw + P
     local rw = p.width - rx
     self.storeBox = { x = rx, y = 0, w = rw, h = p.height }
-    self.nameBox = ISTextEntryBox:new("", rx + 4, W.FH + 10, rw - 8, bh)
+    -- copy / paste next to the name
+    self.pasteBtn = BC_NeatButton:new(0, W.FH + 10, 10, bh, T("UI_BC_Paste"), self, CW.onPasteRule)
+    self.pasteBtn:initialise(); self.pasteBtn:fitWidth()
+    self.pasteBtn:setX(rx + rw - 4 - self.pasteBtn.width)
+    p:addChild(self.pasteBtn)
+    self.copyBtn = BC_NeatButton:new(0, W.FH + 10, 10, bh, T("UI_BC_Copy"), self, CW.onCopyRule)
+    self.copyBtn:initialise(); self.copyBtn:fitWidth()
+    self.copyBtn:setX(self.pasteBtn.x - P - self.copyBtn.width)
+    p:addChild(self.copyBtn)
+    self.nameBox = ISTextEntryBox:new("", rx + 4, W.FH + 10, self.copyBtn.x - P - rx - 4, bh)
     self.nameBox:initialise(); self.nameBox:instantiate()
     W.style(self.nameBox)
     self.nameBox.onCommandEntered = function() self:onStorageName() end
@@ -568,14 +740,30 @@ function CW:buildSorting(p)
     self.nameBox.target = self
     p:addChild(self.nameBox)
 
-    local ly = W.FH + 10 + bh + P + W.FH + 4
+    self.ruleSearch = ISTextEntryBox:new("", rx + 4, W.FH + 10 + bh + P, rw - 8, bh)
+    self.ruleSearch:initialise(); self.ruleSearch:instantiate()
+    self.ruleSearch:setClearButton(true)
+    W.style(self.ruleSearch)
+    self.ruleSearch.onTextChangeFunction = function() self:fillStorage() end
+    self.ruleSearch.target = self
+    p:addChild(self.ruleSearch)
+    self.ruleSearchY = self.ruleSearch.y
+
+    local ly = self.ruleSearch.y + bh + P + W.FH + 4
     local listH = math.floor((p.height - ly - bh - P * 3 - W.FH - 4) * 0.62)
     self.catList = W.list(rx + 4, ly, rw - 8, listH, function(list, yy, item, sel)
-        local on = item.item.on
-        local mark = W.tex(on and "media/ui/NeatUI/ICON/Icon_True.png" or "media/ui/NeatUI/ICON/ICON_Check.png")
-        if on and mark then list:drawTextureScaledAspect(mark, 6, yy + 3, W.ROW - 6, W.ROW - 6, 1, 1, 1, 1)
-        else list:drawRectBorder(8, yy + 5, W.ROW - 10, W.ROW - 10, 0.6, 1, 1, 1) end
-        list:drawText(item.item.name, W.ROW + 8, yy + 4, 1, 1, 1, on and 1 or 0.7, W.FONT)
+        local it = item.item
+        if it.type then
+            -- an item type: none / always (+) / never (-)
+            local tex = it.tex
+            if tex then list:drawTextureScaledAspect(tex, 6, yy + 3, W.ROW - 6, W.ROW - 6, 1, 1, 1, 1) end
+            local col = it.mode == "include" and { 0.5, 1, 0.5 } or it.mode == "exclude" and { 1, 0.5, 0.4 } or { 0.8, 0.8, 0.8 }
+            local mark = it.mode == "include" and "+ " or it.mode == "exclude" and "- " or ""
+            list:drawText(mark .. it.name, W.ROW + 8, yy + 4, col[1], col[2], col[3], 1, W.FONT)
+            list:drawTextRight(it.catName, list.width - 18, yy + 4, 0.55, 0.55, 0.55, 1, W.FONT)
+        else
+            tickRow(list, yy, it.on, it.name)
+        end
     end)
     self.catList:setOnMouseDownFunction(self, CW.onToggleCat)
     p:addChild(self.catList)
@@ -606,6 +794,9 @@ function CW:buildSorting(p)
         end
         panel:drawText(T("UI_BC_StorageName"), sx, 6, 0.8, 0.8, 0.8, 1, W.FONT)
         panel:drawText(T("UI_BC_StorageCats"), sx, this.catListY - W.FH - 4, 0.8, 0.8, 0.8, 1, W.FONT)
+        if (this.ruleSearch:getText() or "") == "" then
+            panel:drawText(T("UI_BC_RuleSearchHint"), this.ruleSearch.x + 6, this.ruleSearch.y + 3, 0.5, 0.5, 0.5, 1, W.FONT)
+        end
         panel:drawText(T("UI_BC_StorageTypes"), sx, this.typeListY - W.FH - 4, 0.8, 0.8, 0.8, 1, W.FONT)
     end
 end
@@ -662,7 +853,8 @@ end
 function CW:fillStorage()
     local c = self.selectedCont
     local show = c ~= nil
-    for _, w in ipairs({ self.nameBox, self.catList, self.typeList, self.incBtn, self.excBtn, self.delTypeBtn }) do
+    for _, w in ipairs({ self.nameBox, self.ruleSearch, self.catList, self.typeList, self.incBtn, self.excBtn,
+        self.delTypeBtn, self.copyBtn, self.pasteBtn }) do
         w:setVisible(show)
     end
     self.inboxBtn.bcActive = c ~= nil and c.inbox
@@ -674,12 +866,30 @@ function CW:fillStorage()
     local names = {}
     for cat, info in pairs(self.res and self.res.cats or {}) do names[cat] = info.name end
     for cat in pairs(rule.cats or {}) do names[cat] = names[cat] or Scan.categoryName(cat) end
+    local search = string.lower(self.ruleSearch:getText() or "")
     local list = {}
-    for cat, name in pairs(names) do list[#list + 1] = { cat = cat, name = name, on = rule.cats[cat] == true } end
+    for cat, name in pairs(names) do
+        if search == "" or string.find(string.lower(name), search, 1, true) then
+            list[#list + 1] = { cat = cat, name = name, on = rule.cats[cat] == true }
+        end
+    end
     table.sort(list, function(a, b)
         if a.on ~= b.on then return a.on end
         return a.name < b.name
     end)
+    -- with a search, item types too (any item of the game)
+    if #search >= 2 then
+        local types = {}
+        for _, it in ipairs(CW.itemCatalog()) do
+            if #types >= 80 then break end
+            if string.find(it.lower, search, 1, true) then
+                local mode = rule.include[it.type] and "include" or rule.exclude[it.type] and "exclude" or nil
+                types[#types + 1] = { type = it.type, name = it.name, catName = Scan.categoryName(it.cat),
+                    mode = mode, tex = it.script and Scan.try(it.script.getNormalTexture, it.script) }
+            end
+        end
+        for _, t in ipairs(types) do list[#list + 1] = t end
+    end
     local scroll = self.catList:getYScroll()
     self.catList:clear()
     for _, it in ipairs(list) do self.catList:addItem(it.name, it) end
@@ -706,8 +916,63 @@ end
 function CW:onToggleCat(it)
     local rule, live = self:liveRule()
     if not rule then return end
-    rule.cats[it.cat] = (not rule.cats[it.cat]) or nil
+    if it.type then
+        -- none -> always -> never -> none
+        if rule.include[it.type] then
+            rule.include[it.type] = nil
+            rule.exclude[it.type] = true
+        elseif rule.exclude[it.type] then
+            rule.exclude[it.type] = nil
+        else
+            rule.include[it.type] = true
+        end
+    else
+        rule.cats[it.cat] = (not rule.cats[it.cat]) or nil
+    end
     self:writeRule(rule, live)
+end
+
+-- Every item of the game, for the rule search (built once).
+local catalog = nil
+function CW.itemCatalog()
+    if catalog then return catalog end
+    catalog = {}
+    local all = getScriptManager():getAllItems()
+    for i = 0, all:size() - 1 do
+        local script = all:get(i)
+        local hidden = Scan.try(script.isHidden, script) or Scan.try(script.getObsolete, script)
+        if not hidden then
+            local name = Scan.try(script.getDisplayName, script) or "?"
+            local cat = Scan.try(script.getDisplayCategory, script)
+            if not cat or cat == "" then cat = "Other" end
+            catalog[#catalog + 1] = { type = script:getFullName(), name = name, lower = string.lower(name), cat = cat,
+                script = script }
+        end
+    end
+    table.sort(catalog, function(a, b) return a.name < b.name end)
+    return catalog
+end
+
+-- Copy / paste a storage's settings (categories, always, never; not the name).
+local clipboard = nil
+function CW:onCopyRule()
+    local rule = self:liveRule()
+    if not rule then return end
+    clipboard = { cats = deepcopy(rule.cats), include = deepcopy(rule.include), exclude = deepcopy(rule.exclude) }
+    self:say(T("UI_BC_Copied"))
+end
+
+function CW:onPasteRule()
+    if not clipboard then self:say(T("UI_BC_NothingCopied")) return end
+    local rule, live = self:liveRule()
+    if not rule then return end
+    rule.cats, rule.include, rule.exclude = deepcopy(clipboard.cats), deepcopy(clipboard.include), deepcopy(clipboard.exclude)
+    self:writeRule(rule, live)
+    self:say(T("UI_BC_Pasted"))
+end
+
+function CW:onSourceCombo(combo)
+    self.sortSource = combo:getOptionData(combo.selected) or "inbox"
 end
 
 function CW:onStorageName()
@@ -775,16 +1040,15 @@ end
 
 function CW:onSortNow()
     self:rescan()
-    local plan, reason = Sort.plan(self.player, self.profile, self.res)
+    local plan, reason = Sort.plan(self.player, self.profile, self.res, { source = self.sortSource })
     if not plan then self:say(T(reason)) return end
     if plan.moved == 0 then
         self:say(T("UI_BC_SortNothing", plan.unmatched, plan.full))
         return
     end
-    Sort.run(self.player, plan)
-    HaloTextHelper.addGoodText(self.player, T("UI_BC_SortStarted", plan.moved))
-    if plan.left > 0 then HaloTextHelper.addGoodText(self.player, T("UI_BC_SortLeft", plan.left)) end
+    local profile, computer, player, source = deepcopy(self.profile), self.computer, self.player, self.sortSource
     self:close()
+    BC.Job.start(player, profile, computer, source)
 end
 
 ---------------------------------------------------------------------------------------------------
@@ -857,6 +1121,13 @@ function Win.open(player, computer, page)
     Win.current = w
     if JoypadState.players[player:getPlayerNum() + 1] then setJoypadFocus(player:getPlayerNum(), w) end
     BC.send(player, "get", { key = w.key })
+    BC.requestCache(player, w.key)
+end
+
+-- The computer's memory arrived (or changed): count again with it.
+function Win.onCache(key)
+    local w = Win.current
+    if w and w.key == key and w.profile then w:rescan() end
 end
 
 function Win.onState(res)

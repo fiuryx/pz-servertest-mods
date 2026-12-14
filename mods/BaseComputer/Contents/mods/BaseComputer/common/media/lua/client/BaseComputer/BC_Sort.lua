@@ -1,9 +1,9 @@
 -- Base Computer - sorting: takes what is in the inbox containers and carries it to the storage that accepts
 -- it. Storage is any furniture with storage settings (Manage Containers' format, set from the computer or
 -- from Manage Containers).
--- The character does the work with the game's own walk and transfer actions, one trip per batch: as much
--- as fits in the inventory is collected, then delivered. Favourite items, bags with something inside and
--- anything the game does not allow to move are left alone.
+-- The character does the work with the game's own walk and transfer actions, trip after trip: as much
+-- as fits in the inventory is collected, then delivered, until nothing is left or the player stops it.
+-- Favourite items, bags with something inside and anything the game does not allow to move are left alone.
 require "BaseComputer/BC_Scan"
 require "TimedActions/ISTimedActionQueue"
 require "TimedActions/ISInventoryTransferUtil"
@@ -60,33 +60,73 @@ local function dist2(a, x, y)
     return dx * dx + dy * dy
 end
 
+-- Where the items to sort come from.
+--   source "inbox":     the inbox containers
+--   source "inventory": what the character carries (not worn, not favourite)
+--   source "all":       both, plus items sitting in a storage that does not accept them
+-- Items picked up on an earlier trip of the same job always count, whatever the source.
+local function sources(player, profile, res, storages, opts)
+    local out = {}
+    local src = opts.source or "inbox"
+    if src == "inbox" or src == "all" then
+        for _, inbox in ipairs(Sort.inboxes(profile, res)) do
+            out[#out + 1] = { key = inbox.key, live = inbox.live, kind = "inbox" }
+        end
+    end
+    if src == "all" then
+        for _, st in ipairs(storages) do
+            out[#out + 1] = { key = st.key, live = st.live, kind = "storage", own = st }
+        end
+    end
+    out[#out + 1] = { kind = "inventory", all = (src == "inventory" or src == "all") }
+    return out
+end
+
 -- Works out one trip. Returns plan = { pickups = { {inbox, items} }, drops = { {storage, items} },
--- moved, left, unmatched, full } or nil, reasonKey.
-function Sort.plan(player, profile, res)
-    local inboxes = Sort.inboxes(profile, res)
-    if #inboxes == 0 then return nil, "UI_BC_SortNoInbox" end
+-- moved, left, unmatched, full, protected } or nil, reasonKey.
+-- opts = { source, carried = { [itemId] = true } }
+function Sort.plan(player, profile, res, opts)
+    opts = opts or {}
     local storages = Sort.storages(profile, res, player)
     if #storages == 0 then return nil, "UI_BC_SortNoStorage" end
+    local src = opts.source or "inbox"
+    if src == "inbox" and #Sort.inboxes(profile, res) == 0 and not next(opts.carried or {}) then
+        return nil, "UI_BC_SortNoInbox"
+    end
 
     local inv = player:getInventory()
     local carry = inv:getEffectiveCapacity(player) - inv:getContentsWeight()
-    local plan = { pickups = {}, drops = {}, moved = 0, left = 0, unmatched = 0, full = 0 }
+    local plan = { pickups = {}, drops = {}, moved = 0, left = 0, unmatched = 0, full = 0, protected = 0, picked = {} }
     local dropsByKey = {}
     local px, py = player:getX(), player:getY()
+    local carried = opts.carried or {}
 
-    for _, inbox in ipairs(inboxes) do
-        BC.Compat.categorize(inbox.live.container)
+    for _, source in ipairs(sources(player, profile, res, storages, opts)) do
+        local container = source.kind == "inventory" and inv or source.live.container
+        BC.Compat.categorize(container)
         local picked = {}
-        local items = inbox.live.container:getItems()
+        local items = container:getItems()
         for i = 0, items:size() - 1 do
             local item = items:get(i)
-            if item and movable(item) then
-                local cat = Scan.category(item)
+            local cat = item and Scan.category(item)
+            local take = item ~= nil
+            if take and source.kind == "inventory" then
+                take = source.all or carried[item:getID()] == true
+                if take and item:isEquipped() then take = false end
+            elseif take and source.kind == "storage" then
+                take = not source.own.accepts(item, cat)       -- only what is in the wrong storage
+            end
+            if take and not movable(item) then
+                plan.protected = plan.protected + 1
+                take = false
+            end
+            if take then
+                local fromInv = source.kind == "inventory"
                 local w = item:getActualWeight()
                 local best, bestScore
                 local matched = false
                 for _, st in ipairs(storages) do
-                    if st.key ~= inbox.key and st.accepts(item, cat) then
+                    if st.key ~= source.key and st.accepts(item, cat) then
                         matched = true
                         if st.room >= w and st.live.container:isItemAllowed(item) then
                             -- the most specific storage first, then the nearest
@@ -96,15 +136,18 @@ function Sort.plan(player, profile, res)
                     end
                 end
                 if not matched then
-                    plan.unmatched = plan.unmatched + 1
+                    if source.kind ~= "storage" then plan.unmatched = plan.unmatched + 1 end
                 elseif not best then
                     plan.full = plan.full + 1
-                elseif plan.moved >= Sort.MAX_ITEMS or w > carry then
+                elseif not fromInv and (plan.moved >= Sort.MAX_ITEMS or w > carry) then
                     plan.left = plan.left + 1
                 else
-                    carry = carry - w
+                    if not fromInv then
+                        carry = carry - w
+                        picked[#picked + 1] = item
+                        plan.picked[item:getID()] = true
+                    end
                     best.room = best.room - w
-                    picked[#picked + 1] = item
                     local d = dropsByKey[best.key]
                     if not d then
                         d = { storage = best, items = {} }
@@ -116,7 +159,7 @@ function Sort.plan(player, profile, res)
                 end
             end
         end
-        if #picked > 0 then plan.pickups[#plan.pickups + 1] = { inbox = inbox, items = picked } end
+        if #picked > 0 then plan.pickups[#plan.pickups + 1] = { inbox = source, items = picked } end
     end
     -- deliver the nearest storage first
     table.sort(plan.drops, function(a, b) return dist2(a.storage, px, py) < dist2(b.storage, px, py) end)

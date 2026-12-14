@@ -1,6 +1,7 @@
 -- Base Computer - counting what the base holds.
--- Only loaded squares can be read; squares that are not loaded are counted as "missing" and the window
--- warns about them. The scan runs when the window opens or on Refresh, never in the background.
+-- Loaded squares are read live. What was seen before in squares that are not loaded now comes from the
+-- computer's memory (kept on the server): every scan updates it, and so does every container the player
+-- looks into while walking around the base. The scan runs when the window opens or on Refresh.
 require "BaseComputer/BC_Shared"
 require "BaseComputer/BC_Compat"
 
@@ -161,24 +162,29 @@ end
 -- The scan
 ---------------------------------------------------------------------------------------------------
 -- result = {
---   entries = { [key] = { key, fullType, name, cat, count, weight, item, places = { [placeKey] = place } } },
+--   entries = { [key] = { key, fullType, name, cat, count, weight, item|nil, places = { [placeId] = place } } },
 --   cats    = { [cat] = { cat, name, count, kinds } },
---   containers = { [ckey] = { key, name, x, y, z, items } },     -- every world container of the base
---   total, squares, missing, truncated, reason
+--   containers = { [ckey] = { key, name, x, y, z, mc, items } },   -- world containers loaded right now
+--   snapshots  = { [ckey] = snapshot },                             -- what they hold, for the memory
+--   total, kinds, squares, missing, truncated, reason, boxes, cached (containers read from memory)
 -- }
--- place = { label, count, x, y, z, ckey (world container) | vehicleId | floor = true }
+-- place = { id, label, count, x, y, z, ckey | vehicle | floor | mine, cached, t }
 
 local function newResult()
-    return { entries = {}, cats = {}, containers = {}, total = 0, squares = 0, missing = 0, kinds = 0 }
+    return { entries = {}, cats = {}, containers = {}, snapshots = {}, total = 0, squares = 0, missing = 0,
+        kinds = 0, cached = 0 }
 end
 
-local function addItem(res, item, place)
-    local fullType = try(item.getFullType, item) or "?"
-    local name = try(item.getDisplayName, item) or fullType
+local function worldHours()
+    local gt = getGameTime()
+    return gt and gt:getWorldAgeHours() or 0
+end
+Scan.worldHours = worldHours
+
+local function addEntry(res, fullType, name, cat, count, weight, item, place)
     local key = fullType .. "|" .. name
     local e = res.entries[key]
     if not e then
-        local cat = Scan.category(item)
         e = { key = key, fullType = fullType, name = name, cat = cat, count = 0, weight = 0, item = item, places = {} }
         res.entries[key] = e
         res.kinds = res.kinds + 1
@@ -189,17 +195,39 @@ local function addItem(res, item, place)
         end
         c.kinds = c.kinds + 1
     end
-    e.count = e.count + 1
-    e.weight = e.weight + (try(item.getUnequippedWeight, item) or 0)
+    if not e.item and item then e.item = item end
+    e.count = e.count + count
+    e.weight = e.weight + weight
     local p = e.places[place.id]
     if not p then
-        p = { label = place.label, count = 0, x = place.x, y = place.y, z = place.z,
-            ckey = place.ckey, floor = place.floor, vehicle = place.vehicle }
+        p = { id = place.id, label = place.label, count = 0, x = place.x, y = place.y, z = place.z,
+            ckey = place.ckey, floor = place.floor, vehicle = place.vehicle, mine = place.mine,
+            cached = place.cached, t = place.t }
         e.places[place.id] = p
     end
-    p.count = p.count + 1
-    res.cats[e.cat].count = res.cats[e.cat].count + 1
-    res.total = res.total + 1
+    p.count = p.count + count
+    res.cats[cat].count = res.cats[cat].count + count
+    res.total = res.total + count
+end
+
+local function addItem(res, item, place)
+    local fullType = try(item.getFullType, item) or "?"
+    local name = try(item.getDisplayName, item) or fullType
+    local cat = Scan.category(item)
+    local w = try(item.getUnequippedWeight, item) or 0
+    addEntry(res, fullType, name, cat, 1, w, item, place)
+    local snap = place.snap
+    if snap then
+        local k = fullType .. "|" .. name
+        local s = snap.map[k]
+        if not s then
+            s = { fullType, name, cat, 0, 0 }
+            snap.map[k] = s
+            snap.i[#snap.i + 1] = s
+        end
+        s[4] = s[4] + 1
+        s[5] = s[5] + w
+    end
 end
 
 local scanContainer
@@ -229,7 +257,74 @@ local function vehicleName(v)
     return model or getText("UI_BC_Vehicle")
 end
 
-function Scan.run(profile, computer)
+-- What one container holds, in the memory's format.
+local function newSnap(name, x, y, z)
+    return { n = name, x = x, y = y, z = z, t = worldHours(), i = {}, map = {} }
+end
+
+local function finishSnap(snap)
+    snap.map = nil
+    if #snap.i > BC.MAX_CACHE_ITEMS then
+        table.sort(snap.i, function(a, b) return a[4] > b[4] end)
+        for k = #snap.i, BC.MAX_CACHE_ITEMS + 1, -1 do snap.i[k] = nil end
+    end
+    return snap
+end
+
+function Scan.snapshot(container, name, x, y, z)
+    local res = newResult()
+    local snap = newSnap(name, x, y, z)
+    scanContainer(res, container, { id = "s", label = name, x = x, y = y, z = z, snap = snap }, 0)
+    return finishSnap(snap)
+end
+
+-- Same contents? (the time it was seen does not count)
+local function signature(snap)
+    local parts = {}
+    for _, it in ipairs(snap.i or {}) do parts[#parts + 1] = tostring(it[1]) .. "|" .. tostring(it[2]) .. "=" .. tostring(it[4]) end
+    table.sort(parts)
+    return tostring(snap.n) .. ";" .. table.concat(parts, ";")
+end
+Scan.signature = signature
+
+---------------------------------------------------------------------------------------------------
+-- Containers the player looks into while walking around: remembered for the computers
+---------------------------------------------------------------------------------------------------
+BC.observed = BC.observed or {}      -- [containerKey] = snapshot (this session only)
+local observedCount = 0
+local MAX_OBSERVED = 3000
+
+local function observe(page, step)
+    if step ~= "buttonsAdded" or not page or page.onCharacter then return end
+    for _, cb in ipairs(page.backpacks or {}) do
+        local inv = cb.inventory
+        local parent = inv and try(inv.getParent, inv)
+        if parent and instanceof(parent, "IsoObject") and not instanceof(parent, "BaseVehicle")
+            and not Scan.isTrash(inv) then
+            local sq = try(parent.getSquare, parent)
+            if sq then
+                Scan.eachContainer(sq, function(obj, cont, ckey)
+                    if cont == inv then
+                        local mc = BC.Compat.mcRule(obj, cont)
+                        local name = (mc and mc.name) or Scan.containerName(cont)
+                        if not BC.observed[ckey] then observedCount = observedCount + 1 end
+                        BC.observed[ckey] = Scan.snapshot(cont, name, sq:getX(), sq:getY(), sq:getZ())
+                    end
+                end)
+            end
+        end
+    end
+    if observedCount > MAX_OBSERVED then
+        BC.observed, observedCount = {}, 0
+    end
+end
+Events.OnRefreshInventoryWindowContainers.Add(function(page, step) pcall(observe, page, step) end)
+
+---------------------------------------------------------------------------------------------------
+-- Running it
+---------------------------------------------------------------------------------------------------
+-- opts: { player, cache = { [ckey] = snapshot } }
+function Scan.run(profile, computer, player, cache)
     local res = newResult()
     local boxes, reason = Scan.boxes(profile, computer)
     if not boxes then
@@ -248,7 +343,9 @@ function Scan.run(profile, computer)
             BC.Compat.categorize(cont)
             res.containers[ckey] = { key = ckey, name = label, x = x, y = y, z = z, mc = mc,
                 items = try(cont.getItems, cont) and cont:getItems():size() or 0 }
-            scanContainer(res, cont, { id = ckey, label = label, x = x, y = y, z = z, ckey = ckey }, 0)
+            local snap = newSnap(label, x, y, z)
+            scanContainer(res, cont, { id = ckey, label = label, x = x, y = y, z = z, ckey = ckey, snap = snap }, 0)
+            res.snapshots[ckey] = finishSnap(snap)
         end)
         if opts.floor ~= false then
             local wobs = try(sq.getWorldObjects, sq)
@@ -284,20 +381,126 @@ function Scan.run(profile, computer)
             end
         end
     end
+    if opts.playerInv and player then
+        local px, py, pz = math.floor(player:getX()), math.floor(player:getY()), math.floor(player:getZ())
+        scanContainer(res, player:getInventory(), { id = "mine", label = getText("UI_BC_MyInventory"),
+            x = px, y = py, z = pz, mine = true }, 0)
+    end
     res.squares, res.missing, res.truncated = squares, missing, truncated
+    Scan.useMemory(res, cache or {})
     return res
 end
 
--- Entries as a sorted list, filtered by text and category.
-function Scan.list(res, search, cat, sortBy)
-    local out = {}
-    search = search and string.lower(search) or ""
-    for _, e in pairs(res.entries or {}) do
-        if (not cat or cat == "" or e.cat == cat)
-            and (search == "" or string.find(string.lower(e.name), search, 1, true)) then
-            out[#out + 1] = e
+-- Adds what the memory (and the containers seen on the way) says about containers that are not loaded,
+-- and works out what the memory should learn: res.put = { [ckey] = snapshot }, res.drop = { ckey, ... }.
+function Scan.useMemory(res, cache)
+    res.put, res.drop = {}, {}
+    local cell = getCell()
+    local function loaded(snap) return cell:getGridSquare(snap.x, snap.y, snap.z) ~= nil end
+    -- live containers: remember them when they changed
+    for ckey, snap in pairs(res.snapshots) do
+        local old = cache[ckey]
+        if not old or signature(old) ~= signature(snap) then res.put[ckey] = snap end
+    end
+    -- seen on the way, newer than the memory
+    local known = {}
+    for ckey, snap in pairs(BC.observed) do
+        if not res.containers[ckey] and Scan.inside(res.boxes, snap.x, snap.y, snap.z) and not loaded(snap) then
+            local old = cache[ckey]
+            if not old or (tonumber(old.t) or 0) < (tonumber(snap.t) or 0) then
+                known[ckey] = snap
+                if not old or signature(old) ~= signature(snap) then res.put[ckey] = snap end
+            end
         end
     end
+    for ckey, snap in pairs(cache) do
+        if not known[ckey] and not res.containers[ckey] and Scan.inside(res.boxes, snap.x, snap.y, snap.z) then
+            if loaded(snap) then
+                -- the square is here and the container is not: it was moved, emptied away or skipped
+                res.drop[#res.drop + 1] = ckey
+            else
+                known[ckey] = snap
+            end
+        end
+    end
+    for ckey, snap in pairs(known) do
+        res.cached = res.cached + 1
+        local place = { id = ckey, label = snap.n or "?", x = snap.x, y = snap.y, z = snap.z, ckey = ckey,
+            cached = true, t = tonumber(snap.t) or 0 }
+        for _, it in ipairs(snap.i or {}) do
+            addEntry(res, tostring(it[1]), tostring(it[2]), tostring(it[3] or "Other"), tonumber(it[4]) or 1,
+                tonumber(it[5]) or 0, nil, place)
+        end
+    end
+end
+
+-- The icon of an entry (from the item, or from its script when only the memory knows it).
+function Scan.icon(e)
+    if e.tex == nil then
+        local tex = e.item and try(e.item.getTex, e.item)
+        if not tex then
+            local script = getScriptManager():FindItem(e.fullType)
+            tex = script and try(script.getNormalTexture, script)
+        end
+        e.tex = tex or false
+    end
+    return e.tex or nil
+end
+
+---------------------------------------------------------------------------------------------------
+-- Areas
+---------------------------------------------------------------------------------------------------
+-- Index of the marked area that holds a point (areas mode), or nil.
+function Scan.areaAt(profile, x, y, z)
+    if not profile or profile.zoneMode ~= "areas" then return nil end
+    for i, a in ipairs(profile.areas or {}) do
+        if x >= a.x1 and x <= a.x2 and y >= a.y1 and y <= a.y2 and z >= a.z1 and z <= a.z2 then return i end
+    end
+    return nil
+end
+
+function Scan.areaName(profile, i)
+    local a = profile and profile.areas and profile.areas[i]
+    if not a then return nil end
+    if a.name and a.name ~= "" then return a.name end
+    return getText("UI_BC_AreaN", i)
+end
+
+---------------------------------------------------------------------------------------------------
+-- Views for the window
+---------------------------------------------------------------------------------------------------
+-- filter = { search, cat, sortBy, hidden = { [cat] = true }, area = index|nil, profile }
+-- Returns a list of views { e, key, fullType, name, cat, count, weight, places = {list}, areas = {set} }.
+function Scan.list(res, filter)
+    filter = filter or {}
+    local out = {}
+    local search = filter.search and string.lower(filter.search) or ""
+    local hidden = filter.hidden or {}
+    for _, e in pairs(res.entries or {}) do
+        local catOk
+        if filter.cat and filter.cat ~= "" then catOk = (e.cat == filter.cat) else catOk = not hidden[e.cat] end
+        if catOk and (search == "" or string.find(string.lower(e.name), search, 1, true)) then
+            local v = { e = e, key = e.key, fullType = e.fullType, name = e.name, cat = e.cat, item = e.item,
+                count = 0, places = {}, areas = {}, nAreas = 0 }
+            for _, p in pairs(e.places) do
+                local ai = Scan.areaAt(filter.profile, p.x, p.y, p.z)
+                if not filter.area or ai == filter.area then
+                    v.places[#v.places + 1] = p
+                    v.count = v.count + p.count
+                    if ai and not v.areas[ai] then
+                        v.areas[ai] = true
+                        v.nAreas = v.nAreas + 1
+                        v.area = ai
+                    end
+                end
+            end
+            if v.count > 0 then
+                v.weight = e.count > 0 and e.weight * v.count / e.count or 0
+                out[#out + 1] = v
+            end
+        end
+    end
+    local sortBy = filter.sortBy
     if sortBy == "count" then
         table.sort(out, function(a, b)
             if a.count ~= b.count then return a.count > b.count end
@@ -314,13 +517,26 @@ function Scan.list(res, search, cat, sortBy)
     return out
 end
 
--- Places of an entry, nearest to (x, y) first.
-function Scan.places(entry, x, y)
+-- Totals of a list of views.
+function Scan.totals(views)
+    local items, kinds = 0, 0
+    for _, v in ipairs(views) do
+        items = items + v.count
+        kinds = kinds + 1
+    end
+    return items, kinds
+end
+
+-- Places of a view, nearest to (x, y, z) first (same floor before other floors).
+function Scan.places(view, x, y, z)
     local out = {}
-    for _, p in pairs(entry.places or {}) do out[#out + 1] = p end
+    for _, p in ipairs(view.places or {}) do out[#out + 1] = p end
+    local function d(p)
+        local dx, dy = p.x - x, p.y - y
+        return dx * dx + dy * dy + ((p.z ~= z) and 1000000 or 0)
+    end
     table.sort(out, function(a, b)
-        local da = (a.x - x) * (a.x - x) + (a.y - y) * (a.y - y)
-        local db = (b.x - x) * (b.x - x) + (b.y - y) * (b.y - y)
+        local da, db = d(a), d(b)
         if da ~= db then return da < db end
         return a.label < b.label
     end)

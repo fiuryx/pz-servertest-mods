@@ -8,6 +8,16 @@ local BC = BaseComputer
 
 local function onClientCommand(module, command, player, args)
     if module ~= BC.MODULE or not player then return end
+    if command == "cacheGet" then
+        -- the remembered contents travel in several messages; the client puts them back together
+        if type(args) ~= "table" or type(args.key) ~= "string" or not BC.parseKey(args.key) then return end
+        if not BC.canUse(BC.record(args.key, false), args.key, player) then return end
+        local chunks = BC.cacheChunks(args.key)
+        for i, chunk in ipairs(chunks) do
+            sendServerCommand(player, BC.MODULE, "cache", { key = args.key, part = i, parts = #chunks, data = chunk })
+        end
+        return
+    end
     local ok, res = pcall(BC.handle, player, command, args)
     if not ok then
         BC.log("command failed:", command, tostring(res))

@@ -13,8 +13,12 @@
 --     areas    = { {x1, y1, x2, y2, z1, z2, name}, ... },
 --     rules    = { [containerKey] = { role = "inbox" } },   -- inboxes for sorting
 --   (storage settings are not kept here: they live on the furniture itself, in Manage Containers' format)
---     opts     = { vehicles = bool, floor = bool, skipTrash = bool },
+--     opts     = { vehicles = bool, floor = bool, skipTrash = bool, playerInv = bool,
+--                  hidden = { [category] = true } },     -- categories left out of the totals
 --   }
+--   cache["x,y,z"] = { [containerKey] = snapshot }      -- last known contents of the base's containers,
+--   snapshot = { n = name, x, y, z, t = world hours, i = { {fullType, name, category, count, weight}, ... } }
+--   (lets the computer list what is stored in parts of the base that are not loaded right now)
 
 BaseComputer = BaseComputer or {}
 local BC = BaseComputer
@@ -24,6 +28,10 @@ BC.DATA_KEY = "BaseComputer"
 BC.MAX_AREAS = 12
 BC.MAX_RULES = 300
 BC.MAX_NAME = 32
+BC.MAX_HIDDEN = 120
+BC.MAX_CACHE = 800          -- containers remembered per computer
+BC.MAX_CACHE_ITEMS = 250    -- kinds of item remembered per container
+BC.CACHE_CHUNK = 60         -- containers per network message
 BC.COMPUTER_NAMES = { ["Desktop Computer"] = true }
 
 BC.ZONE_MODES = { "areas", "building", "safehouse" }
@@ -91,7 +99,7 @@ end
 ---------------------------------------------------------------------------------------------------
 function BC.newProfile()
     return { zoneMode = "building", areas = {}, rules = {},
-        opts = { vehicles = false, floor = true, skipTrash = true } }
+        opts = { vehicles = false, floor = true, skipTrash = true, playerInv = false, hidden = {} } }
 end
 
 function BC.root()
@@ -216,8 +224,92 @@ function BC.cleanProfile(p)
         out.opts.vehicles = p.opts.vehicles == true
         out.opts.floor = p.opts.floor ~= false
         out.opts.skipTrash = p.opts.skipTrash ~= false
+        out.opts.playerInv = p.opts.playerInv == true
+        if type(p.opts.hidden) == "table" then
+            local n = 0
+            for cat, v in pairs(p.opts.hidden) do
+                if n >= BC.MAX_HIDDEN then break end
+                if v == true and type(cat) == "string" and #cat < 64 then
+                    out.opts.hidden[cat] = true
+                    n = n + 1
+                end
+            end
+        end
     end
     return out
+end
+
+---------------------------------------------------------------------------------------------------
+-- Remembered contents
+---------------------------------------------------------------------------------------------------
+function BC.cacheOf(key, create)
+    local root = BC.root()
+    root.cache = root.cache or {}
+    local c = root.cache[key]
+    if not c and create then
+        c = {}
+        root.cache[key] = c
+    end
+    return c
+end
+
+local function cleanSnap(s)
+    if type(s) ~= "table" then return nil end
+    local x, y, z = int(s.x), int(s.y), int(s.z, -32, 31)
+    if not (x and y and z) or type(s.i) ~= "table" then return nil end
+    local out = { n = cleanName(s.n), x = x, y = y, z = z, t = tonumber(s.t) or 0, i = {} }
+    for _, it in ipairs(s.i) do
+        if #out.i >= BC.MAX_CACHE_ITEMS then break end
+        if type(it) == "table" and type(it[1]) == "string" and #it[1] < 120 then
+            out.i[#out.i + 1] = { it[1], cleanName(it[2]), tostring(it[3] or "Other"),
+                int(it[4], 1, 100000) or 1, tonumber(it[5]) or 0 }
+        end
+    end
+    return out
+end
+
+local function countKeys(t)
+    local n = 0
+    for _ in pairs(t) do n = n + 1 end
+    return n
+end
+
+-- put = { [containerKey] = snapshot }, drop = { containerKey, ... }
+function BC.cachePut(key, put, drop)
+    local cache = BC.cacheOf(key, true)
+    if type(drop) == "table" then
+        for _, ckey in ipairs(drop) do
+            if type(ckey) == "string" then cache[ckey] = nil end
+        end
+    end
+    if type(put) == "table" then
+        local n = countKeys(cache)
+        for ckey, snap in pairs(put) do
+            if type(ckey) == "string" and #ckey < 120 then
+                local clean = cleanSnap(snap)
+                if clean and (cache[ckey] or n < BC.MAX_CACHE) then
+                    if not cache[ckey] then n = n + 1 end
+                    cache[ckey] = clean
+                end
+            end
+        end
+    end
+end
+
+-- The cache of a computer cut in pieces small enough for one network message each.
+function BC.cacheChunks(key)
+    local cache = BC.cacheOf(key, false) or {}
+    local chunks, cur, n = {}, {}, 0
+    for ckey, snap in pairs(cache) do
+        cur[ckey] = snap
+        n = n + 1
+        if n >= BC.CACHE_CHUNK then
+            chunks[#chunks + 1] = cur
+            cur, n = {}, 0
+        end
+    end
+    if n > 0 or #chunks == 0 then chunks[#chunks + 1] = cur end
+    return chunks
 end
 
 ---------------------------------------------------------------------------------------------------
@@ -246,6 +338,10 @@ function BC.handle(player, command, args)
         end
         return reply(rec, key, player)
     end
+    if command == "cachePut" then
+        if BC.canUse(BC.record(key, false), key, player) then BC.cachePut(key, args.put, args.drop) end
+        return nil
+    end
     local rec = BC.record(key, true)
     if not BC.canUse(rec, key, player) then return reply(rec, key, player) end
     if rec.owner == nil then rec.owner = player:getUsername() end
@@ -264,6 +360,7 @@ function BC.handle(player, command, args)
     elseif command == "forget" then
         if BC.canAdmin(rec, player) then
             BC.root().computers[key] = nil
+            if BC.root().cache then BC.root().cache[key] = nil end
             return { key = key, access = "anyone", canAdmin = true, denied = false, profile = BC.newProfile(), fresh = true }
         end
     else

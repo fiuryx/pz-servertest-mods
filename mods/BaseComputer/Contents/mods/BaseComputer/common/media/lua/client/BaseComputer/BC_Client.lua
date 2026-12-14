@@ -25,8 +25,68 @@ function BC.send(player, command, args)
     end
 end
 
+-- Remembered contents of a computer's base, rebuilt from the server's pieces.
+BC.caches = BC.caches or {}       -- key -> { [containerKey] = snapshot }
+local incoming = {}
+
+local function cacheReady(key)
+    if BC.Window and BC.Window.onCache then BC.Window.onCache(key) end
+end
+
+function BC.requestCache(player, key)
+    if isClient() then
+        incoming[key] = nil
+        sendClientCommand(player, BC.MODULE, "cacheGet", { key = key })
+    else
+        local all = {}
+        for ckey, snap in pairs(BC.cacheOf(key, false) or {}) do all[ckey] = snap end
+        BC.caches[key] = all
+        cacheReady(key)
+    end
+end
+
+function BC.sendCache(player, key, put, drop)
+    local cache = BC.caches[key] or {}
+    BC.caches[key] = cache
+    for _, ckey in ipairs(drop) do cache[ckey] = nil end
+    for ckey, snap in pairs(put) do cache[ckey] = snap end
+    if not isClient() then
+        BC.cachePut(key, put, drop)
+        return
+    end
+    -- in pieces, like the server's answer
+    local piece, n = {}, 0
+    for ckey, snap in pairs(put) do
+        piece[ckey] = snap
+        n = n + 1
+        if n >= BC.CACHE_CHUNK then
+            sendClientCommand(player, BC.MODULE, "cachePut", { key = key, put = piece })
+            piece, n = {}, 0
+        end
+    end
+    if n > 0 or #drop > 0 then
+        sendClientCommand(player, BC.MODULE, "cachePut", { key = key, put = piece, drop = drop })
+    end
+end
+
 local function onServerCommand(module, command, args)
     if module ~= BC.MODULE then return end
+    if command == "cache" then
+        if type(args) ~= "table" or not args.key then return end
+        local inc = incoming[args.key]
+        if not inc or args.part == 1 then
+            inc = { data = {}, got = 0 }
+            incoming[args.key] = inc
+        end
+        for ckey, snap in pairs(args.data or {}) do inc.data[ckey] = snap end
+        inc.got = inc.got + 1
+        if inc.got >= (args.parts or 1) then
+            BC.caches[args.key] = inc.data
+            incoming[args.key] = nil
+            cacheReady(args.key)
+        end
+        return
+    end
     if command == "state" then
         onState(args)
     elseif command == "changed" and type(args) == "table" and args.key then
