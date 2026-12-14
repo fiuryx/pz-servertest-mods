@@ -12,6 +12,7 @@ Cada carpeta de `mods/` es una carpeta de subida al Workshop tal cual (`workshop
 | BCMIExtension | Better Context Menu Icons - Extension (B42) | BCMIExtension | [3842212302](https://steamcommunity.com/sharedfiles/filedetails/?id=3842212302) |
 | BreakThatBoulderTextFix | Break that Boulder - Translatable Texts | BreakThatBoulderTextFix | [3855863791](https://steamcommunity.com/sharedfiles/filedetails/?id=3855863791) |
 | NeatRoccoAccessibilityColours | Neat Rocco's UI - Accessibility Colours | NeatRoccoAccessibilityColours | [3856089840](https://steamcommunity.com/sharedfiles/filedetails/?id=3856089840) |
+| BaseComputer | Base Computer Inventory | BaseComputer | [3856175608](https://steamcommunity.com/sharedfiles/filedetails/?id=3856175608) |
 | CleanAshesMPFix | Clean Ashes - MP Fix (B42) | CleanAshesMPFix | [3842384884](https://steamcommunity.com/sharedfiles/filedetails/?id=3842384884) |
 | ContainerButtonDrag | Container Button Drag (B42) | ContainerButtonDrag | [3842887376](https://steamcommunity.com/sharedfiles/filedetails/?id=3842887376) |
 | DefecationFixes | Defecation Fixes (B42) | DefecationTextFix | [3843220768](https://steamcommunity.com/sharedfiles/filedetails/?id=3843220768) |
