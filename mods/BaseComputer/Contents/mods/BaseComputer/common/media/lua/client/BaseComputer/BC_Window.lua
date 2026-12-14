@@ -194,6 +194,15 @@ function CW:update()
         self.message, self.messageUntil = nil, nil
     end
     if self.nameDirty and getTimestampMs() - self.nameDirty > 900 then self:onStorageName() end
+    if self.searchDue and getTimestampMs() >= self.searchDue then
+        self.searchDue = nil
+        self.search = self.searchBox:getText() or ""
+        self:fillInventory()
+    end
+    if self.ruleSearchDue and getTimestampMs() >= self.ruleSearchDue then
+        self.ruleSearchDue = nil
+        self:fillStorage()
+    end
     self.tick = self.tick + 1
     if self.tick % 30 ~= 0 then return end
     -- the memory did not arrive in time: count without it
@@ -269,7 +278,8 @@ function CW:buildInventory(p)
     self.searchBox:initialise()
     self.searchBox:instantiate()
     self.searchBox:setClearButton(true)
-    self.searchBox.onTextChangeFunction = function() self.search = self.searchBox:getText() or ""; self:fillInventory() end
+    -- the list is rebuilt when typing stops for a moment, not on every letter
+    self.searchBox.onTextChangeFunction = function() self.searchDue = getTimestampMs() + 200 end
     self.searchBox.target = self
     W.style(self.searchBox)
     p:addChild(self.searchBox)
@@ -757,7 +767,7 @@ function CW:buildSorting(p)
     self.ruleSearch:initialise(); self.ruleSearch:instantiate()
     self.ruleSearch:setClearButton(true)
     W.style(self.ruleSearch)
-    self.ruleSearch.onTextChangeFunction = function() self:fillStorage() end
+    self.ruleSearch.onTextChangeFunction = function() self.ruleSearchDue = getTimestampMs() + 200 end
     self.ruleSearch.target = self
     p:addChild(self.ruleSearch)
     self.ruleSearchY = self.ruleSearch.y
@@ -1058,16 +1068,16 @@ function CW:onOpenMC()
 end
 
 function CW:onSortNow()
-    self:rescan()
+    if not self.res then return end
     local plan, reason = Sort.plan(self.player, self.profile, self.res, { source = self.sortSource })
     if not plan then self:say(T(reason)) return end
     if plan.moved == 0 then
         self:say(T("UI_BC_SortNothing", plan.unmatched, plan.full))
         return
     end
-    local profile, computer, player, source = deepcopy(self.profile), self.computer, self.player, self.sortSource
+    local profile, computer, player, source, res = deepcopy(self.profile), self.computer, self.player, self.sortSource, self.res
     self:close()
-    BC.Job.start(player, profile, computer, source)
+    BC.Job.start(player, profile, computer, source, nil, res)
 end
 
 ---------------------------------------------------------------------------------------------------

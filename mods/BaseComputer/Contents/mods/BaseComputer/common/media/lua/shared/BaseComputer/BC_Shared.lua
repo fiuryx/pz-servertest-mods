@@ -258,7 +258,7 @@ local function cleanSnap(s)
     if type(s) ~= "table" then return nil end
     local x, y, z = int(s.x), int(s.y), int(s.z, -32, 31)
     if not (x and y and z) or type(s.i) ~= "table" then return nil end
-    local out = { n = cleanName(s.n), x = x, y = y, z = z, t = tonumber(s.t) or 0, i = {} }
+    local out = { n = cleanName(s.n), x = x, y = y, z = z, t = tonumber(s.t) or 0, h = tonumber(s.h), i = {} }
     for _, it in ipairs(s.i) do
         if #out.i >= BC.MAX_CACHE_ITEMS then break end
         if type(it) == "table" and type(it[1]) == "string" and #it[1] < 120 then
@@ -275,7 +275,22 @@ local function countKeys(t)
     return n
 end
 
--- put = { [containerKey] = snapshot }, drop = { containerKey, ... }
+-- Version of a computer's memory: goes up with every change, so a client that already has the current
+-- one does not download it again.
+function BC.cacheVersion(key)
+    local root = BC.root()
+    root.cacheVer = root.cacheVer or {}
+    return root.cacheVer[key] or 0
+end
+
+local function bumpVersion(key)
+    local prev = BC.cacheVersion(key)
+    BC.root().cacheVer[key] = prev + 1
+    return prev, prev + 1
+end
+BC.bumpCacheVersion = bumpVersion
+
+-- put = { [containerKey] = snapshot }, drop = { containerKey, ... }. Returns the previous and new version.
 function BC.cachePut(key, put, drop)
     local cache = BC.cacheOf(key, true)
     if type(drop) == "table" then
@@ -295,6 +310,12 @@ function BC.cachePut(key, put, drop)
             end
         end
     end
+end
+
+-- (cachePut ends above; the version goes up in BC.cachePutVersioned)
+function BC.cachePutVersioned(key, put, drop)
+    BC.cachePut(key, put, drop)
+    return bumpVersion(key)
 end
 
 -- The cache of a computer cut in pieces small enough for one network message each.
@@ -381,7 +402,10 @@ function BC.handle(player, command, args)
         return reply(rec, key, player)
     end
     if command == "cachePut" then
-        if BC.canUse(BC.record(key, false), key, player) then BC.cachePut(key, args.put, args.drop) end
+        if BC.canUse(BC.record(key, false), key, player) then
+            local prev, ver = BC.cachePutVersioned(key, args.put, args.drop)
+            return { cacheVer = true, key = key, prev = prev, ver = ver }
+        end
         return nil
     end
     local rec = BC.record(key, true)
@@ -412,6 +436,7 @@ function BC.handle(player, command, args)
         if BC.canAdmin(rec, player) then
             BC.root().computers[key] = nil
             if BC.root().cache then BC.root().cache[key] = nil end
+            bumpVersion(key)
             return { key = key, access = "anyone", canAdmin = true, denied = false, profile = BC.newProfile(), fresh = true }
         end
     else

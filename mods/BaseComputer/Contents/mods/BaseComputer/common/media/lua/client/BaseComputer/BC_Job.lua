@@ -116,7 +116,10 @@ end
 function Job.isRunning() return current ~= nil end
 
 local function nextTrip(j)
-    local res = Scan.run(j.profile, j.computer, j.player, {})
+    -- The base is read once (or comes from the computer's window); after that each trip only looks at
+    -- the inboxes and storages it already knows, which are read live when the trip is planned.
+    if not j.res then j.res = Scan.run(j.profile, j.computer, j.player, {}) end
+    local res = j.res
     local plan, reason = Sort.plan(j.player, j.profile, res, { source = j.source, carried = j.carried })
     if not plan then return Job.stop(reason) end
     j.unmatched, j.full, j.protected = plan.unmatched, plan.full, plan.protected
@@ -131,14 +134,14 @@ local function nextTrip(j)
     ISTimedActionQueue.add(BC_SortTripAction:new(j.player, j.trip))
 end
 
-function Job.start(player, profile, computer, source, carried)
+function Job.start(player, profile, computer, source, carried, res)
     if current then Job.stop("UI_BC_SortCancelled") end
     if Job.closing then
         if Job.closing.panel then Job.closing.panel:close() end
         Job.closing = nil
     end
     local j = { player = player, profile = profile, computer = computer, source = source,
-        done = 0, total = 0, trip = 0, carried = carried or {}, unmatched = 0, full = 0, protected = 0 }
+        done = 0, total = 0, trip = 0, carried = carried or {}, unmatched = 0, full = 0, protected = 0, res = res }
     current = j
     j.panel = BC_SortPanel:new(player)
     j.panel.job = j

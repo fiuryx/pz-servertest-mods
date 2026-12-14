@@ -26,7 +26,7 @@ BC.Craft = Craft
 Craft.depth = Craft.depth or 0       -- > 0 while a crafting panel or menu asks which containers it can use
 Craft.bypass = false                 -- true to get the game's own (nearby) containers
 Craft.MAX_TIMES = 50
-Craft.CONTAINERS_MS = 5000           -- how long the list of the base's containers is kept
+Craft.CONTAINERS_MS = 30000          -- how long the list of the base's containers is kept
 Craft.RECIPES_MS = 8000              -- the crafting window rebuilds its list at most this often in a base
 
 local function T(key, ...) return getText(key, ...) end
@@ -36,8 +36,25 @@ local function now() return getTimestampMs() end
 -- Which base the player is in
 ---------------------------------------------------------------------------------------------------
 -- The zone (from BC.zones) around the player whose computer is loaded and powered, or nil.
+-- The game asks for containers many times in a row: the answer is kept for the rest of the tick.
+local tickCount, zoneMemo = 0, {}
+Events.OnTick.Add(function() tickCount = tickCount + 1 end)
+
+local findZone
 function Craft.zoneFor(player)
     if not player then return nil end
+    local m = zoneMemo[player]
+    if m and m.tick == tickCount then return m.zone, m.computer end
+    local zone, computer = findZone(player)
+    if not m then
+        m = {}
+        zoneMemo[player] = m
+    end
+    m.tick, m.zone, m.computer = tickCount, zone, computer
+    return zone, computer
+end
+
+findZone = function(player)
     local zones = BC.getZones(player)
     local x, y, z = math.floor(player:getX()), math.floor(player:getY()), math.floor(player:getZ())
     for _, zone in ipairs(zones) do
@@ -51,16 +68,21 @@ end
 
 local containerCache = {}
 
-function Craft.onZones() containerCache = {} end
+function Craft.onZones()
+    containerCache = {}
+    zoneMemo = {}
+end
 
--- The world containers of a zone (loaded squares only), kept for a few seconds.
-function Craft.baseContainers(zone)
+-- The world containers of a zone (loaded squares only), kept for a while. Read room by room when the
+-- base is a building or a safehouse (the computer is loaded, so its boxes can be worked out here).
+function Craft.baseContainers(zone, computer)
     local c = containerCache[zone.key]
     if c and now() < c.untilMs then return c.list end
     local list = {}
     local opts = zone.profile and zone.profile.opts or {}
     local skipTrash = opts.skipTrash ~= false
-    Scan.eachSquare(zone.boxes, function(sq)
+    local boxes = computer and zone.profile and Scan.boxes(zone.profile, computer) or zone.boxes
+    Scan.eachSquare(boxes, function(sq)
         Scan.eachContainer(sq, function(obj, cont, ckey)
             if not (skipTrash and Scan.isTrash(cont)) then list[#list + 1] = cont end
         end)
@@ -76,7 +98,7 @@ local originalGetContainers = nil
 
 local function withBase(character, containers)
     if Craft.bypass or Craft.depth <= 0 or not character or not containers then return containers end
-    local zone = Craft.zoneFor(character)
+    local zone, computer = Craft.zoneFor(character)
     if not zone then return containers end
     local out = ArrayList.new()
     local seen = {}
@@ -85,7 +107,7 @@ local function withBase(character, containers)
         out:add(c)
         seen[c] = true
     end
-    for _, c in ipairs(Craft.baseContainers(zone)) do
+    for _, c in ipairs(Craft.baseContainers(zone, computer)) do
         if not seen[c] then
             out:add(c)
             seen[c] = true

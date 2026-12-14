@@ -90,6 +90,7 @@ end
 
 -- Remembered contents of a computer's base, rebuilt from the server's pieces.
 BC.caches = BC.caches or {}       -- key -> { [containerKey] = snapshot }
+BC.cacheVers = BC.cacheVers or {} -- key -> version of the copy we have (multiplayer)
 local incoming = {}
 
 local function cacheReady(key)
@@ -99,7 +100,7 @@ end
 function BC.requestCache(player, key)
     if isClient() then
         incoming[key] = nil
-        sendClientCommand(player, BC.MODULE, "cacheGet", { key = key })
+        sendClientCommand(player, BC.MODULE, "cacheGet", { key = key, have = BC.caches[key] and BC.cacheVers[key] or nil })
     else
         local all = {}
         for ckey, snap in pairs(BC.cacheOf(key, false) or {}) do all[ckey] = snap end
@@ -134,8 +135,19 @@ end
 
 local function onServerCommand(module, command, args)
     if module ~= BC.MODULE then return end
+    if command == "cacheVer" then
+        -- our own change was saved: our copy is the new version if it was the previous one
+        if type(args) == "table" and args.key then
+            if BC.cacheVers[args.key] == args.prev then BC.cacheVers[args.key] = args.ver else BC.cacheVers[args.key] = nil end
+        end
+        return
+    end
     if command == "cache" then
         if type(args) ~= "table" or not args.key then return end
+        if args.same then
+            cacheReady(args.key)
+            return
+        end
         local inc = incoming[args.key]
         if not inc or args.part == 1 then
             inc = { data = {}, got = 0 }
@@ -145,6 +157,7 @@ local function onServerCommand(module, command, args)
         inc.got = inc.got + 1
         if inc.got >= (args.parts or 1) then
             BC.caches[args.key] = inc.data
+            BC.cacheVers[args.key] = args.ver
             incoming[args.key] = nil
             cacheReady(args.key)
         end

@@ -32,13 +32,13 @@ function Scan.boxes(profile, computer)
         local def = building and building:getDef()
         if not def then return nil, "UI_BC_NoBuilding" end
         return { { x1 = def:getX(), y1 = def:getY(), x2 = def:getX2() - 1, y2 = def:getY2() - 1,
-            z1 = def:getMinLevel(), z2 = def:getMaxLevel(),
+            z1 = def:getMinLevel(), z2 = def:getMaxLevel(), def = def,
             test = function(x, y, z) return def:containsXYZ(x, y, z) end } }
     elseif profile.zoneMode == "safehouse" then
         local house = sq and SafeHouse and SafeHouse.getSafeHouse(sq)
         if not house then return nil, "UI_BC_NoSafehouse" end
         return { { x1 = house:getX(), y1 = house:getY(), x2 = house:getX2() - 1, y2 = house:getY2() - 1,
-            z1 = ALL_MIN_Z, z2 = ALL_MAX_Z } }
+            z1 = ALL_MIN_Z, z2 = ALL_MAX_Z, safehouse = true } }
     end
     local boxes = {}
     for _, a in ipairs(profile.areas or {}) do
@@ -56,29 +56,95 @@ function Scan.inside(boxes, x, y, z)
     return false
 end
 
+-- The squares of a building's rooms (only rooms count; walls, gaps and air are skipped), optionally
+-- only the rooms not on floor `skipZ` and only inside a rectangle. visitRoomSquare(square) per loaded
+-- square; returns the area of rooms that are not loaded.
+local function eachRoomSquare(def, skipZ, rect, visitRoomSquare)
+    local missing = 0
+    local rooms = try(def.getRooms, def)
+    if not rooms then return 0 end
+    for r = 0, rooms:size() - 1 do
+        local roomDef = rooms:get(r)
+        local z = roomDef:getZ()
+        local inRect = not rect or (roomDef:getX2() > rect.x1 and roomDef:getX() <= rect.x2
+            and roomDef:getY2() > rect.y1 and roomDef:getY() <= rect.y2)
+        if z ~= skipZ and inRect then
+            local room = roomDef:getIsoRoom()
+            local list = room and room:getSquares()
+            if list and list:size() > 0 then
+                for i = 0, list:size() - 1 do
+                    local sq = list:get(i)
+                    if not rect or (sq:getX() >= rect.x1 and sq:getX() <= rect.x2 and sq:getY() >= rect.y1 and sq:getY() <= rect.y2) then
+                        visitRoomSquare(sq)
+                    end
+                end
+            else
+                missing = missing + (roomDef:getArea() or 0)
+            end
+        end
+    end
+    return missing
+end
+
 -- Calls visit(square) once for every loaded square of the base; returns squares, missing.
+-- A building is read room by room; a safehouse is its ground floor plus the rooms of its buildings on
+-- other floors; marked areas square by square.
 function Scan.eachSquare(boxes, visit)
     local cell, seen = getCell(), {}
     local squares, missing = 0, 0
+    local function once(sq)
+        local k = sq:getX() .. "," .. sq:getY() .. "," .. sq:getZ()
+        if seen[k] then return true end
+        seen[k] = true
+        squares = squares + 1
+        if squares > Scan.MAX_SQUARES then return false end
+        visit(sq)
+        return true
+    end
+    local full = false
     for _, b in ipairs(boxes) do
-        for z = b.z1, b.z2 do
+        if b.def then
+            missing = missing + eachRoomSquare(b.def, nil, nil, function(sq) if not once(sq) then full = true end end)
+            if full then return squares, missing, true end
+        elseif b.safehouse then
+            local buildings = {}
             local levelMissing = 0
             for x = b.x1, b.x2 do
                 for y = b.y1, b.y2 do
-                    if not b.test or b.test(x, y, z) then
-                        local k = x .. "," .. y .. "," .. z
-                        if not seen[k] then
-                            seen[k] = true
-                            squares = squares + 1
-                            if squares > Scan.MAX_SQUARES then return squares, missing, true end
-                            local sq = cell:getGridSquare(x, y, z)
-                            if sq then visit(sq) else levelMissing = levelMissing + 1 end
-                        end
+                    local sq = cell:getGridSquare(x, y, 0)
+                    if sq then
+                        if not once(sq) then return squares, missing, true end
+                        local building = sq:getBuilding()
+                        local def = building and building:getDef()
+                        if def then buildings[def] = true end
+                    else
+                        levelMissing = levelMissing + 1
                     end
                 end
             end
-            -- floors above / below an area are often empty air: only the area's own floors count as missing
-            if z == b.z1 or b.test then missing = missing + levelMissing end
+            missing = missing + levelMissing
+            for def in pairs(buildings) do
+                missing = missing + eachRoomSquare(def, 0, b, function(sq) if not once(sq) then full = true end end)
+                if full then return squares, missing, true end
+            end
+        else
+            for z = b.z1, b.z2 do
+                local levelMissing = 0
+                for x = b.x1, b.x2 do
+                    for y = b.y1, b.y2 do
+                        if not b.test or b.test(x, y, z) then
+                            local sq = cell:getGridSquare(x, y, z)
+                            if sq then
+                                if not once(sq) then return squares, missing, true end
+                            else
+                                levelMissing = levelMissing + 1
+                            end
+                        end
+                    end
+                end
+                -- floors above / below an area are often empty air: only the area's own floor counts as missing
+                if z == b.z1 or b.test then missing = missing + levelMissing end
+            end
         end
     end
     return squares, missing, false
@@ -210,6 +276,20 @@ local function addEntry(res, fullType, name, cat, count, weight, item, place)
     res.total = res.total + count
 end
 
+-- A number for each kind of item (computed once per kind), so a container's contents can be compared
+-- by adding numbers while it is read, instead of building and sorting text afterwards.
+local kindHashes = {}
+local function kindHash(k)
+    local h = kindHashes[k]
+    if not h then
+        h = 7
+        for i = 1, #k do h = (h * 31 + string.byte(k, i)) % 2147483647 end
+        kindHashes[k] = h
+    end
+    return h
+end
+local HASH_MOD = 2147483647
+
 local function addItem(res, item, place)
     local fullType = try(item.getFullType, item) or "?"
     local name = try(item.getDisplayName, item) or fullType
@@ -227,6 +307,7 @@ local function addItem(res, item, place)
         end
         s[4] = s[4] + 1
         s[5] = s[5] + w
+        snap.h = (snap.h + kindHash(k)) % HASH_MOD
     end
 end
 
@@ -259,7 +340,7 @@ end
 
 -- What one container holds, in the memory's format.
 local function newSnap(name, x, y, z)
-    return { n = name, x = x, y = y, z = z, t = worldHours(), i = {}, map = {} }
+    return { n = name, x = x, y = y, z = z, t = worldHours(), i = {}, map = {}, h = 0 }
 end
 
 local function finishSnap(snap)
@@ -278,14 +359,24 @@ function Scan.snapshot(container, name, x, y, z)
     return finishSnap(snap)
 end
 
--- Same contents? (the time it was seen does not count)
-local function signature(snap)
-    local parts = {}
-    for _, it in ipairs(snap.i or {}) do parts[#parts + 1] = tostring(it[1]) .. "|" .. tostring(it[2]) .. "=" .. tostring(it[4]) end
-    table.sort(parts)
-    return tostring(snap.n) .. ";" .. table.concat(parts, ";")
+-- The contents' number of a snapshot (worked out again only for memories saved without it).
+local function contentsHash(snap)
+    if snap.h then return snap.h end
+    local h = 0
+    for _, it in ipairs(snap.i or {}) do
+        h = (h + kindHash(tostring(it[1]) .. "|" .. tostring(it[2])) * (tonumber(it[4]) or 1)) % HASH_MOD
+    end
+    snap.h = h
+    return h
 end
-Scan.signature = signature
+
+-- Same contents? (the time it was seen does not count)
+local function sameContents(a, b)
+    -- names are compared as the server keeps them (cut to the longest name it stores)
+    local na, nb = string.sub(tostring(a.n or ""), 1, BC.MAX_NAME), string.sub(tostring(b.n or ""), 1, BC.MAX_NAME)
+    return na == nb and #(a.i or {}) == #(b.i or {}) and contentsHash(a) == contentsHash(b)
+end
+Scan.sameContents = sameContents
 
 ---------------------------------------------------------------------------------------------------
 -- Running it
@@ -367,7 +458,7 @@ function Scan.useMemory(res, cache)
     -- live containers: remember them when they changed
     for ckey, snap in pairs(res.snapshots) do
         local old = cache[ckey]
-        if not old or signature(old) ~= signature(snap) then res.put[ckey] = snap end
+        if not old or not sameContents(old, snap) then res.put[ckey] = snap end
     end
     local known = {}
     for ckey, snap in pairs(cache) do
