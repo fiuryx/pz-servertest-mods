@@ -1,0 +1,7 @@
+name=Neat Rocco's UI - Accessibility Colours
+id=NeatRoccoAccessibilityColours
+require=\NeatUI_Framework,\Neat_Rocco
+loadModAfter=\NeatUI_Framework;\Neat_Rocco
+description=The green and red buttons of Neat Rocco's UI follow the highlight colours chosen in the game's Accessibility options. Requires Neat Rocco's UI.
+poster=poster.png
+versionMin=42.0

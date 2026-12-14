@@ -1,0 +1,14 @@
+version=1
+title=Neat Rocco's UI - Accessibility Colours
+description=[h1]Neat Rocco's UI - Accessibility Colours[/h1]
+description=Small patch for [b]Neat Rocco's UI[/b] (required).
+description=
+description=[list]
+description=[*]Neat Rocco's UI paints its accept and add buttons green and its cancel, remove and close buttons red, with the colours written in its code. They ignore the highlight colours chosen in the game's Options > Accessibility.
+description=[*]With this patch those buttons take the game's good and bad highlight colours, so they match the rest of the game for colour-blind players. A change in the options shows at once.
+description=[*]Only buttons with exactly that green or red change; every other colour of Neat Rocco's UI stays the same. Other NeatUI windows using exactly the same green or red follow the options too.
+description=[/list]
+description=
+description=Client-side, works in singleplayer and multiplayer, can be added or removed at any time. Load it after Neat Rocco's UI. All credit for Neat Rocco's UI goes to ArtNod and for NeatUI Framework to Rocco.
+tags=Build 42;Interface;Multiplayer
+visibility=public
