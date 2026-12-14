@@ -1,0 +1,157 @@
+-- Base Computer - client: talks to the server, adds "Use computer" to the right-click menu and runs the
+-- short timed action that switches the computer on and opens its window.
+require "BaseComputer/BC_Shared"
+require "TimedActions/ISBaseTimedAction"
+require "TimedActions/ISTimedActionQueue"
+
+local BC = BaseComputer
+BC.states = BC.states or {}       -- key -> last reply from the server
+
+---------------------------------------------------------------------------------------------------
+-- Network (single-player runs the same commands locally)
+---------------------------------------------------------------------------------------------------
+local function onState(res)
+    if type(res) ~= "table" or not res.key then return end
+    BC.states[res.key] = res
+    if BC.Window and BC.Window.onState then BC.Window.onState(res) end
+end
+
+function BC.send(player, command, args)
+    if isClient() then
+        sendClientCommand(player, BC.MODULE, command, args)
+    else
+        local ok, res = pcall(BC.handle, player, command, args)
+        if ok then onState(res) else BC.log("command failed:", command, tostring(res)) end
+    end
+end
+
+local function onServerCommand(module, command, args)
+    if module ~= BC.MODULE then return end
+    if command == "state" then
+        onState(args)
+    elseif command == "changed" and type(args) == "table" and args.key then
+        -- someone else changed a computer: reload it if our window shows it
+        local me = getPlayer()
+        if BC.Window and BC.Window.isShowing and BC.Window.isShowing(args.key)
+            and me and args.by ~= me:getUsername() then
+            BC.send(me, "get", { key = args.key })
+        end
+    end
+end
+Events.OnServerCommand.Add(onServerCommand)
+
+---------------------------------------------------------------------------------------------------
+-- Finding the computer under the mouse
+---------------------------------------------------------------------------------------------------
+function BC.findComputer(worldobjects)
+    for _, obj in ipairs(worldobjects or {}) do
+        if BC.isComputer(obj) then return obj end
+        local sq = obj and obj.getSquare and obj:getSquare()
+        if sq then
+            local objects = sq:getObjects()
+            for i = 0, objects:size() - 1 do
+                local o = objects:get(i)
+                if BC.isComputer(o) then return o end
+            end
+        end
+    end
+    return nil
+end
+
+-- The computer object at a key, if that square is loaded and still has one.
+function BC.computerAt(key)
+    local x, y, z = BC.parseKey(key)
+    if not x then return nil end
+    local sq = getCell():getGridSquare(x, y, z)
+    if not sq then return nil end
+    local objects = sq:getObjects()
+    for i = 0, objects:size() - 1 do
+        local o = objects:get(i)
+        if BC.isComputer(o) then return o end
+    end
+    return nil
+end
+
+function BC.needsPower()
+    return BC.sandbox("NeedPower", true) ~= false
+end
+
+function BC.isPowered(computer)
+    if not BC.needsPower() then return true end
+    return computer ~= nil and BC.hasPower(computer:getSquare())
+end
+
+---------------------------------------------------------------------------------------------------
+-- Timed action: sit at the keyboard for a moment, then the window opens
+---------------------------------------------------------------------------------------------------
+BC_UseComputerAction = ISBaseTimedAction:derive("BC_UseComputerAction")
+
+function BC_UseComputerAction:isValid()
+    return self.computer ~= nil and self.computer:getSquare() ~= nil
+end
+
+function BC_UseComputerAction:waitToStart()
+    self.character:faceThisObject(self.computer)
+    return self.character:shouldBeTurning()
+end
+
+function BC_UseComputerAction:update()
+    self.character:faceThisObject(self.computer)
+end
+
+function BC_UseComputerAction:start()
+    self:setActionAnim("Loot")
+    self.character:SetVariable("LootPosition", "Mid")
+end
+
+function BC_UseComputerAction:stop()
+    ISBaseTimedAction.stop(self)
+end
+
+function BC_UseComputerAction:perform()
+    ISBaseTimedAction.perform(self)
+    if not BC.isPowered(self.computer) then
+        HaloTextHelper.addBadText(self.character, getText("UI_BC_NoPower"))
+        return
+    end
+    if BC.Window then BC.Window.open(self.character, self.computer) end
+end
+
+function BC_UseComputerAction:new(character, computer)
+    local o = ISBaseTimedAction.new(self, character)
+    o.computer = computer
+    o.maxTime = 40
+    o.stopOnWalk = true
+    o.stopOnRun = true
+    return o
+end
+
+function BC.useComputer(player, computer)
+    if not BC.isPowered(computer) then
+        HaloTextHelper.addBadText(player, getText("UI_BC_NoPower"))
+        return
+    end
+    if luautils.walkAdj(player, computer:getSquare(), false) then
+        ISTimedActionQueue.add(BC_UseComputerAction:new(player, computer))
+    end
+end
+
+---------------------------------------------------------------------------------------------------
+-- Right-click menu
+---------------------------------------------------------------------------------------------------
+local function onFillWorldObjectContextMenu(playerNum, context, worldobjects, test)
+    local computer = BC.findComputer(worldobjects)
+    if not computer then return end
+    if test then return true end
+    local player = getSpecificPlayer(playerNum)
+    local option = context:addOption(getText("UI_BC_UseComputer"), player, BC.useComputer, computer)
+    local tex = getTexture("media/textures/BaseComputer/menu_icon.png")
+    if tex then option.iconTexture = tex end
+    if not BC.isPowered(computer) then
+        option.notAvailable = true
+        local tip = ISWorldObjectContextMenu.addToolTip()
+        tip.description = getText("UI_BC_NoPowerTip")
+        option.toolTip = tip
+    end
+end
+Events.OnFillWorldObjectContextMenu.Add(onFillWorldObjectContextMenu)

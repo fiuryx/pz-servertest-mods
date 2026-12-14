@@ -1,0 +1,19 @@
+VERSION = 1,
+
+option BaseComputer.NeedPower
+{
+    type = boolean,
+    default = true,
+    page = BaseComputer,
+    translation = BaseComputer_NeedPower,
+}
+
+option BaseComputer.MaxAreaSide
+{
+    type = integer,
+    min = 10,
+    max = 200,
+    default = 80,
+    page = BaseComputer,
+    translation = BaseComputer_MaxAreaSide,
+}

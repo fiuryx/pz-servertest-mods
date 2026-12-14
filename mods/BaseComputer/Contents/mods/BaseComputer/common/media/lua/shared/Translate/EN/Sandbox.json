@@ -1,0 +1,7 @@
+{
+    "Sandbox_BaseComputer": "Base Computer",
+    "Sandbox_BaseComputer_NeedPower": "Computers need power",
+    "Sandbox_BaseComputer_NeedPower_tooltip": "Base computers only work with electricity from the grid or a generator.",
+    "Sandbox_BaseComputer_MaxAreaSide": "Largest area side (tiles)",
+    "Sandbox_BaseComputer_MaxAreaSide_tooltip": "How many tiles one side of an area marked on a computer can have."
+}

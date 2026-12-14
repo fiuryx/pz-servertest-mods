@@ -7756,5 +7756,10 @@
     "Sandbox_ThimbleSewing_ChanceNoThimbleHigh": "Probabilidad de arañazo sin dedal, sastrería 6-10 (%%)",
     "Sandbox_ThimbleSewing_ChanceNoThimbleHigh_tooltip": "Probabilidad de un arañazo leve en la mano cada vez que coses sin dedal, con sastrería de 6 a 10.",
     "Sandbox_ThimbleSewing_MaxSpeedBonus": "Velocidad de costura con dedal en sastrería 10 (%% más rápido)",
-    "Sandbox_ThimbleSewing_MaxSpeedBonus_tooltip": "Con dedal, a partir de sastrería 2 coses más rápido con cada nivel, de forma exponencial hasta este extra en el nivel 10. Con 75: nivel 2 un 6%% más rápido, nivel 5 un 28%%, nivel 8 un 55%%, nivel 10 un 75%%. 0 = sin extra de velocidad."
+    "Sandbox_ThimbleSewing_MaxSpeedBonus_tooltip": "Con dedal, a partir de sastrería 2 coses más rápido con cada nivel, de forma exponencial hasta este extra en el nivel 10. Con 75: nivel 2 un 6%% más rápido, nivel 5 un 28%%, nivel 8 un 55%%, nivel 10 un 75%%. 0 = sin extra de velocidad.",
+    "Sandbox_BaseComputer": "Ordenador de la base",
+    "Sandbox_BaseComputer_NeedPower": "Los ordenadores necesitan corriente",
+    "Sandbox_BaseComputer_NeedPower_tooltip": "Los ordenadores de la base solo funcionan con electricidad de la red o de un generador.",
+    "Sandbox_BaseComputer_MaxAreaSide": "Lado máximo de un área (casillas)",
+    "Sandbox_BaseComputer_MaxAreaSide_tooltip": "Cuántas casillas puede tener cada lado de un área marcada en un ordenador."
 }
