@@ -1,7 +1,7 @@
 -- Base Computer - counting what the base holds.
 -- Loaded squares are read live. What was seen before in squares that are not loaded now comes from the
--- computer's memory (kept on the server): every scan updates it, and so does every container the player
--- looks into while walking around the base. The scan runs when the window opens or on Refresh.
+-- computer's memory (kept on the server), which every scan updates. Nothing is read while the computer
+-- is not in use: the scan runs only when its window opens, on Refresh and when its settings change.
 require "BaseComputer/BC_Shared"
 require "BaseComputer/BC_Compat"
 
@@ -288,39 +288,6 @@ end
 Scan.signature = signature
 
 ---------------------------------------------------------------------------------------------------
--- Containers the player looks into while walking around: remembered for the computers
----------------------------------------------------------------------------------------------------
-BC.observed = BC.observed or {}      -- [containerKey] = snapshot (this session only)
-local observedCount = 0
-local MAX_OBSERVED = 3000
-
-local function observe(page, step)
-    if step ~= "buttonsAdded" or not page or page.onCharacter then return end
-    for _, cb in ipairs(page.backpacks or {}) do
-        local inv = cb.inventory
-        local parent = inv and try(inv.getParent, inv)
-        if parent and instanceof(parent, "IsoObject") and not instanceof(parent, "BaseVehicle")
-            and not Scan.isTrash(inv) then
-            local sq = try(parent.getSquare, parent)
-            if sq then
-                Scan.eachContainer(sq, function(obj, cont, ckey)
-                    if cont == inv then
-                        local mc = BC.Compat.mcRule(obj, cont)
-                        local name = (mc and mc.name) or Scan.containerName(cont)
-                        if not BC.observed[ckey] then observedCount = observedCount + 1 end
-                        BC.observed[ckey] = Scan.snapshot(cont, name, sq:getX(), sq:getY(), sq:getZ())
-                    end
-                end)
-            end
-        end
-    end
-    if observedCount > MAX_OBSERVED then
-        BC.observed, observedCount = {}, 0
-    end
-end
-Events.OnRefreshInventoryWindowContainers.Add(function(page, step) pcall(observe, page, step) end)
-
----------------------------------------------------------------------------------------------------
 -- Running it
 ---------------------------------------------------------------------------------------------------
 -- opts: { player, cache = { [ckey] = snapshot } }
@@ -391,7 +358,7 @@ function Scan.run(profile, computer, player, cache)
     return res
 end
 
--- Adds what the memory (and the containers seen on the way) says about containers that are not loaded,
+-- Adds what the memory says about containers that are not loaded,
 -- and works out what the memory should learn: res.put = { [ckey] = snapshot }, res.drop = { ckey, ... }.
 function Scan.useMemory(res, cache)
     res.put, res.drop = {}, {}
@@ -402,17 +369,7 @@ function Scan.useMemory(res, cache)
         local old = cache[ckey]
         if not old or signature(old) ~= signature(snap) then res.put[ckey] = snap end
     end
-    -- seen on the way, newer than the memory
     local known = {}
-    for ckey, snap in pairs(BC.observed) do
-        if not res.containers[ckey] and Scan.inside(res.boxes, snap.x, snap.y, snap.z) and not loaded(snap) then
-            local old = cache[ckey]
-            if not old or (tonumber(old.t) or 0) < (tonumber(snap.t) or 0) then
-                known[ckey] = snap
-                if not old or signature(old) ~= signature(snap) then res.put[ckey] = snap end
-            end
-        end
-    end
     for ckey, snap in pairs(cache) do
         if not known[ckey] and not res.containers[ckey] and Scan.inside(res.boxes, snap.x, snap.y, snap.z) then
             if loaded(snap) then

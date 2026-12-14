@@ -70,6 +70,8 @@ function CW:new(player, computer)
     o.sortSource = "inbox"
     o.message = nil
     o.tick = 0
+    o.openedAt = getTimestampMs()
+    o.cacheReady = false
     return o
 end
 
@@ -194,6 +196,10 @@ function CW:update()
     if self.nameDirty and getTimestampMs() - self.nameDirty > 900 then self:onStorageName() end
     self.tick = self.tick + 1
     if self.tick % 30 ~= 0 then return end
+    -- the memory did not arrive in time: count without it
+    if not self.res and self.state and not self.state.denied and getTimestampMs() >= self.openedAt + 3000 then
+        self:applyState(self.state)
+    end
     -- the window works only at the computer, and only while it has power
     local sq = self.computer and self.computer:getSquare()
     local far = not sq or sq:getZ() ~= math.floor(self.player:getZ())
@@ -228,6 +234,8 @@ function CW:applyState(res)
         return
     end
     self.profile = deepcopy(res.profile) or BC.newProfile()
+    -- the first count waits for the computer's memory (or a few seconds), so the base is read only once
+    if not self.res and not self.cacheReady and getTimestampMs() < self.openedAt + 3000 then return end
     self:rescan()
     if self.page == "message" then
         self:showPage(self.startPage or (res.fresh and "base" or "inventory"))
@@ -911,9 +919,15 @@ function CW:fillStorage()
     for _, t in ipairs(types) do self.typeList:addItem(t.name, t) end
 end
 
+-- Saves a storage's settings and updates only that container (no new count of the whole base).
 function CW:writeRule(rule, live)
     if BC.Compat.mcWrite(live.object, live.container, rule) then
-        self:rescan()
+        local c = self.selectedCont
+        local info = c and self.res and self.res.containers[c.key]
+        if info then
+            info.mc = BC.Compat.mcRule(live.object, live.container)
+            info.name = (info.mc and info.mc.name) or Scan.containerName(live.container)
+        end
         self:fillSorting()
     end
 end
@@ -1179,7 +1193,9 @@ end
 -- The computer's memory arrived (or changed): count again with it.
 function Win.onCache(key)
     local w = Win.current
-    if w and w.key == key and w.profile then w:rescan() end
+    if not w or w.key ~= key or w.cacheReady then return end
+    w.cacheReady = true
+    if w.state and not w.res then w:applyState(w.state) end
 end
 
 function Win.onState(res)

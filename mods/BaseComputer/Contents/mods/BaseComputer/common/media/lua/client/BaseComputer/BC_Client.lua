@@ -20,21 +20,29 @@ end
 -- Zones of the computers this player may use (for crafting from the base)
 ---------------------------------------------------------------------------------------------------
 BC.zones = BC.zones or {}          -- { { key, boxes, profile }, ... }
-local zonesDue = nil
+-- Asked for only when crafting needs them (not at game start, not in the background), and again when a
+-- computer changed or after a while.
+local zonesFresh, zonesPending = false, false
+local zonesAt = 0
+BC.ZONES_MS = 300000
 
 function BC.onZones(res)
+    zonesPending = false
+    zonesFresh = true
+    zonesAt = getTimestampMs()
     BC.zones = (type(res) == "table" and res.zones) or {}
     if BC.Craft and BC.Craft.onZones then BC.Craft.onZones() end
 end
 
 function BC.requestZones(player)
     player = player or getPlayer()
-    if not player then return end
+    if not player or zonesPending then return end
+    zonesPending = true
     if isClient() then
         sendClientCommand(player, BC.MODULE, "zones", {})
     else
         local ok, res = pcall(BC.handle, player, "zones", {})
-        if ok then BC.onZones(res) end
+        if ok then BC.onZones(res) else zonesPending = false end
     end
 end
 
@@ -59,14 +67,13 @@ function BC.setZone(player, key, profile, boxes)
     if BC.Craft and BC.Craft.onZones then BC.Craft.onZones() end
 end
 
-Events.OnGameStart.Add(function() zonesDue = getTimestampMs() + 3000 end)
-Events.OnTick.Add(function()
-    if zonesDue and getTimestampMs() >= zonesDue then
-        zonesDue = getTimestampMs() + 300000     -- and again every few minutes
-        BC.requestZones()
-    end
-end)
-function BC.zonesChanged() zonesDue = math.min(zonesDue or math.huge, getTimestampMs() + 2000) end
+-- The zones known so far; asks the server for them when they are missing or old.
+function BC.getZones(player)
+    if not zonesFresh or getTimestampMs() - zonesAt > BC.ZONES_MS then BC.requestZones(player) end
+    return BC.zones
+end
+
+function BC.zonesChanged() zonesFresh = false end
 
 function BC.send(player, command, args)
     if isClient() then

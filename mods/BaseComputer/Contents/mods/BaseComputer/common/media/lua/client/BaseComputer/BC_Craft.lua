@@ -37,9 +37,10 @@ local function now() return getTimestampMs() end
 ---------------------------------------------------------------------------------------------------
 -- The zone (from BC.zones) around the player whose computer is loaded and powered, or nil.
 function Craft.zoneFor(player)
-    if not player or not BC.zones then return nil end
+    if not player then return nil end
+    local zones = BC.getZones(player)
     local x, y, z = math.floor(player:getX()), math.floor(player:getY()), math.floor(player:getZ())
-    for _, zone in ipairs(BC.zones) do
+    for _, zone in ipairs(zones) do
         if Scan.inside(zone.boxes, x, y, z) then
             local computer = BC.computerAt(zone.key)
             if computer and BC.isPowered(computer) then return zone, computer end
