@@ -99,7 +99,7 @@ end
 ---------------------------------------------------------------------------------------------------
 function BC.newProfile()
     return { zoneMode = "building", areas = {}, rules = {},
-        opts = { vehicles = false, floor = true, skipTrash = true, playerInv = false, hidden = {} } }
+        opts = { vehicles = false, floor = true, skipTrash = true, playerInv = false, hidden = {}, craftStore = true } }
 end
 
 function BC.root()
@@ -225,6 +225,7 @@ function BC.cleanProfile(p)
         out.opts.floor = p.opts.floor ~= false
         out.opts.skipTrash = p.opts.skipTrash ~= false
         out.opts.playerInv = p.opts.playerInv == true
+        out.opts.craftStore = p.opts.craftStore ~= false
         if type(p.opts.hidden) == "table" then
             local n = 0
             for cat, v in pairs(p.opts.hidden) do
@@ -328,7 +329,48 @@ local function reply(rec, key, player)
     }
 end
 
+---------------------------------------------------------------------------------------------------
+-- Zones: the boxes each computer covers, worked out by the client at the computer and kept here so
+-- crafting from the base knows where the bases are without opening a computer.
+---------------------------------------------------------------------------------------------------
+BC.MAX_ZONE_BOXES = 16
+BC.MAX_ZONE_SIDE = 400
+
+local function cleanBoxes(boxes)
+    if type(boxes) ~= "table" then return nil end
+    local out = {}
+    for _, b in ipairs(boxes) do
+        if #out >= BC.MAX_ZONE_BOXES then break end
+        if type(b) == "table" then
+            local x1, y1, x2, y2 = int(b.x1), int(b.y1), int(b.x2), int(b.y2)
+            local z1, z2 = int(b.z1, -32, 31), int(b.z2, -32, 31)
+            if x1 and y1 and x2 and y2 and z1 and z2 and x2 >= x1 and y2 >= y1 and z2 >= z1
+                and x2 - x1 <= BC.MAX_ZONE_SIDE and y2 - y1 <= BC.MAX_ZONE_SIDE then
+                out[#out + 1] = { x1 = x1, y1 = y1, x2 = x2, y2 = y2, z1 = z1, z2 = z2 }
+            end
+        end
+    end
+    return out
+end
+
+-- The zones of every computer this player may use: { { key, boxes, profile }, ... }
+function BC.zonesFor(player)
+    local out = {}
+    local user = player:getUsername() or "?"
+    for key, rec in pairs(BC.root().computers or {}) do
+        if BC.canUse(rec, key, player) then
+            local boxes
+            if rec.access == "personal" then boxes = rec.pzones and rec.pzones[user] else boxes = rec.zone end
+            if boxes and #boxes > 0 then
+                out[#out + 1] = { key = key, boxes = boxes, profile = BC.profileFor(rec, player, false) }
+            end
+        end
+    end
+    return out
+end
+
 function BC.handle(player, command, args)
+    if command == "zones" then return { zones = BC.zonesFor(player) } end
     if type(args) ~= "table" or type(args.key) ~= "string" or not BC.parseKey(args.key) then return nil end
     local key = args.key
     if command == "get" then
@@ -353,6 +395,15 @@ function BC.handle(player, command, args)
         else
             rec.shared = clean
         end
+    elseif command == "setZone" then
+        local boxes = cleanBoxes(args.boxes) or {}
+        if rec.access == "personal" then
+            rec.pzones = rec.pzones or {}
+            rec.pzones[player:getUsername() or "?"] = boxes
+        else
+            rec.zone = boxes
+        end
+        return nil
     elseif command == "setAccess" then
         if BC.canAdmin(rec, player) and isIn(BC.ACCESS_MODES, args.access) then
             rec.access = args.access

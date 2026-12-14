@@ -24,6 +24,10 @@ local function onClientCommand(module, command, player, args)
         return
     end
     if not res then return end
+    if command == "zones" then
+        sendServerCommand(player, BC.MODULE, "zones", res)
+        return
+    end
     sendServerCommand(player, BC.MODULE, "state", res)
     if command ~= "get" then
         sendServerCommand(BC.MODULE, "changed", { key = res.key, by = player:getUsername() })

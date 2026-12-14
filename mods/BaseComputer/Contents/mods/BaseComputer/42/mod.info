@@ -1,7 +1,7 @@
 name=Base Computer Inventory
 id=BaseComputer
 require=\NeatUI_Framework
-loadModAfter=\NeatUI_Framework;\CAExtendedCategories;\manageContainers
+loadModAfter=\NeatUI_Framework;\CAExtendedCategories;\manageContainers;\Neat_Crafting
 description=Use the desktop computers of the game to manage your base: inventory of everything stored, find items, sort the inbox into storage. Needs power. Multiplayer ready.
 poster=poster.png
 icon=icon.png

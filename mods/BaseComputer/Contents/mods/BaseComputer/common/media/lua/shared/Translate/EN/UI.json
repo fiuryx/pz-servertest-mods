@@ -106,5 +106,22 @@
     "UI_BC_SortCancelled": "Sorting stopped",
     "UI_BC_SortDone": "Sorting finished",
     "UI_BC_SortNothingTitle": "Nothing to sort",
-    "UI_BC_SortResult": "Moved %1, protected %2, without storage %3, without room %4"
+    "UI_BC_SortResult": "Moved %1, protected %2, without storage %3, without room %4",
+    "UI_BC_Tab_craft": "Crafting",
+    "UI_BC_CraftHelp1": "Inside this base, the crafting window and the right-click crafting options also use what the base stores.",
+    "UI_BC_CraftHelp2": "When something is not at hand, your character walks to the containers that hold it and brings it.",
+    "UI_BC_CraftHelp3": "Then it crafts as usual, also at a workstation when the recipe needs one, as many times as you ask.",
+    "UI_BC_CraftHelp4": "Only loaded parts of the base can be used, and the computer needs power.",
+    "UI_BC_CraftOpen": "Open the crafting window",
+    "UI_BC_CraftStore": "When done, put what was made and left over in its storage",
+    "UI_BC_CraftReady": "You are inside the base: crafting can use it.",
+    "UI_BC_CraftNotReady": "Crafting cannot use the base from here yet: open the Inventory page once so the computer learns its zone.",
+    "UI_BC_CraftTitle": "Crafting: %1",
+    "UI_BC_CraftProgress": "Crafted %1 of %2",
+    "UI_BC_CraftResult": "Crafted %1 of %2",
+    "UI_BC_CraftDone": "Crafting finished",
+    "UI_BC_CraftMissing": "The base does not have what this recipe needs",
+    "UI_BC_CraftFailed": "Could not craft with what was brought",
+    "UI_BC_CraftTooHeavy": "Too heavy to carry what this recipe needs",
+    "UI_BC_CraftCantReach": "Cannot reach a container with what is needed"
 }

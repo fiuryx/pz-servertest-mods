@@ -106,5 +106,22 @@
     "UI_BC_SortCancelled": "Ordenado detenido",
     "UI_BC_SortDone": "Ordenado terminado",
     "UI_BC_SortNothingTitle": "Nada que ordenar",
-    "UI_BC_SortResult": "Movidos %1, protegidos %2, sin almacén %3, sin espacio %4"
+    "UI_BC_SortResult": "Movidos %1, protegidos %2, sin almacén %3, sin espacio %4",
+    "UI_BC_Tab_craft": "Fabricar",
+    "UI_BC_CraftHelp1": "Dentro de esta base, la ventana de fabricar y las recetas del clic derecho usan también lo que guarda la base.",
+    "UI_BC_CraftHelp2": "Si algo no está a mano, tu personaje va a los contenedores que lo tienen y lo trae.",
+    "UI_BC_CraftHelp3": "Luego fabrica como siempre, también en una estación si la receta la necesita, tantas veces como pidas.",
+    "UI_BC_CraftHelp4": "Solo se puede usar la parte cargada de la base, y el ordenador necesita corriente.",
+    "UI_BC_CraftOpen": "Abrir la ventana de fabricar",
+    "UI_BC_CraftStore": "Al terminar, guardar lo fabricado y lo sobrante en su almacén",
+    "UI_BC_CraftReady": "Estás dentro de la base: al fabricar se puede usar.",
+    "UI_BC_CraftNotReady": "Desde aquí aún no se puede fabricar con la base: abre una vez la pestaña Inventario para que el ordenador aprenda su zona.",
+    "UI_BC_CraftTitle": "Fabricando: %1",
+    "UI_BC_CraftProgress": "Fabricados %1 de %2",
+    "UI_BC_CraftResult": "Fabricados %1 de %2",
+    "UI_BC_CraftDone": "Fabricación terminada",
+    "UI_BC_CraftMissing": "En la base no hay lo que necesita esta receta",
+    "UI_BC_CraftFailed": "No se pudo fabricar con lo que se ha traído",
+    "UI_BC_CraftTooHeavy": "Pesa demasiado para llevar lo que necesita esta receta",
+    "UI_BC_CraftCantReach": "No se puede llegar a un contenedor con lo que hace falta"
 }

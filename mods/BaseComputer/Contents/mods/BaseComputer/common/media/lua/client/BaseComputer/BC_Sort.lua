@@ -64,6 +64,7 @@ end
 --   source "inbox":     the inbox containers
 --   source "inventory": what the character carries (not worn, not favourite)
 --   source "all":       both, plus items sitting in a storage that does not accept them
+--   source "carried":   only the given items the character carries (what a craft left in the inventory)
 -- Items picked up on an earlier trip of the same job always count, whatever the source.
 local function sources(player, profile, res, storages, opts)
     local out = {}

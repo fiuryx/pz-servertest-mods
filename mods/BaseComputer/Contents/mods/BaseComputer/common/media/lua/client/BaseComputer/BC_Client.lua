@@ -16,12 +16,68 @@ local function onState(res)
     if BC.Window and BC.Window.onState then BC.Window.onState(res) end
 end
 
+---------------------------------------------------------------------------------------------------
+-- Zones of the computers this player may use (for crafting from the base)
+---------------------------------------------------------------------------------------------------
+BC.zones = BC.zones or {}          -- { { key, boxes, profile }, ... }
+local zonesDue = nil
+
+function BC.onZones(res)
+    BC.zones = (type(res) == "table" and res.zones) or {}
+    if BC.Craft and BC.Craft.onZones then BC.Craft.onZones() end
+end
+
+function BC.requestZones(player)
+    player = player or getPlayer()
+    if not player then return end
+    if isClient() then
+        sendClientCommand(player, BC.MODULE, "zones", {})
+    else
+        local ok, res = pcall(BC.handle, player, "zones", {})
+        if ok then BC.onZones(res) end
+    end
+end
+
+-- The boxes a computer covers, as the scan worked them out; sent only when they change.
+local lastZone = {}
+function BC.setZone(player, key, profile, boxes)
+    local parts = {}
+    for _, b in ipairs(boxes or {}) do
+        parts[#parts + 1] = table.concat({ b.x1, b.y1, b.x2, b.y2, b.z1, b.z2 }, ",")
+    end
+    local sig = table.concat(parts, ";")
+    local found = false
+    for _, z in ipairs(BC.zones) do
+        if z.key == key then
+            z.boxes, z.profile, found = boxes, profile, true
+        end
+    end
+    if not found and boxes and #boxes > 0 then BC.zones[#BC.zones + 1] = { key = key, boxes = boxes, profile = profile } end
+    if lastZone[key] == sig then return end
+    lastZone[key] = sig
+    BC.send(player, "setZone", { key = key, boxes = boxes or {} })
+    if BC.Craft and BC.Craft.onZones then BC.Craft.onZones() end
+end
+
+Events.OnGameStart.Add(function() zonesDue = getTimestampMs() + 3000 end)
+Events.OnTick.Add(function()
+    if zonesDue and getTimestampMs() >= zonesDue then
+        zonesDue = getTimestampMs() + 300000     -- and again every few minutes
+        BC.requestZones()
+    end
+end)
+function BC.zonesChanged() zonesDue = math.min(zonesDue or math.huge, getTimestampMs() + 2000) end
+
 function BC.send(player, command, args)
     if isClient() then
         sendClientCommand(player, BC.MODULE, command, args)
     else
         local ok, res = pcall(BC.handle, player, command, args)
-        if ok then onState(res) else BC.log("command failed:", command, tostring(res)) end
+        if ok then
+            if res and res.key then onState(res) end
+        else
+            BC.log("command failed:", command, tostring(res))
+        end
     end
 end
 
@@ -87,9 +143,14 @@ local function onServerCommand(module, command, args)
         end
         return
     end
+    if command == "zones" then
+        BC.onZones(args)
+        return
+    end
     if command == "state" then
         onState(args)
     elseif command == "changed" and type(args) == "table" and args.key then
+        BC.zonesChanged()
         -- someone else changed a computer: reload it if our window shows it
         local me = getPlayer()
         if BC.Window and BC.Window.isShowing and BC.Window.isShowing(args.key)

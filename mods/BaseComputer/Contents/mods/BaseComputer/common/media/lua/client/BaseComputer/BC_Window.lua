@@ -10,6 +10,7 @@ require "BaseComputer/BC_Sort"
 require "BaseComputer/BC_Cursor"
 require "BaseComputer/BC_Compat"
 require "BaseComputer/BC_Job"
+require "BaseComputer/BC_Craft"
 
 local BC = BaseComputer
 local W = BC.Widgets
@@ -88,7 +89,7 @@ function CW:createChildren()
     -- page tabs
     self.tabs = {}
     local x, ty = P, hh + P
-    for _, id in ipairs({ "inventory", "base", "sorting", "access" }) do
+    for _, id in ipairs({ "inventory", "base", "sorting", "craft", "access" }) do
         local b = BC_NeatButton:new(x, ty, 10, W.BTN_H, T("UI_BC_Tab_" .. id), self, CW.onTab)
         b.internal = id
         b:initialise()
@@ -102,7 +103,7 @@ function CW:createChildren()
     self.ch = self.height - self.cy - self.statusH - P
     self.cw = self.width - P * 2
     self.pages = {}
-    for _, id in ipairs({ "inventory", "base", "sorting", "access", "message" }) do
+    for _, id in ipairs({ "inventory", "base", "sorting", "craft", "access", "message" }) do
         local p = ISPanel:new(P, self.cy, self.cw, self.ch)
         p:initialise()
         p.background = false
@@ -114,6 +115,7 @@ function CW:createChildren()
     self:buildBase(self.pages.base)
     self:buildSorting(self.pages.sorting)
     self:buildAccess(self.pages.access)
+    self:buildCraft(self.pages.craft)
     self:showPage("message")
 end
 
@@ -129,6 +131,7 @@ function CW:showPage(id)
     if id == "sorting" then self:fillSorting() end
     if id == "base" then self:fillBase() end
     if id == "access" then self:fillAccess() end
+    if id == "craft" then self:fillCraft() end
 end
 
 ---------------------------------------------------------------------------------------------------
@@ -241,6 +244,8 @@ function CW:rescan()
     self.res = Scan.run(self.profile, self.computer, self.player, BC.caches[self.key])
     -- teach the computer's memory what changed
     if next(self.res.put) or #self.res.drop > 0 then BC.sendCache(self.player, self.key, self.res.put, self.res.drop) end
+    -- where this base is, for crafting from it
+    BC.setZone(self.player, self.key, deepcopy(self.profile), self.res.boxes or {})
     self:fillInventory()
     if self.page == "sorting" then self:fillSorting() end
     if self.page == "base" then self:fillBase() end
@@ -1049,6 +1054,53 @@ function CW:onSortNow()
     local profile, computer, player, source = deepcopy(self.profile), self.computer, self.player, self.sortSource
     self:close()
     BC.Job.start(player, profile, computer, source)
+end
+
+---------------------------------------------------------------------------------------------------
+-- Crafting page
+---------------------------------------------------------------------------------------------------
+function CW:buildCraft(p)
+    local P = W.PAD
+    self.craftHelpLines = { "UI_BC_CraftHelp1", "UI_BC_CraftHelp2", "UI_BC_CraftHelp3", "UI_BC_CraftHelp4" }
+    local y = #self.craftHelpLines * (W.FH + 6) + P * 2
+    self.craftOpenBtn = BC_NeatButton:new(0, y, 10, W.BTN_H, T("UI_BC_CraftOpen"), self, CW.onCraftOpen)
+    self.craftOpenBtn:initialise(); self.craftOpenBtn:fitWidth(W.FH * 12)
+    self.craftOpenBtn.bcActive = true
+    p:addChild(self.craftOpenBtn)
+    y = y + W.BTN_H + P * 2
+    self.craftStoreBtn = BC_NeatButton:new(0, y, math.floor(p.width * 0.6), W.BTN_H, T("UI_BC_CraftStore"), self, CW.onCraftStore)
+    self.craftStoreBtn:initialise()
+    p:addChild(self.craftStoreBtn)
+    self.craftStatusY = y + W.BTN_H + P * 2
+    local this = self
+    p.prerender = function(panel)
+        for i, key in ipairs(this.craftHelpLines) do
+            panel:drawText(T(key), 0, (i - 1) * (W.FH + 6), 0.85, 0.85, 0.85, 1, W.FONT)
+        end
+        local zone = BC.Craft.zoneFor(this.player)
+        local ok = zone ~= nil
+        panel:drawText(T(ok and "UI_BC_CraftReady" or "UI_BC_CraftNotReady"), 0, this.craftStatusY,
+            ok and 0.5 or 1, ok and 1 or 0.6, ok and 0.5 or 0.4, 1, W.FONT)
+    end
+end
+
+function CW:fillCraft()
+    local o = self.profile and self.profile.opts or {}
+    self.craftStoreBtn.bcActive = o.craftStore ~= false
+end
+
+function CW:onCraftStore()
+    local o = self.profile.opts
+    o.craftStore = (o.craftStore == false)
+    self:saveProfile()
+    BC.setZone(self.player, self.key, deepcopy(self.profile), self.res and self.res.boxes or {})
+    self:fillCraft()
+end
+
+function CW:onCraftOpen()
+    local player = self.player
+    self:close()
+    BC.Craft.openWindow(player)
 end
 
 ---------------------------------------------------------------------------------------------------

@@ -35,8 +35,24 @@ function BC_SortTripAction:new(character, trip)
     return o
 end
 
+-- Runs a function when the queue reaches it (used to chain the steps of a job).
+BC_MarkAction = ISBaseTimedAction:derive("BC_MarkAction")
+function BC_MarkAction:isValid() return true end
+function BC_MarkAction:perform()
+    ISBaseTimedAction.perform(self)
+    if self.fn then self.fn() end
+end
+function BC_MarkAction:new(character, fn)
+    local o = ISBaseTimedAction.new(self, character)
+    o.fn = fn
+    o.maxTime = 1
+    o.stopOnWalk = false
+    o.stopOnRun = false
+    return o
+end
+
 ---------------------------------------------------------------------------------------------------
--- Progress panel
+-- Progress panel (also used by the crafting job: job.title, job.line(), job.result(), job.stop())
 ---------------------------------------------------------------------------------------------------
 BC_SortPanel = ISPanel:derive("BC_SortPanel")
 
@@ -54,7 +70,9 @@ end
 function BC_SortPanel:createChildren()
     ISPanel.createChildren(self)
     self.stopBtn = BC_NeatButton:new(0, self.height - W.BTN_H - W.PAD, 10, W.BTN_H, T("UI_BC_Stop"), self,
-        function() Job.stop("UI_BC_SortCancelled") end)
+        function()
+            if self.job and self.job.stop then self.job.stop("UI_BC_SortCancelled") else Job.stop("UI_BC_SortCancelled") end
+        end)
     self.stopBtn:initialise()
     self.stopBtn:fitWidth(W.FH * 7)
     self.stopBtn:setX((self.width - self.stopBtn.width) / 2)
@@ -69,12 +87,13 @@ function BC_SortPanel:render()
     ISPanel.render(self)
     local j = self.job
     if not j then return end
-    self:drawText(T("UI_BC_SortTitle"), W.PAD, 5, 1, 1, 1, 1, W.FONT)
+    self:drawText(j.title or T("UI_BC_SortTitle"), W.PAD, 5, 1, 1, 1, 1, W.FONT)
     local total = math.max(j.total, j.done)
-    local line = j.finished and T(j.finished) or T("UI_BC_SortProgress", j.done, total)
+    local line = j.finished and T(j.finished) or (j.line and j.line()) or T("UI_BC_SortProgress", j.done, total)
     self:drawTextCentre(line, self.width / 2, W.FH + 16, 1, 0.85, 0.5, 1, W.FONT)
     if j.finished then
-        self:drawTextCentre(T("UI_BC_SortResult", j.done, j.protected, j.unmatched, j.full), self.width / 2,
+        local result = j.result and j.result() or T("UI_BC_SortResult", j.done, j.protected, j.unmatched, j.full)
+        self:drawTextCentre(result, self.width / 2,
             W.FH * 2 + 18, 0.85, 0.85, 0.85, 1, W.FONT)
         return
     end
@@ -112,14 +131,14 @@ local function nextTrip(j)
     ISTimedActionQueue.add(BC_SortTripAction:new(j.player, j.trip))
 end
 
-function Job.start(player, profile, computer, source)
+function Job.start(player, profile, computer, source, carried)
     if current then Job.stop("UI_BC_SortCancelled") end
     if Job.closing then
         if Job.closing.panel then Job.closing.panel:close() end
         Job.closing = nil
     end
     local j = { player = player, profile = profile, computer = computer, source = source,
-        done = 0, total = 0, trip = 0, carried = {}, unmatched = 0, full = 0, protected = 0 }
+        done = 0, total = 0, trip = 0, carried = carried or {}, unmatched = 0, full = 0, protected = 0 }
     current = j
     j.panel = BC_SortPanel:new(player)
     j.panel.job = j
