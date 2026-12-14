@@ -1,5 +1,5 @@
 {
-    "Sandbox_BaseComputer": "Ordenador de la base",
+    "Sandbox_BaseComputer": "Base Computer Inventory",
     "Sandbox_BaseComputer_NeedPower": "Los ordenadores necesitan corriente",
     "Sandbox_BaseComputer_NeedPower_tooltip": "Los ordenadores de la base solo funcionan con electricidad de la red o de un generador.",
     "Sandbox_BaseComputer_MaxAreaSide": "Lado máximo de un área (casillas)",

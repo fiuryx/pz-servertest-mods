@@ -2,7 +2,7 @@
     "UI_BC_UseComputer": "Use computer",
     "UI_BC_NoPower": "The computer has no power",
     "UI_BC_NoPowerTip": "It needs electricity: the grid or a generator.",
-    "UI_BC_Title": "Base Computer",
+    "UI_BC_Title": "Base Computer Inventory",
     "UI_BC_Loading": "Starting up...",
     "UI_BC_Denied": "Access denied: only safehouse members can use this computer.",
     "UI_BC_Owner": "Owner: %1",

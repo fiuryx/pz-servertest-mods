@@ -1,4 +1,4 @@
-name=Base Computer
+name=Base Computer Inventory
 id=BaseComputer
 require=\NeatUI_Framework
 loadModAfter=\NeatUI_Framework;\CAExtendedCategories;\manageContainers

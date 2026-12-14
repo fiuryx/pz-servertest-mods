@@ -1,6 +1,6 @@
 version=1
-title=Base Computer
-description=[h1]Base Computer[/h1]
+title=Base Computer Inventory
+description=[h1]Base Computer Inventory[/h1]
 description=Gives the game's desktop computers a use: manage the inventory of your base from a computer. Right-click a desktop computer and choose [b]Use computer[/b].
 description=
 description=[h2]Inventory[/h2]

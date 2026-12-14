@@ -1,6 +1,6 @@
 import sys; sys.path.insert(0,'/home/claude/pzrepo/tools/gen')
 from posterkit import *
-p=Poster(); d=p.d; p.title("BASE COMPUTER","YOUR BASE ON THE PC",c2=YEL)
+p=Poster(); d=p.d; p.title("BASE COMPUTER","INVENTORY",c2=YEL)
 # monitor
 d.rounded_rectangle([90,250,934,790],radius=30,fill=(198,194,178),outline=O,width=8)
 d.rounded_rectangle([130,290,894,750],radius=16,fill=(22,24,28))

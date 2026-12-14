@@ -2,7 +2,7 @@
     "UI_BC_UseComputer": "Usar ordenador",
     "UI_BC_NoPower": "El ordenador no tiene corriente",
     "UI_BC_NoPowerTip": "Necesita electricidad: la red o un generador.",
-    "UI_BC_Title": "Ordenador de la base",
+    "UI_BC_Title": "Base Computer Inventory",
     "UI_BC_Loading": "Arrancando...",
     "UI_BC_Denied": "Acceso denegado: solo los miembros del refugio pueden usar este ordenador.",
     "UI_BC_Owner": "Dueño: %1",
