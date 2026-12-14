@@ -1,4 +1,5 @@
 version=1
+id=3856089840
 title=Neat Rocco's UI - Accessibility Colours
 description=[h1]Neat Rocco's UI - Accessibility Colours[/h1]
 description=Small patch for [b]Neat Rocco's UI[/b] (required).
