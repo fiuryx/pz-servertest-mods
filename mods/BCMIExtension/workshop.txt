@@ -18,6 +18,7 @@ description=[*]Better Building Plus, RC Structure Framework, Plysken Solar Revol
 description=[*]Functional Appliances 2 (heated counters, vending machines, hot dog and popcorn machines, bar taps, soda fountains), Manage Containers - Plus
 description=[*]Unified Carts (push and pull carts, gurney, welding cart, fuel drum, hose reel, food cart, rolling fridge, travois...)
 description=[*]Animal Cages and Carriers, Item Status CleanUI marks, Repair Wall / Show Wall Health, Cooler Backpack, Bring Out Your Dead, Gunworks, Skill Recovery Journal, Repairable Windows, Smarter Storage
+description=[*]AM General Tanker Functionality (fuel and water tankers, hydrants), Generator Range
 description=[*]Some vanilla options without icon (map, photos, traps, corpses, campfire, recipes, ladders, forcing with a crowbar, clearing ashes...)
 description=[/list]
 description=
