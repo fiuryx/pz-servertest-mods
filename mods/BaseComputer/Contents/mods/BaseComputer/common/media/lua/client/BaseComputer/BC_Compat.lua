@@ -58,6 +58,16 @@ end
 
 -- Its saved settings for one container of an object, or nil.
 -- Reads the object's mod data without writing anything to it.
+-- The name given to a piece of furniture (Manage Containers keeps one per object), with or without
+-- storage settings; nil when it has none.
+function Compat.mcName(object)
+    if not object or not object.getModData then return nil end
+    local data = object:getModData()[(MCContainerDataKey or MC_KEY)]
+    local name = type(data) == "table" and data.containerName or nil
+    if type(name) ~= "string" or name == "" then return nil end
+    return name
+end
+
 function Compat.mcRule(object, container)
     if not object then return nil end
     local data = object:getModData()[(MCContainerDataKey or MC_KEY)]

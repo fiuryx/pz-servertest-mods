@@ -530,7 +530,18 @@ function CW:buildBase(p)
     self.areaBox = { x = 0, y = y, w = lw, h = p.height - y - W.BTN_H - P }
     self.areaList = W.list(4, y + 4, lw - 8, self.areaBox.h - 8, function(list, yy, item, sel)
         local a = item.item
-        local floors = (a.z1 == a.z2) and T("UI_BC_Floor1", a.z1) or T("UI_BC_FloorN", a.z1, a.z2)
+        -- the floors that really exist in the area (it may be marked "all floors", 0 to 7)
+        local lo, hi = a.z1, a.z2
+        local box = self.res and self.res.boxes and self.profile.zoneMode == "areas" and self.res.boxes[item.index]
+        if box and box.floors then
+            local flo, fhi
+            for z in pairs(box.floors) do
+                if not flo or z < flo then flo = z end
+                if not fhi or z > fhi then fhi = z end
+            end
+            if flo then lo, hi = flo, fhi end
+        end
+        local floors = (lo == hi) and T("UI_BC_Floor1", lo) or T("UI_BC_FloorN", lo, hi)
         list:drawText(T("UI_BC_AreaRow", Scan.areaName(self.profile, item.index), a.x2 - a.x1 + 1, a.y2 - a.y1 + 1, floors),
             6, yy + 4, 1, 1, 1, 1, W.FONT)
     end)
@@ -871,7 +882,8 @@ function CW:liveRule()
     local live = c and Scan.resolve(c.key)
     if not live then return nil end
     local rule = BC.Compat.mcRule(live.object, live.container)
-        or { cats = {}, include = {}, exclude = {}, name = nil }
+        or { cats = {}, include = {}, exclude = {} }
+    rule.name = BC.Compat.mcName(live.object)
     return rule, live
 end
 
@@ -938,7 +950,7 @@ function CW:writeRule(rule, live)
         local info = c and self.res and self.res.containers[c.key]
         if info then
             info.mc = BC.Compat.mcRule(live.object, live.container)
-            info.name = (info.mc and info.mc.name) or Scan.containerName(live.container)
+            info.name = BC.Compat.mcName(live.object) or Scan.containerName(live.container)
         end
         self:fillSorting()
     end

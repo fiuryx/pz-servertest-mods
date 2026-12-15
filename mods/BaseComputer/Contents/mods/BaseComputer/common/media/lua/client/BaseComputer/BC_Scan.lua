@@ -128,6 +128,7 @@ function Scan.eachSquare(boxes, visit)
                 if full then return squares, missing, true end
             end
         else
+            b.floors = {}      -- the floors of the area that really have something (for the window)
             for z = b.z1, b.z2 do
                 local levelMissing = 0
                 for x = b.x1, b.x2 do
@@ -135,6 +136,7 @@ function Scan.eachSquare(boxes, visit)
                         if not b.test or b.test(x, y, z) then
                             local sq = cell:getGridSquare(x, y, z)
                             if sq then
+                                if not b.floors[z] and sq:getFloor() then b.floors[z] = true end
                                 if not once(sq) then return squares, missing, true end
                             else
                                 levelMissing = levelMissing + 1
@@ -405,7 +407,7 @@ function Scan.run(profile, computer, player, cache)
         Scan.eachContainer(sq, function(obj, cont, ckey)
             if opts.skipTrash ~= false and Scan.isTrash(cont) then return end
             local mc = BC.Compat.mcRule(obj, cont)
-            local label = (mc and mc.name) or Scan.containerName(cont)
+            local label = BC.Compat.mcName(obj) or Scan.containerName(cont)
             BC.Compat.categorize(cont)
             res.containers[ckey] = { key = ckey, name = label, x = x, y = y, z = z, mc = mc,
                 items = try(cont.getItems, cont) and cont:getItems():size() or 0 }
