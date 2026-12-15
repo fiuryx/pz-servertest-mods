@@ -91,7 +91,7 @@ function Sort.plan(player, profile, res, opts)
     local storages = Sort.storages(profile, res, player)
     if #storages == 0 then return nil, "UI_BC_SortNoStorage" end
     local src = opts.source or "inbox"
-    if src == "inbox" and #Sort.inboxes(profile, res) == 0 and not next(opts.carried or {}) then
+    if src == "inbox" and #Sort.inboxes(profile, res) == 0 and not BC.hasAny(opts.carried) then
         return nil, "UI_BC_SortNoInbox"
     end
 

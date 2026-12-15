@@ -93,6 +93,13 @@ function BC.squareOf(obj)
     return nil
 end
 
+-- True if a table has at least one entry (the game's Lua has no next()).
+function BC.hasAny(t)
+    if type(t) ~= "table" then return false end
+    for _ in pairs(t) do return true end
+    return false
+end
+
 function BC.key(x, y, z)
     return tostring(math.floor(x)) .. "," .. tostring(math.floor(y)) .. "," .. tostring(math.floor(z))
 end

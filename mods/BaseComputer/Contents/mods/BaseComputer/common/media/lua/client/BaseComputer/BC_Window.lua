@@ -260,7 +260,9 @@ function CW:rescan()
     if not self.profile then return end
     self.res = Scan.run(self.profile, self.computer, self.player, BC.caches[self.key])
     -- teach the computer's memory what changed
-    if next(self.res.put) or #self.res.drop > 0 then BC.sendCache(self.player, self.key, self.res.put, self.res.drop) end
+    if BC.hasAny(self.res.put) or BC.hasAny(self.res.drop) then
+        BC.sendCache(self.player, self.key, self.res.put or {}, self.res.drop or {})
+    end
     -- where this base is, for crafting from it
     BC.setZone(self.player, self.key, deepcopy(self.profile), self.res.boxes or {})
     self:fillInventory()

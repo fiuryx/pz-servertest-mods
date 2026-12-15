@@ -247,6 +247,15 @@ local function worldHours()
 end
 Scan.worldHours = worldHours
 
+local function catOf(res, cat)
+    local c = res.cats[cat]
+    if not c then
+        c = { cat = cat, name = Scan.categoryName(cat), count = 0, kinds = 0 }
+        res.cats[cat] = c
+    end
+    return c
+end
+
 local function addEntry(res, fullType, name, cat, count, weight, item, place)
     local key = fullType .. "|" .. name
     local e = res.entries[key]
@@ -254,13 +263,11 @@ local function addEntry(res, fullType, name, cat, count, weight, item, place)
         e = { key = key, fullType = fullType, name = name, cat = cat, count = 0, weight = 0, item = item, places = {} }
         res.entries[key] = e
         res.kinds = res.kinds + 1
-        local c = res.cats[cat]
-        if not c then
-            c = { cat = cat, name = Scan.categoryName(cat), count = 0, kinds = 0 }
-            res.cats[cat] = c
-        end
-        c.kinds = c.kinds + 1
+        catOf(res, cat).kinds = catOf(res, cat).kinds + 1
     end
+    -- the same kind of item can come with another category (Extended Categories sorting one container
+    -- and not yet another, or the memory of an older count): it is counted under the first one seen
+    cat = e.cat
     if not e.item and item then e.item = item end
     e.count = e.count + count
     e.weight = e.weight + weight
@@ -272,7 +279,8 @@ local function addEntry(res, fullType, name, cat, count, weight, item, place)
         e.places[place.id] = p
     end
     p.count = p.count + count
-    res.cats[cat].count = res.cats[cat].count + count
+    local c = catOf(res, cat)
+    c.count = c.count + count
     res.total = res.total + count
 end
 
