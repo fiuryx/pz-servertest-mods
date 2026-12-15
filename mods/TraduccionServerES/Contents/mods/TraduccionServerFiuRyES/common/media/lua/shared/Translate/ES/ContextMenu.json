@@ -3635,5 +3635,19 @@
     "ContextMenu_APC_Feathers": "Rastrillar todas las plumas (%1)",
     "ContextMenu_APC_Dung": "Recoger todo el estiércol (%1)",
     "ContextMenu_APC_Feathers_Zone": "Rastrillar todas las plumas de la zona de animales (%1)",
-    "ContextMenu_APC_Dung_Zone": "Recoger todo el estiércol de la zona de animales (%1)"
+    "ContextMenu_APC_Dung_Zone": "Recoger todo el estiércol de la zona de animales (%1)",
+    "ContextMenu_Skateboard_HopOn": "Subirse al monopatín",
+    "ContextMenu_Skateboard_HopOff": "Bajarse del monopatín",
+    "ContextMenu_Skateboard_Carry": "Llevar el monopatín en la mano",
+    "ContextMenu_Skateboard_Ride": "Montar en el monopatín",
+    "ContextMenu_Skateboard_Drop": "Soltar el monopatín",
+    "ContextMenu_Skateboard_ReplaceDeck": "Cambiar la tabla",
+    "ContextMenu_Skateboard_FitDeck": "Poner la tabla al monopatín",
+    "ContextMenu_Skateboard_BuildBoard": "Montar monopatín",
+    "ContextMenu_KickScooterHopOff": "Bajarse del patinete",
+    "ContextMenu_KickScooterHopOn": "Subirse al patinete",
+    "ContextMenu_KickScooterFold": "Plegar patinete",
+    "ContextMenu_KickScooterFoldEquip": "Plegar y equipar patinete",
+    "ContextMenu_KickScooterUnfold": "Desplegar patinete",
+    "ContextMenu_KickScooterUnfoldDrop": "Desplegar y soltar patinete"
 }

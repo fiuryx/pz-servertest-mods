@@ -559,6 +559,17 @@ local MAP = {
     -- Real Coolers
     ContextMenu_RC_InstallAdapter = { "i:Base.CoolerCarAdapter", "b:Attach" },
     ContextMenu_RC_RemoveAdapter = { "i:Base.CoolerCarAdapter", "b:Detach" },
+    -- Skateboards! / Kick Scooters!
+    ContextMenu_Skateboard_HopOn = { "i:Skateboard.Skateboard", "b:Equip" },
+    ContextMenu_Skateboard_Ride = { "i:Skateboard.Skateboard", "b:Equip" },
+    ContextMenu_Skateboard_Carry = { "i:Skateboard.Skateboard", "b:Equip" },
+    ContextMenu_Skateboard_HopOff = { "i:Skateboard.Skateboard", "b:Drop" },
+    ContextMenu_Skateboard_Drop = { "i:Skateboard.Skateboard", "b:Drop" },
+    ContextMenu_Skateboard_ReplaceDeck = { "i:Skateboard.SkateboardDeck", "b:Attach" },
+    ContextMenu_Skateboard_FitDeck = { "i:Skateboard.SkateboardDeck", "b:Attach" },
+    ContextMenu_Skateboard_BuildBoard = { "i:Skateboard.Skateboard", "b:Attach" },
+    ContextMenu_KickScooterHopOn = { "i:KickScooter.KickScooter", "b:Equip" },
+    ContextMenu_KickScooterHopOff = { "i:KickScooter.KickScooter", "b:Drop" },
     -- Misc
     IGUI_EER_RebuildEngine = { "i:Base.Wrench", "t:Item_Wrench" },
     UI_equipment_unequip_all = { "b:Equip" },
