@@ -48,6 +48,17 @@ function Scan.boxes(profile, computer)
     return boxes
 end
 
+-- Near or inside the base: its rectangles grown by `margin` tiles, on any of its floors (walls, yard
+-- and roofs count too). Used to let the player walk around the base with the computer's window open.
+function Scan.near(boxes, x, y, z, margin)
+    margin = margin or 0
+    for _, b in ipairs(boxes or {}) do
+        if x >= b.x1 - margin and x <= b.x2 + margin and y >= b.y1 - margin and y <= b.y2 + margin
+            and z >= b.z1 and z <= b.z2 then return true end
+    end
+    return false
+end
+
 function Scan.inside(boxes, x, y, z)
     for _, b in ipairs(boxes or {}) do
         if x >= b.x1 and x <= b.x2 and y >= b.y1 and y <= b.y2 and z >= b.z1 and z <= b.z2

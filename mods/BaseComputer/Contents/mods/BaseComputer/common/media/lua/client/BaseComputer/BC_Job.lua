@@ -118,7 +118,19 @@ function Job.isRunning() return current ~= nil end
 local function nextTrip(j)
     -- The base is read once (or comes from the computer's window); after that each trip only looks at
     -- the inboxes and storages it already knows, which are read live when the trip is planned.
-    if not j.res then j.res = Scan.run(j.profile, j.computer, j.player, {}) end
+    -- Parts of the base that were not loaded when it was read may be loaded now that the character
+    -- walks around it: read it again then.
+    local px, py = j.player:getX(), j.player:getY()
+    local r, at = j.res, j.readPos
+    if r and (r.missing or 0) > 0 and j.computer and BC.squareOf(j.computer) and (not at or math.abs(px - at.x) >= 8 or math.abs(py - at.y) >= 8) then
+        j.res = nil
+    end
+    if not j.res then
+        j.res = Scan.run(j.profile, j.computer, j.player, {})
+        j.readPos = { x = px, y = py }
+    elseif not j.readPos then
+        j.readPos = { x = px, y = py }
+    end
     local res = j.res
     local plan, reason = Sort.plan(j.player, j.profile, res, { source = j.source, carried = j.carried })
     if not plan then return Job.stop(reason) end

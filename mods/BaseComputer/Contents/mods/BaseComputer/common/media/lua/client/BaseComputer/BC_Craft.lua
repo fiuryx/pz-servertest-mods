@@ -60,13 +60,25 @@ findZone = function(player)
     for _, zone in ipairs(zones) do
         if Scan.inside(zone.boxes, x, y, z) then
             local computer = BC.computerAt(zone.key)
-            if computer and BC.isPowered(computer) then return zone, computer end
+            if computer then
+                if BC.isPowered(computer) then
+                    Craft.poweredAt[zone.key] = now()
+                    return zone, computer
+                end
+                Craft.poweredAt[zone.key] = nil
+            elseif Craft.poweredAt[zone.key] and now() - Craft.poweredAt[zone.key] < Craft.FAR_POWER_MS then
+                -- far side of a big base: the computer is not loaded, but it had power a moment ago
+                return zone, nil
+            end
         end
     end
     return nil
 end
 
 local containerCache = {}
+Craft.poweredAt = {}
+Craft.FAR_POWER_MS = 10 * 60 * 1000 -- how long a computer seen with power counts as powered while not loaded
+Craft.REREAD_TILES = 8               -- walking this far reads the base's containers again
 
 function Craft.onZones()
     containerCache = {}
@@ -75,9 +87,11 @@ end
 
 -- The world containers of a zone (loaded squares only), kept for a while. Read room by room when the
 -- base is a building or a safehouse (the computer is loaded, so its boxes can be worked out here).
-function Craft.baseContainers(zone, computer)
+function Craft.baseContainers(zone, computer, player)
     local c = containerCache[zone.key]
-    if c and now() < c.untilMs then return c.list end
+    local px, py = player and player:getX(), player and player:getY()
+    local moved = c and px and c.x and (math.abs(px - c.x) >= Craft.REREAD_TILES or math.abs(py - c.y) >= Craft.REREAD_TILES)
+    if c and now() < c.untilMs and not moved then return c.list end
     local list = {}
     local opts = zone.profile and zone.profile.opts or {}
     local skipTrash = opts.skipTrash ~= false
@@ -87,7 +101,7 @@ function Craft.baseContainers(zone, computer)
             if not (skipTrash and Scan.isTrash(cont)) then list[#list + 1] = cont end
         end)
     end)
-    containerCache[zone.key] = { untilMs = now() + Craft.CONTAINERS_MS, list = list }
+    containerCache[zone.key] = { untilMs = now() + Craft.CONTAINERS_MS, list = list, x = px, y = py }
     return list
 end
 
@@ -107,7 +121,7 @@ local function withBase(character, containers)
         out:add(c)
         seen[c] = true
     end
-    for _, c in ipairs(Craft.baseContainers(zone, computer)) do
+    for _, c in ipairs(Craft.baseContainers(zone, computer, character)) do
         if not seen[c] then
             out:add(c)
             seen[c] = true

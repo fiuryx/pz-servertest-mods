@@ -232,16 +232,40 @@ function CW:update()
     if not self.res and self.state and not self.state.denied and getTimestampMs() >= self.openedAt + 3000 then
         self:applyState(self.state)
     end
-    -- the window works only at the computer, and only while it has power
+    -- the window is opened at the computer; then the player may walk around the base with it open (to
+    -- see furniture that is far away or under a roof). Leaving the base closes it. It needs power.
     local sq = self.computer and BC.squareOf(self.computer)
-    local far = not sq or sq:getZ() ~= math.floor(self.player:getZ())
-        or math.abs(self.player:getX() - sq:getX() - 0.5) > 3.5 or math.abs(self.player:getY() - sq:getY() - 0.5) > 3.5
-    if far and not self.allowAway then
+    local px, py, pz = self.player:getX(), self.player:getY(), math.floor(self.player:getZ())
+    local atComputer = sq and sq:getZ() == pz
+        and math.abs(px - sq:getX() - 0.5) <= 3.5 and math.abs(py - sq:getY() - 0.5) <= 3.5
+    local inBase = atComputer or (self.res and self.res.boxes
+        and Scan.near(self.res.boxes, math.floor(px), math.floor(py), pz, CW.BASE_MARGIN))
+    if not inBase and not self.allowAway then
+        HaloTextHelper.addText(self.player, T("UI_BC_LeftBase"))
         self:close()
     elseif not BC.isPowered(self.computer) then
         HaloTextHelper.addBadText(self.player, T("UI_BC_NoPower"))
         self:close()
+    elseif not atComputer then
+        self:readAround(px, py)
     end
+end
+
+CW.BASE_MARGIN = 3        -- tiles around the base where the window stays open
+CW.REREAD_TILES = 8       -- walking this far reads again the parts of the base that were not loaded
+CW.REREAD_MS = 3000
+
+-- Walking around the base loads parts of it that were too far before: read the base again then
+-- (only if something was missing, at most every few seconds, and keeping the chosen rows).
+function CW:readAround(px, py)
+    local r = self.res
+    if not (r and (r.missing or 0) > 0) then return end
+    local t = getTimestampMs()
+    if self.readAt and t - self.readAt < CW.REREAD_MS then return end
+    local at = self.readPos
+    if at and math.abs(px - at.x) < CW.REREAD_TILES and math.abs(py - at.y) < CW.REREAD_TILES then return end
+    self.readAt, self.readPos = t, { x = px, y = py }
+    self:rescan()
 end
 
 -- The furniture chosen in a list is outlined in the world while it stays chosen (like clicking it).
@@ -304,6 +328,7 @@ end
 function CW:rescan()
     if not self.profile then return end
     self.res = Scan.run(self.profile, self.computer, self.player, BC.caches[self.key])
+    self.readPos = { x = self.player:getX(), y = self.player:getY() }
     -- teach the computer's memory what changed
     if BC.hasAny(self.res.put) or BC.hasAny(self.res.drop) then
         BC.sendCache(self.player, self.key, self.res.put or {}, self.res.drop or {})
@@ -546,7 +571,10 @@ function CW:onGoTo()
     if not it then return end
     if Sort.goTo(self.player, it.item) then
         Sort.highlight(self.player, { it.item }, 20)
-        self:close()
+        -- the window stays open while walking inside the base
+        local pl = it.item
+        local inBase = self.res and self.res.boxes and pl.x and Scan.near(self.res.boxes, pl.x, pl.y, pl.z, CW.BASE_MARGIN)
+        if not inBase then self:close() end
     else
         self:say(T("UI_BC_TooFar"))
     end

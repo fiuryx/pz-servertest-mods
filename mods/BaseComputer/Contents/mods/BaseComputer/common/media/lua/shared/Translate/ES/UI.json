@@ -129,5 +129,6 @@
     "UI_BC_IncludeItemTip": "El objeto elegido en Inventario se guarda aquí aunque su categoría no esté marcada.",
     "UI_BC_ExcludeItemTip": "El objeto elegido en Inventario no se guarda nunca aquí, aunque su categoría esté marcada.",
     "UI_BC_AddedAlways": "%1: se guardará siempre aquí",
-    "UI_BC_AddedNever": "%1: no se guardará nunca aquí"
+    "UI_BC_AddedNever": "%1: no se guardará nunca aquí",
+    "UI_BC_LeftBase": "Has salido de la base: se ha cerrado la ventana del ordenador"
 }

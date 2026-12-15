@@ -129,5 +129,6 @@
     "UI_BC_IncludeItemTip": "The item chosen on the Inventory page is stored here even if its category is not ticked.",
     "UI_BC_ExcludeItemTip": "The item chosen on the Inventory page is never stored here, even if its category is ticked.",
     "UI_BC_AddedAlways": "%1: always stored here",
-    "UI_BC_AddedNever": "%1: never stored here"
+    "UI_BC_AddedNever": "%1: never stored here",
+    "UI_BC_LeftBase": "You left the base: the computer's window was closed"
 }
