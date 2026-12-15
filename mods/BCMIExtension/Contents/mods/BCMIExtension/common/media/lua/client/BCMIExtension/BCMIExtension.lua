@@ -737,7 +737,8 @@ end
 
 ----------------------------------------------------------------------
 -- Report (Options > Mods > Better Context Menu Icons - Extension, off by default): writes to
--- Zomboid/Lua/BCMIExtension_report.txt every context-menu option that is still left without an icon,
+-- Zomboid/mod_storage/bcmiextension/BCMIExtension_report.txt (Build 42.23+; Zomboid/Lua before) every
+-- context-menu option that is still left without an icon,
 -- with the mod file that added it, and every icon of this extension that cannot be found.
 ----------------------------------------------------------------------
 local OPT_MOD = "BCMIExtension"
@@ -760,7 +761,8 @@ local function report(line)
     if reported[line] then return end
     reported[line] = true
     local ok = pcall(function()
-        local w = getFileWriter(REPORT_FILE, true, true)
+        local w
+        if getModStorage then w = getModStorage():appender(REPORT_FILE) else w = getFileWriter(REPORT_FILE, true, true) end
         w:write(line .. "\r\n")
         w:close()
     end)

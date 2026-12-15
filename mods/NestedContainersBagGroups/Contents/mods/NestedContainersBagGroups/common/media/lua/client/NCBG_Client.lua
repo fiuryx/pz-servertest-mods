@@ -24,9 +24,18 @@ local thresholdOption = nil
 local savedIndex = nil
 
 -- PZAPI.ModOptions only loads saved values when the options screen is opened, so read our line
--- from ~/Zomboid/Lua/ModOptions.ini at start-up.
+-- from ~/Zomboid/Lua/ModOptions.ini at start-up. (Build 42.23+: getModStorage():reader() falls back to
+-- that folder for files the mod has not stored itself.)
+local function openOptions()
+    if getModStorage then
+        local ok, st = pcall(getModStorage)
+        if ok and st then return pcall(st.reader, st, "ModOptions.ini") end
+    end
+    return pcall(getFileReader, "ModOptions.ini", false)
+end
+
 local function loadSaved()
-    local ok, reader = pcall(getFileReader, "ModOptions.ini", false)
+    local ok, reader = openOptions()
     if not ok or reader == nil then return end
     local prefix = "combobox|" .. OPTIONS_ID .. "|threshold|"
     while true do

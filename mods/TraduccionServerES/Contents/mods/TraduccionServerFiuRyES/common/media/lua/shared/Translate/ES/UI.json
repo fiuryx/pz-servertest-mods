@@ -8328,5 +8328,5 @@
     "UI_options_1436878551DefecateSounds_checkBox_tooltip": "Desmárcalo para que no suenen los sonidos al defecar. <LINE><RED>¡Cuidado! Los zombis te oirán igualmente. Para cambiar el radio, ajusta 'Multiplicador del radio del sonido del pedo' en los ajustes de partida.",
     "UI_BCMIX_Title": "Better Context Menu Icons - Extension",
     "UI_BCMIX_Report": "Registrar opciones sin icono",
-    "UI_BCMIX_Report_tooltip": "Anota en Zomboid/Lua/BCMIExtension_report.txt cada opción del clic derecho que no tenga icono (con el fichero del mod que la añade) y cada icono que no se encuentre. Déjalo desactivado si no hace falta."
+    "UI_BCMIX_Report_tooltip": "Anota en Zomboid/mod_storage/bcmiextension/BCMIExtension_report.txt cada opción del clic derecho que no tenga icono (con el fichero del mod que la añade) y cada icono que no se encuentre. Déjalo desactivado si no hace falta."
 }

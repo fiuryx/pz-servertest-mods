@@ -21,8 +21,30 @@ end
 local saved = {}
 local ready = false
 
+-- Build 42.23+: each mod keeps its files in its own folder (Zomboid/mod_storage/<mod id>); reading
+-- still finds the file saved by earlier versions in Zomboid/Lua.
+local function storage()
+    if getModStorage then
+        local ok, st = pcall(getModStorage)
+        if ok and st then return st end
+    end
+    return nil
+end
+
+local function openReader()
+    local st = storage()
+    if st then return st:reader(FILE) end
+    return getFileReader(FILE, false)
+end
+
+local function openWriter()
+    local st = storage()
+    if st then return st:writer(FILE) end
+    return getFileWriter(FILE, true, false)
+end
+
 local function load()
-    local r = getFileReader(FILE, false)
+    local r = openReader()
     if not r then return end
     local line = r:readLine()
     while line do
@@ -34,7 +56,7 @@ local function load()
 end
 
 local function save()
-    local w = getFileWriter(FILE, true, false)
+    local w = openWriter()
     if not w then return end
     for n = 0, 3 do
         if saved[n] ~= nil then w:write(n .. "=" .. (saved[n] and "1" or "0") .. "\r\n") end
