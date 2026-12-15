@@ -78,8 +78,9 @@ function Compat.mcRule(object, container)
     local sel = data.exclusiveSelection and data.exclusiveSelection[idx]
     local cats, nCats = set(filters)
     local include, nInc = set(sel and sel.Include)
-    local exclude = set(sel and sel.Exclude)
-    if nCats == 0 and nInc == 0 then return nil end
+    local exclude, nEx = set(sel and sel.Exclude)
+    -- a furniture with only "never" exceptions still shows them (it just accepts nothing)
+    if nCats == 0 and nInc == 0 and nEx == 0 then return nil end
     local name = data.containerName
     if type(name) ~= "string" or name == "" then name = nil end
     return { cats = cats, include = include, exclude = exclude, name = name, specific = nCats + nInc }

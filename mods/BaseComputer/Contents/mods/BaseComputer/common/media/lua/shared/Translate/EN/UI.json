@@ -58,10 +58,10 @@
     "UI_BC_PickContainer": "Choose a container to set what it stores.",
     "UI_BC_StorageName": "Name",
     "UI_BC_StorageCats": "Categories it accepts",
-    "UI_BC_StorageTypes": "Always (+) / never (-)",
-    "UI_BC_IncludeItem": "Always",
-    "UI_BC_ExcludeItem": "Never",
-    "UI_BC_RemoveType": "Remove",
+    "UI_BC_StorageTypes": "Exceptions: always here (+) / never here (-)",
+    "UI_BC_IncludeItem": "Always here",
+    "UI_BC_ExcludeItem": "Never here",
+    "UI_BC_RemoveType": "Remove exception",
     "UI_BC_PickItemFirst": "First choose the item on the Inventory page",
     "UI_BC_SortNoInbox": "Mark at least one container as Inbox",
     "UI_BC_SortNoStorage": "No container has storage settings yet",
@@ -123,5 +123,11 @@
     "UI_BC_CraftMissing": "The base does not have what this recipe needs",
     "UI_BC_CraftFailed": "Could not craft with what was brought",
     "UI_BC_CraftTooHeavy": "Too heavy to carry what this recipe needs",
-    "UI_BC_CraftCantReach": "Cannot reach a container with what is needed"
+    "UI_BC_CraftCantReach": "Cannot reach a container with what is needed",
+    "UI_BC_TypesHint1": "No exceptions. Choose an item on the Inventory page",
+    "UI_BC_TypesHint2": "and press Always here or Never here, or search it above.",
+    "UI_BC_IncludeItemTip": "The item chosen on the Inventory page is stored here even if its category is not ticked.",
+    "UI_BC_ExcludeItemTip": "The item chosen on the Inventory page is never stored here, even if its category is ticked.",
+    "UI_BC_AddedAlways": "%1: always stored here",
+    "UI_BC_AddedNever": "%1: never stored here"
 }

@@ -21,7 +21,7 @@ function Sort.storages(profile, res, player)
     local out = {}
     for ckey, info in pairs(res.containers or {}) do
         local inbox = profile.rules and profile.rules[ckey] and profile.rules[ckey].role == "inbox"
-        if info.mc and not inbox then
+        if info.mc and (info.mc.specific or 0) > 0 and not inbox then
             local live = Scan.resolve(ckey)
             if live then
                 local mc = info.mc

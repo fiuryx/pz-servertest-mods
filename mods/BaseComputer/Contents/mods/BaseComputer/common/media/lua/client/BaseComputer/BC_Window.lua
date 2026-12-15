@@ -775,7 +775,7 @@ function CW:buildSorting(p)
         local c = item.item
         local tag, r, g, b = "", 0.7, 0.7, 0.7
         if c.inbox then tag, r, g, b = T("UI_BC_RoleInbox"), 0.5, 0.8, 1
-        elseif c.mc then tag, r, g, b = T("UI_BC_RoleStorage"), 1, 0.8, 0.4 end
+        elseif c.mc and (c.mc.specific or 0) > 0 then tag, r, g, b = T("UI_BC_RoleStorage"), 1, 0.8, 0.4 end
         list:drawText(c.name, 6, yy + 4, 1, 1, 1, 1, W.FONT)
         -- the area(s) it is in
         local zones = Scan.areaNames(self.profile, c.x, c.y, c.z)
@@ -865,11 +865,22 @@ function CW:buildSorting(p)
         local col = t.mode == "include" and { 0.5, 1, 0.5 } or { 1, 0.5, 0.4 }
         list:drawText((t.mode == "include" and "+ " or "- ") .. t.name, 6, yy + 4, col[1], col[2], col[3], 1, W.FONT)
     end)
+    -- with no exceptions, say what they are and how to add one
+    local typePrerender = self.typeList.prerender
+    self.typeList.prerender = function(list)
+        typePrerender(list)
+        if #list.items == 0 then
+            list:drawText(T("UI_BC_TypesHint1"), 6, 6, 0.6, 0.6, 0.6, 1, W.FONT)
+            list:drawText(T("UI_BC_TypesHint2"), 6, 8 + W.FH, 0.6, 0.6, 0.6, 1, W.FONT)
+        end
+    end
     p:addChild(self.typeList)
     local tby = p.height - bh
     self.incBtn = btn(rx + 4, tby, "UI_BC_IncludeItem", CW.onIncludeItem)
     self.excBtn = btn(self.incBtn:getRight() + P, tby, "UI_BC_ExcludeItem", CW.onExcludeItem)
     self.delTypeBtn = btn(self.excBtn:getRight() + P, tby, "UI_BC_RemoveType", CW.onRemoveType)
+    self.incBtn.tooltip = T("UI_BC_IncludeItemTip")
+    self.excBtn.tooltip = T("UI_BC_ExcludeItemTip")
 
     local this = self
     p.prerender = function(panel)
@@ -1094,6 +1105,7 @@ function CW:onIncludeItem()
     rule.include[t] = true
     rule.exclude[t] = nil
     self:writeRule(rule, live)
+    self:say(T("UI_BC_AddedAlways", self.selectedEntry.name))
 end
 
 function CW:onExcludeItem()
@@ -1103,6 +1115,7 @@ function CW:onExcludeItem()
     rule.exclude[t] = true
     rule.include[t] = nil
     self:writeRule(rule, live)
+    self:say(T("UI_BC_AddedNever", self.selectedEntry.name))
 end
 
 function CW:onRemoveType()

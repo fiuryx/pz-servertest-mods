@@ -58,10 +58,10 @@
     "UI_BC_PickContainer": "Elige un contenedor para decidir qué guarda.",
     "UI_BC_StorageName": "Nombre",
     "UI_BC_StorageCats": "Categorías que acepta",
-    "UI_BC_StorageTypes": "Siempre (+) / nunca (-)",
-    "UI_BC_IncludeItem": "Siempre",
-    "UI_BC_ExcludeItem": "Nunca",
-    "UI_BC_RemoveType": "Quitar",
+    "UI_BC_StorageTypes": "Excepciones: siempre aquí (+) / nunca aquí (-)",
+    "UI_BC_IncludeItem": "Siempre aquí",
+    "UI_BC_ExcludeItem": "Nunca aquí",
+    "UI_BC_RemoveType": "Quitar excepción",
     "UI_BC_PickItemFirst": "Primero elige el objeto en la pestaña Inventario",
     "UI_BC_SortNoInbox": "Marca al menos un contenedor como Entrada",
     "UI_BC_SortNoStorage": "Ningún contenedor tiene aún configuración de almacén",
@@ -123,5 +123,11 @@
     "UI_BC_CraftMissing": "En la base no hay lo que necesita esta receta",
     "UI_BC_CraftFailed": "No se pudo fabricar con lo que se ha traído",
     "UI_BC_CraftTooHeavy": "Pesa demasiado para llevar lo que necesita esta receta",
-    "UI_BC_CraftCantReach": "No se puede llegar a un contenedor con lo que hace falta"
+    "UI_BC_CraftCantReach": "No se puede llegar a un contenedor con lo que hace falta",
+    "UI_BC_TypesHint1": "Sin excepciones. Elige un objeto en la pestaña Inventario",
+    "UI_BC_TypesHint2": "y pulsa Siempre aquí o Nunca aquí, o búscalo arriba.",
+    "UI_BC_IncludeItemTip": "El objeto elegido en Inventario se guarda aquí aunque su categoría no esté marcada.",
+    "UI_BC_ExcludeItemTip": "El objeto elegido en Inventario no se guarda nunca aquí, aunque su categoría esté marcada.",
+    "UI_BC_AddedAlways": "%1: se guardará siempre aquí",
+    "UI_BC_AddedNever": "%1: no se guardará nunca aquí"
 }
