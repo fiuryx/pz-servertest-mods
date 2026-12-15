@@ -1,0 +1,32 @@
+import sys; sys.path.insert(0,'/home/claude/pzrepo/tools/gen')
+from posterkit import *
+p=Poster(); d=p.d; p.title("BICYCLE TRUNK","MENU FIX",c2=YEL)
+p.panel([60,230,964,830])
+DARK=(30,30,34); CAR=(70,120,190); GLASS=(170,205,230); WHEEL=(45,45,50)
+# car (rear to the right)
+d.rounded_rectangle([110,520,620,660],radius=30,fill=CAR,outline=DARK,width=7)
+d.polygon([(190,525),(260,420),(470,420),(540,525)],fill=CAR,outline=DARK)
+d.line([(190,525),(260,420),(470,420),(540,525)],fill=DARK,width=7)
+d.polygon([(225,515),(280,440),(360,440),(360,515)],fill=GLASS,outline=DARK)
+d.polygon([(375,515),(375,440),(460,440),(510,515)],fill=GLASS,outline=DARK)
+# closed trunk lid outline
+d.line([(540,525),(620,540)],fill=DARK,width=7)
+for cx in (220,510):
+    d.ellipse([cx-55,610,cx+55,720],fill=WHEEL,outline=DARK,width=6)
+    d.ellipse([cx-22,643,cx+22,687],fill=(150,150,155))
+# padlock on trunk
+LK=(235,190,60)
+d.arc([548,420,608,490],180,360,fill=DARK,width=12)
+d.rounded_rectangle([538,450,618,520],radius=10,fill=LK,outline=DARK,width=6)
+d.ellipse([570,472,586,488],fill=DARK)
+# right-click menu
+p.panel([660,300,930,520],fill=(235,235,228),outline=DARK,r=10,w=5)
+p.fit(795,345,"Right-click",34,240,DARK,'mm')
+d.line([(680,375),(910,375)],fill=(150,150,150),width=3)
+p.fit(795,420,"Put bicycle",30,240,DARK,'mm',bold=False)
+p.fit(795,460,"in trunk",30,240,DARK,'mm',bold=False)
+p.check(795,620,r=60)
+p.fit(795,720,"trunk stays shut",34,300,WHITE,'mm')
+p.fit(795,765,"until you choose it",30,300,GREY,'mm',bold=False)
+p.band("NO SURPRISE OPEN TRUNKS","Patch for Bicycle! · Multiplayer",color=YEL)
+p.save('/home/claude/pzrepo/mods/BicycleTrunkMenuFix/Contents/mods/BicycleTrunkMenuFix/42/poster.png','/home/claude/pzrepo/mods/BicycleTrunkMenuFix/preview.png')

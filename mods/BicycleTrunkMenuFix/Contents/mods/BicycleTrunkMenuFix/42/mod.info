@@ -1,0 +1,6 @@
+name=Bicycle Trunk Menu Fix (B42)
+id=BicycleTrunkMenuFix
+require=\BicycleMod
+description=Bicycle! opened, and even unlocked, a car's trunk just by opening the right-click menu with a bicycle in hand. Now that only happens when you choose to put the bicycle in the trunk.
+poster=poster.png
+versionMin=42.0

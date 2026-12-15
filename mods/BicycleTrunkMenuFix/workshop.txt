@@ -1,0 +1,17 @@
+version=1
+title=Bicycle Trunk Menu Fix (B42)
+description=[h1]Bicycle Trunk Menu Fix (B42)[/h1]
+description=A small patch for [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3461415167]Bicycle![/url].
+description=
+description=With a bicycle in hand next to a car, just opening the right-click menu opened the car's trunk, and even unlocked it if you could unlock it, without choosing anything.
+description=
+description=With this fix the trunk is left as it was while the menu is open. It is only opened (or unlocked) when you choose [b]Put bicycle in trunk[/b] or [b]Unlock trunk and put bicycle in[/b], like Bicycle! did before.
+description=
+description=Lua only, no Java. Multiplayer. Requires Bicycle!. Safe to add or remove at any time.
+description=
+description=[b]Changelog[/b]
+description=[list]
+description=[*]1: first version.
+description=[/list]
+tags=Build 42;Multiplayer;Vehicles
+visibility=public
