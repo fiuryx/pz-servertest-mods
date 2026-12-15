@@ -7,5 +7,6 @@
     "ContextMenu_RB_SlotCharging": "Ranura %1: %2%% - faltan %3 h",
     "ContextMenu_RB_OpenCharger": "Abrir cargador AA",
     "ContextMenu_RB_OpenCarton": "Abrir caja",
-    "ContextMenu_RB_MakeCarton": "Meter %1 paquetes en una caja"
+    "ContextMenu_RB_MakeCarton": "Meter %1 paquetes en una caja",
+    "ContextMenu_RB_TakeDeadBattery": "Sacar pila recargable gastada"
 }

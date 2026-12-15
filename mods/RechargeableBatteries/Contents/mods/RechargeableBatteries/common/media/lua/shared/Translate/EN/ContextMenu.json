@@ -7,5 +7,6 @@
     "ContextMenu_RB_SlotCharging": "Slot %1: %2%% - %3 h left",
     "ContextMenu_RB_OpenCharger": "Open AA charger",
     "ContextMenu_RB_OpenCarton": "Open carton",
-    "ContextMenu_RB_MakeCarton": "Put %1 packs in a carton"
+    "ContextMenu_RB_MakeCarton": "Put %1 packs in a carton",
+    "ContextMenu_RB_TakeDeadBattery": "Remove flat rechargeable battery"
 }

@@ -73,6 +73,12 @@ local function onFill(playerNum, context, items)
                 end
             end
             break
+        elseif RB.deadBatteryState and RB.deadBatteryState(item) then
+            context:addOption(getText("ContextMenu_RB_TakeDeadBattery"), item, function(it)
+                ISInventoryPaneContextMenu.transferIfNeeded(player, it)
+                ISTimedActionQueue.add(RBTakeDeadBatteryAction:new(player, it))
+            end)
+            break
         end
     end
 end

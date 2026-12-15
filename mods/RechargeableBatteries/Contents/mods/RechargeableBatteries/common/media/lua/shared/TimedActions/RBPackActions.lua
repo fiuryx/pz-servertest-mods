@@ -216,3 +216,38 @@ function RBPackCartonAction:new(character, item)
     o.maxTime = o:getDuration()
     return o
 end
+
+----------------------------------------------------------------------------- take a flat battery out
+-- A flashlight that ran flat counts as empty, and the game's "Remove battery" needs charge.
+RBTakeDeadBatteryAction = ISBaseTimedAction:derive("RBTakeDeadBatteryAction")
+
+function RBTakeDeadBatteryAction:isValid()
+    return self.item ~= nil and self.character:getInventory():contains(self.item)
+end
+
+function RBTakeDeadBatteryAction:start()
+    self:setActionAnim("Loot")
+    self:setAnimVariable("LootPosition", "")
+end
+
+function RBTakeDeadBatteryAction:perform()
+    ISBaseTimedAction.perform(self)
+end
+
+function RBTakeDeadBatteryAction:complete()
+    if not self.character:getInventory():contains(self.item) then return false end
+    if RB.takeDeadBattery then RB.takeDeadBattery(self.character, self.item) end
+    return true
+end
+
+function RBTakeDeadBatteryAction:getDuration()
+    if self.character:isTimedActionInstant() then return 1 end
+    return 30
+end
+
+function RBTakeDeadBatteryAction:new(character, item)
+    local o = ISBaseTimedAction.new(self, character)
+    o.item = item
+    o.maxTime = o:getDuration()
+    return o
+end

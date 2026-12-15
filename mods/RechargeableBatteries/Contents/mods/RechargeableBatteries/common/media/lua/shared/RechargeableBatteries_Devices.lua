@@ -67,11 +67,13 @@ local function inputItems(action)
 end
 
 local function split(list)
-    local battery, holders = nil, {}
+    local battery, holders, normal = nil, {}, nil
     for _, it in ipairs(list) do
-        if RB.isBattery(it) then battery = it else table.insert(holders, it) end
+        if RB.isBattery(it) then battery = it
+        elseif it:getFullType() == "Base.Battery" then normal = it
+        else table.insert(holders, it) end
     end
-    return battery, holders
+    return battery, holders, normal
 end
 
 -- Which items hold a rechargeable battery is also kept by item ID in the server's global mod data: in
@@ -110,6 +112,44 @@ local function findSaved(holders)
     return nil
 end
 
+local function isEmpty(item)
+    local ok, v = pcall(function()
+        if item.getCurrentUsesFloat then return item:getCurrentUsesFloat() end
+        return item:getUsedDelta()
+    end)
+    return ok and tonumber(v) ~= nil and tonumber(v) <= 0.0001
+end
+
+-- A flashlight that runs flat counts as having no battery (vanilla "Remove battery" needs charge), so the
+-- rechargeable battery it remembers would be lost: give it back with no charge.
+local function giveDeadBattery(character, holder, state)
+    forget(holder)
+    syncModData(character, holder)
+    local inv = character:getInventory()
+    local rb = RB.newBattery()
+    rb:getModData().rbCycles = tonumber(state and state.y) or 0
+    RB.setCharge(rb, 0)
+    inv:AddItem(rb)
+    sync(inv, rb, true)
+    return rb
+end
+
+-- For the context menu action: the remembered state of an empty item, or nil.
+function RB.deadBatteryState(item)
+    if not item or not isEmpty(item) then return nil end
+    local saved = findSaved({ item })
+    return saved and saved.state or nil
+end
+
+-- Runs where the action completes (server in multiplayer).
+function RB.takeDeadBattery(character, item)
+    local state = RB.deadBatteryState(item)
+    if not state then return false end
+    giveDeadBattery(character, item, state)
+    log("dead rechargeable battery taken out of " .. tostring(item:getFullType()))
+    return true
+end
+
 local function createdBattery(action)
     local found
     pcall(function()
@@ -130,14 +170,21 @@ local function installHandcraft()
     ISHandcraftAction.performRecipe = function(self, ...)
         -- Inputs before the recipe runs (the battery is consumed by it) and after (the recipe data is
         -- only filled while it runs, so a "remove" recipe may show its kept item only then).
-        local battery, holders = split(inputItems(self))
+        local battery, holders, normal = split(inputItems(self))
         local saved = findSaved(holders)
+        -- a battery going into an item that still remembers a flat rechargeable one: give that one back
+        if saved and (battery or normal) and isEmpty(saved.item) then
+            pcall(giveDeadBattery, self.character, saved.item, saved.state)
+            log("flat rechargeable battery given back before a new one went in")
+            saved = nil
+        end
         local cycles = battery and RB.getCycles(battery) or 0
         local r = orig(self, ...)
         local ok, err = pcall(function()
             local name = self.craftRecipe and self.craftRecipe:getName() or "?"
             local after = inputItems(self)
             local b2, h2 = split(after)
+            if normal then return end -- a normal battery went in: nothing to remember
             if not battery and b2 then battery = b2; cycles = RB.getCycles(b2) end
             if #holders == 0 then holders = h2 end
             if not saved then saved = findSaved(h2) end
