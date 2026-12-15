@@ -570,6 +570,15 @@ local MAP = {
     ContextMenu_Skateboard_BuildBoard = { "i:Skateboard.Skateboard", "b:Attach" },
     ContextMenu_KickScooterHopOn = { "i:KickScooter.KickScooter", "b:Equip" },
     ContextMenu_KickScooterHopOff = { "i:KickScooter.KickScooter", "b:Drop" },
+    -- Bicycle!
+    ContextMenu_BicycleHopOn = { "i:Bicycle.Bicycle", "b:Equip" },
+    ContextMenu_BicycleHopOff = { "i:Bicycle.Bicycle", "b:Drop" },
+    ContextMenu_BicycleStoreTruckBed = { "b:PutInContainer" },
+    ContextMenu_BicycleStoreTrunk = { "b:PutInContainer" },
+    ContextMenu_BicycleUnlockTrunkAndStore = { "b:UnlockDoor", "b:PutInContainer" },
+    ContextMenu_BicycleThrowOverFence = { "o:Throw", "b:ClimbWindow" },
+    ContextMenu_BicycleAttachPart = { "i:Bicycle.Bicycle", "b:Attach" },
+    ContextMenu_BicycleRemovePart = { "i:Bicycle.Bicycle", "b:Detach" },
     -- Misc
     IGUI_EER_RebuildEngine = { "i:Base.Wrench", "t:Item_Wrench" },
     UI_equipment_unequip_all = { "b:Equip" },

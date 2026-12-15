@@ -25407,5 +25407,20 @@
     "KickScooter.KickScooter": "Patinete",
     "KickScooter.KickScooter_Folded": "Patinete (plegado)",
     "KickScooter.KickScooterFlames": "Patinete de llamas",
-    "KickScooter.KickScooterFlames_Folded": "Patinete de llamas (plegado)"
+    "KickScooter.KickScooterFlames_Folded": "Patinete de llamas (plegado)",
+    "Bicycle.Bicycle_Teal": "Bicicleta (verde azulado)",
+    "Bicycle.Bicycle_Silver": "Bicicleta (plateada)",
+    "Bicycle.Bicycle_Purple": "Bicicleta (morada)",
+    "Bicycle.Bicycle_Police": "Bicicleta de policía",
+    "Bicycle.Bicycle_PoliceBrown": "Bicicleta de policía (marrón)",
+    "Bicycle.Bicycle_SportsbottleGreen": "Bidón (verde)",
+    "Bicycle.Bicycle_SportsbottlePink": "Bidón (rosa)",
+    "Bicycle.Bicycle_SportsbottlePolice": "Bidón (policía)",
+    "Bicycle.SportsbottleGreen": "Bidón (verde)",
+    "Bicycle.SportsbottlePink": "Bidón (rosa)",
+    "Bicycle.SportsbottlePolice": "Bidón (policía)",
+    "Bicycle.Bicycle_TrunkBagBlue": "Bolsa de portabultos (azul)",
+    "Bicycle.Bicycle_TrunkBagCivilian": "Bolsa de portabultos (verde)",
+    "Bicycle.Bicycle_TrunkBagPolice": "Bolsa de portabultos de policía",
+    "Bicycle.TrunkBag": "Bolsa de portabultos"
 }

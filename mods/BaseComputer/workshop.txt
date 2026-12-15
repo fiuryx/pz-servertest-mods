@@ -43,6 +43,6 @@ description=[/list]
 description=
 description=Requires NeatUI Framework, for the look of the window. Works in singleplayer and multiplayer; the settings are kept on the server.
 description=
-description=Based on the ideas and code of [b]Base Inventory[/b], [b]Home Inventory[/b] by maraganina and the [b]Home Inventory NeatUI fork[/b] by Arnike (Unlicense). Crafting with the base is inspired by [b]Craft From Containers[/b] by enry of alitz (no code taken). Thanks to their authors.
+description=Lua only, no Java: it works without any Java mod or file changes.
 tags=Build 42;Interface;Multiplayer
 visibility=public
