@@ -64,12 +64,33 @@ end
 ---------------------------------------------------------------------------------------------------
 -- The computer itself
 ---------------------------------------------------------------------------------------------------
+-- The desktop computers of the game: the 8 sprites of the "Desktop" group (72-75 are the ones a player
+-- places; 76-79 come with the map and their CustomName is a leftover placeholder), any other object of
+-- that group (computers from tile packs), and anything named "Desktop Computer".
+BC.COMPUTER_SPRITES = {}
+for i = 72, 79 do BC.COMPUTER_SPRITES["appliances_com_01_" .. i] = true end
+
 function BC.isComputer(obj)
     if not obj or not obj.getSprite then return false end
     local sprite = obj:getSprite()
-    local props = sprite and sprite:getProperties()
-    if not props or not props:has("CustomName") then return false end
-    return BC.COMPUTER_NAMES[props:get("CustomName")] == true
+    if not sprite then return false end
+    local name = sprite.getName and sprite:getName()
+    if name and BC.COMPUTER_SPRITES[name] then return true end
+    local props = sprite:getProperties()
+    if not props then return false end
+    if props:has("GroupName") and props:get("GroupName") == "Desktop" then return true end
+    return props:has("CustomName") and BC.COMPUTER_NAMES[props:get("CustomName")] == true
+end
+
+-- The square of an object; a moveable placed on top of furniture can have none, so it is looked up
+-- by its position.
+function BC.squareOf(obj)
+    local sq = obj and obj.getSquare and obj:getSquare()
+    if sq then return sq end
+    if obj and obj.getX then
+        return getCell():getGridSquare(math.floor(obj:getX()), math.floor(obj:getY()), math.floor(obj:getZ()))
+    end
+    return nil
 end
 
 function BC.key(x, y, z)
@@ -77,8 +98,7 @@ function BC.key(x, y, z)
 end
 
 function BC.keyOf(obj)
-    local sq = obj:getSquare()
-    return BC.key(sq:getX(), sq:getY(), sq:getZ())
+    return BC.key(obj:getX(), obj:getY(), obj:getZ())
 end
 
 function BC.parseKey(key)

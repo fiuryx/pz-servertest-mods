@@ -187,7 +187,7 @@ Events.OnServerCommand.Add(onServerCommand)
 function BC.findComputer(worldobjects)
     for _, obj in ipairs(worldobjects or {}) do
         if BC.isComputer(obj) then return obj end
-        local sq = obj and obj.getSquare and obj:getSquare()
+        local sq = BC.squareOf(obj)
         if sq then
             local objects = sq:getObjects()
             for i = 0, objects:size() - 1 do
@@ -219,7 +219,7 @@ end
 
 function BC.isPowered(computer)
     if not BC.needsPower() then return true end
-    return computer ~= nil and BC.hasPower(computer:getSquare())
+    return computer ~= nil and BC.hasPower(BC.squareOf(computer))
 end
 
 ---------------------------------------------------------------------------------------------------
@@ -228,7 +228,7 @@ end
 BC_UseComputerAction = ISBaseTimedAction:derive("BC_UseComputerAction")
 
 function BC_UseComputerAction:isValid()
-    return self.computer ~= nil and self.computer:getSquare() ~= nil
+    return self.computer ~= nil and BC.squareOf(self.computer) ~= nil
 end
 
 function BC_UseComputerAction:waitToStart()
@@ -272,7 +272,7 @@ function BC.useComputer(player, computer)
         HaloTextHelper.addBadText(player, getText("UI_BC_NoPower"))
         return
     end
-    if luautils.walkAdj(player, computer:getSquare(), false) then
+    if luautils.walkAdj(player, BC.squareOf(computer), false) then
         ISTimedActionQueue.add(BC_UseComputerAction:new(player, computer))
     end
 end

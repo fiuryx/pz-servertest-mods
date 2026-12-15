@@ -26,7 +26,7 @@ Scan.try = try
 ---------------------------------------------------------------------------------------------------
 -- Returns { boxes = { {x1,y1,x2,y2,z1,z2, test = fn|nil}, ... } } or nil, reasonKey
 function Scan.boxes(profile, computer)
-    local sq = computer and computer:getSquare()
+    local sq = computer and BC.squareOf(computer)
     if profile.zoneMode == "building" then
         local building = sq and sq:getBuilding()
         local def = building and building:getDef()

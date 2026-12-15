@@ -210,7 +210,7 @@ function CW:update()
         self:applyState(self.state)
     end
     -- the window works only at the computer, and only while it has power
-    local sq = self.computer and self.computer:getSquare()
+    local sq = self.computer and BC.squareOf(self.computer)
     local far = not sq or sq:getZ() ~= math.floor(self.player:getZ())
         or math.abs(self.player:getX() - sq:getX() - 0.5) > 3.5 or math.abs(self.player:getY() - sq:getY() - 0.5) > 3.5
     if far and not self.allowAway then
