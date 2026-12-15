@@ -127,6 +127,7 @@ function CW:onTab(button)
 end
 
 function CW:showPage(id)
+    if id ~= self.page then self:focusObject(nil) end
     self.page = id
     for k, p in pairs(self.pages) do p:setVisible(k == id) end
     for k, b in pairs(self.tabs) do b.bcActive = (k == id) end
@@ -153,8 +154,30 @@ function CW:prerender()
     self:drawTextRight(sub, self.width - self.headerH - W.PAD, (self.headerH - W.FH) / 2, 0.75, 0.75, 0.75, 1, W.FONT)
 end
 
+-- On the Base page the zone is drawn on the ground: the chosen area (areas mode) or the whole
+-- building / safehouse, on every floor it really has.
+function CW:drawZone()
+    local res, prof = self.res, self.profile
+    if not (res and res.boxes and prof) then return end
+    local boxes = res.boxes
+    if prof.zoneMode == "areas" then
+        local i = self.areaList and self.areaList.selected
+        boxes = (i and boxes[i]) and { boxes[i] } or {}
+    end
+    local c = W.ACCENT
+    local pz = math.floor(self.player:getZ())
+    for _, b in ipairs(boxes) do
+        local floors = b.floors
+        if not floors or not BC.hasAny(floors) then floors = { [math.max(b.z1, math.min(b.z2, pz))] = true } end
+        for z in pairs(floors) do
+            addAreaHighlightForPlayer(self.playerNum, b.x1, b.y1, b.x2 + 1, b.y2 + 1, z, c.r, c.g, c.b, 0.35)
+        end
+    end
+end
+
 function CW:render()
     ISPanelJoypad.render(self)
+    if self.page == "base" then pcall(self.drawZone, self) end
     local y = self.height - self.statusH
     local text = self.message or self:statusText()
     if text then self:drawText(text, W.PAD, y + 2, 0.85, 0.85, 0.85, 1, W.FONT) end
@@ -221,7 +244,29 @@ function CW:update()
     end
 end
 
+-- The furniture chosen in a list is outlined in the world while it stays chosen (like clicking it).
+function CW:focusObject(ckey)
+    local pn = self.playerNum
+    if self.focused then
+        pcall(function()
+            self.focused:setHighlighted(pn, false, false)
+            self.focused:setOutlineHighlight(pn, false)
+        end)
+        self.focused = nil
+    end
+    local live = ckey and Scan.resolve(ckey)
+    local obj = live and live.object
+    if not obj then return end
+    local color = getCore():getGoodHighlitedColor()
+    obj:setHighlighted(pn, true, false)
+    obj:setHighlightColor(pn, color)
+    obj:setOutlineHighlight(pn, true)
+    obj:setOutlineHighlightCol(pn, color)
+    self.focused = obj
+end
+
 function CW:close()
+    self:focusObject(nil)
     self:setVisible(false)
     self:removeFromUIManager()
     if Win.current == self then Win.current = nil end
@@ -339,6 +384,7 @@ function CW:buildInventory(p)
         list:drawText(self:placeInfo(pl), 6, yy + W.FH + 4, 0.6, 0.6, 0.6, 1, W.FONT)
     end)
     self.placeList.itemheight = W.FH * 2 + 8
+    self.placeList:setOnMouseDownFunction(self, function(win, pl) win:focusObject(pl and pl.ckey) end)
     p:addChild(self.placeList)
 
     self.lightBtn = BC_NeatButton:new(rx + 4, by, 10, W.BTN_H, T("UI_BC_Highlight"), self, CW.onHighlight)
@@ -474,6 +520,7 @@ end
 
 function CW:fillPlaces()
     self.placeList:clear()
+    self:focusObject(nil)
     local e = self.selectedEntry
     if not e then return end
     for _, pl in ipairs(Scan.places(e, self.player:getX(), self.player:getY(), math.floor(self.player:getZ()))) do
@@ -730,6 +777,12 @@ function CW:buildSorting(p)
         if c.inbox then tag, r, g, b = T("UI_BC_RoleInbox"), 0.5, 0.8, 1
         elseif c.mc then tag, r, g, b = T("UI_BC_RoleStorage"), 1, 0.8, 0.4 end
         list:drawText(c.name, 6, yy + 4, 1, 1, 1, 1, W.FONT)
+        -- the area(s) it is in
+        local zones = Scan.areaNames(self.profile, c.x, c.y, c.z)
+        if zones then
+            local zx = 6 + getTextManager():MeasureStringX(W.FONT, c.name) + W.PAD
+            list:drawText("(" .. zones .. ")", zx, yy + 4, 0.6, 0.6, 0.6, 1, W.FONT)
+        end
         list:drawTextRight(tag, list.width - 18, yy + 4, r, g, b, 1, W.FONT)
     end)
     self.contList:setOnMouseDownFunction(self, CW.onPickContainer)
@@ -873,6 +926,7 @@ end
 function CW:onPickContainer(row)
     if self.nameDirty then self:onStorageName() end
     self.selectedCont = row
+    self:focusObject(row and row.key)
     self:fillStorage()
 end
 

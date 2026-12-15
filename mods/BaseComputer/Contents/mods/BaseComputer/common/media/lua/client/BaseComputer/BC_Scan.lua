@@ -517,6 +517,19 @@ function Scan.areaAt(profile, x, y, z)
     return nil
 end
 
+-- Names of every marked area that holds a point (areas may overlap), joined; nil if none.
+function Scan.areaNames(profile, x, y, z)
+    if not profile or profile.zoneMode ~= "areas" then return nil end
+    local names = {}
+    for i, a in ipairs(profile.areas or {}) do
+        if x >= a.x1 and x <= a.x2 and y >= a.y1 and y <= a.y2 and z >= a.z1 and z <= a.z2 then
+            names[#names + 1] = Scan.areaName(profile, i)
+        end
+    end
+    if #names == 0 then return nil end
+    return table.concat(names, ", ")
+end
+
 function Scan.areaName(profile, i)
     local a = profile and profile.areas and profile.areas[i]
     if not a then return nil end

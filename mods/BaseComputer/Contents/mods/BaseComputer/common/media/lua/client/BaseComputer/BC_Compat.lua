@@ -132,6 +132,31 @@ function Compat.openMcWindow(player, object)
         if c then containers:add(c) end
     end
     if containers:isEmpty() then return false end
+    -- Manage Containers closes its window when the player is more than 10 tiles from the furniture;
+    -- opened from the computer the furniture can be anywhere in the base, so that distance is lifted
+    -- for this window (and put back the next time the window is opened the usual way).
+    if not Compat.mcPerformWrapped and ISConfigureContainerAction.perform then
+        Compat.mcPerformWrapped = true
+        local original = ISConfigureContainerAction.perform
+        ISConfigureContainerAction.perform = function(action, ...)
+            local w = ISConfigureContainerWindow and ISConfigureContainerWindow.windows
+                and ISConfigureContainerWindow.windows[action.character]
+            if w and w.bcRemote and not Compat.mcOpening then
+                w.closeWinDistance = w.bcDistance or 10
+                w.bcRemote = nil
+            end
+            return original(action, ...)
+        end
+    end
+    Compat.mcOpening = true
     local ok = pcall(function() ISConfigureContainerAction:new(player, containers):perform() end)
+    Compat.mcOpening = false
+    local w = ok and ISConfigureContainerWindow and ISConfigureContainerWindow.windows
+        and ISConfigureContainerWindow.windows[player]
+    if w then
+        if not w.bcRemote then w.bcDistance = w.closeWinDistance end
+        w.bcRemote = true
+        w.closeWinDistance = 100000
+    end
     return ok
 end
