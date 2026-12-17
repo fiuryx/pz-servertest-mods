@@ -177,6 +177,17 @@ local function applyRecipe(logic, req)
     end
 end
 
+-- Can the recipe be done with what is at hand (inventory and the containers next to the player)? Then the
+-- base is left alone and the game crafts as usual, even if the base has the same things.
+local function doableAtHand(player, req)
+    local ok, res = pcall(function()
+        local logic = Craft.newLogic(player, req.bench, req.iso, false)
+        applyRecipe(logic, req)
+        return logic:canPerformCurrentRecipe()
+    end)
+    return ok and res == true
+end
+
 -- Every item the current recipe of a logic would use (including the "recipe at hand" item).
 local function inputsOf(logic)
     local list = {}
@@ -405,6 +416,11 @@ local function startFromControl(original, control, force, craftTimes)
     end
     local zone = Craft.zoneFor(player)
     if not zone then return original(control, force, craftTimes) end
+    if doableAtHand(player, { recipe = logic:getRecipe(), bench = logic:getCraftBench(), iso = logic:getIsoObject() }) then
+        -- the window's logic sees the base too: let the game craft with what is at hand
+        pcall(function() logic:setContainers(Craft.localContainers(player)) end)
+        return original(control, force, craftTimes)
+    end
     local ok, remote = pcall(function() return Craft.remoteItems(player, inputsOf(logic)) end)
     if not ok or #remote == 0 then return original(control, force, craftTimes) end
     local times = tonumber(craftTimes) or 1
@@ -424,6 +440,9 @@ local function startFromContext(original, selectedItem, recipe, player, all, eat
     logic:setIsoObject(logic:findCraftSurface(playerObj, 2))
     logic:setRecipeFromContextClick(recipe, selectedItem)
     if not logic:canPerformCurrentRecipe() then return original(selectedItem, recipe, player, all, eatPercentage) end
+    if doableAtHand(playerObj, { recipe = recipe, anchor = selectedItem, iso = logic:getIsoObject() }) then
+        return original(selectedItem, recipe, player, all, eatPercentage)
+    end
     local remote = Craft.remoteItems(playerObj, inputsOf(logic))
     if #remote == 0 then return original(selectedItem, recipe, player, all, eatPercentage) end
     local times = 1
