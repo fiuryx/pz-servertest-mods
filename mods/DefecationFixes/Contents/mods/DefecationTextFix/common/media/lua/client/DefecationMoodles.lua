@@ -9,8 +9,9 @@
 --   shown, there is nothing to do yet),
 --   lvl3 from 0.48 (with panic you may soil yourself), lvl4 from 0.57 (you may soil yourself);
 --   with diarrhoea lvl3 and lvl4 start 0.06 earlier, as in Defecation.
--- Diarrhoea (modData "DSick"): lvl2 without pills, lvl1 while antidiarrheal pills work ("DVitaminTime",
--- one unit per 10 game minutes).
+-- Diarrhoea (modData "DSick"): lvl2 without pills (with how much faster the need grows now), lvl1 while
+-- antidiarrheal pills work ("DVitaminTime", one unit per 10 game minutes) or while it is passing (food
+-- sickness under 10: the need no longer grows faster, you only soil yourself sooner).
 
 if not (MF and MF.createMoodle) then return end
 
@@ -78,15 +79,26 @@ local function update(player)
     if dia then
         setup(dia, SICK)
         local pills = num(md["DVitaminTime"])
+        -- as Defecation does: with food sickness from 10 the need grows (sickness x2 + 2) times faster, at most
+        -- 4; below 10 the diarrhoea is passing (it only makes you soil yourself sooner)
+        local fs = 0
+        pcall(function() fs = player:getStats():get(CharacterStat.FOOD_SICKNESS) / 100 end)
         if not sick then
             dia:setValue(0.5)
         elseif pills > 0 then
             dia:setValue(0.35)    -- level 1
+            dia:setTitle(2, 1, getText("Moodles_" .. SICK .. "_Bad_lvl1"))
             local mins = math.floor(pills * 10)
             dia:setDescription(2, 1, lines(getText("Moodles_" .. SICK .. "_Bad_desc_lvl1", math.floor(mins / 60), mins % 60)))
+        elseif fs < 0.1 then
+            dia:setValue(0.35)    -- level 1: passing
+            dia:setTitle(2, 1, getText("Moodles_" .. SICK .. "_Mild"))
+            dia:setDescription(2, 1, lines(getText("Moodles_" .. SICK .. "_Mild_desc")))
         else
             dia:setValue(0.25)    -- level 2
-            dia:setDescription(2, 2, lines(getText("Moodles_" .. SICK .. "_Bad_desc_lvl2")))
+            local x = math.min(4, fs * 2 + 2)
+            local times = string.format("%.1f", x):gsub("%.", ",")
+            dia:setDescription(2, 2, lines(getText("Moodles_" .. SICK .. "_Bad_desc_lvl2", times)))
         end
     end
 end

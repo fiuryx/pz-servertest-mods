@@ -11,5 +11,7 @@
     "Moodles_DefecationDiarrhea_Bad_lvl1": "Diarrhoea (under control)",
     "Moodles_DefecationDiarrhea_Bad_desc_lvl1": "The antidiarrheal pills are working: the need grows as usual. <LINE>Effect left: %1 h %2 min",
     "Moodles_DefecationDiarrhea_Bad_lvl2": "Diarrhoea",
-    "Moodles_DefecationDiarrhea_Bad_desc_lvl2": "Food poisoning: the need to defecate grows up to 4 times faster and you soil yourself sooner. Antidiarrheal pills stop it."
+    "Moodles_DefecationDiarrhea_Bad_desc_lvl2": "Food poisoning: the need to defecate now grows %1 times faster (up to 4 the sicker you are) and you soil yourself sooner. Antidiarrheal pills stop it.",
+    "Moodles_DefecationDiarrhea_Mild": "Diarrhoea (passing)",
+    "Moodles_DefecationDiarrhea_Mild_desc": "It is passing: the need grows as usual again, but you still soil yourself sooner."
 }

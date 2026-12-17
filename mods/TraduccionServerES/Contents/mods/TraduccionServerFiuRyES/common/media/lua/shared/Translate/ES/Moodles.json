@@ -629,5 +629,7 @@
     "Moodles_DefecationDiarrhea_Bad_lvl1": "Diarrea (controlada)",
     "Moodles_DefecationDiarrhea_Bad_desc_lvl1": "Las pastillas antidiarreicas hacen efecto: la necesidad aumenta con normalidad. <LINE>Efecto restante: %1 h %2 min",
     "Moodles_DefecationDiarrhea_Bad_lvl2": "Diarrea",
-    "Moodles_DefecationDiarrhea_Bad_desc_lvl2": "Intoxicación alimentaria: la necesidad de defecar aumenta hasta 4 veces más rápido y te lo haces encima antes. Las pastillas antidiarreicas la detienen."
+    "Moodles_DefecationDiarrhea_Bad_desc_lvl2": "Intoxicación alimentaria: ahora la necesidad de defecar sube %1 veces más rápido (hasta 4 cuanto peor estés) y te lo haces encima antes. Las pastillas antidiarreicas la detienen.",
+    "Moodles_DefecationDiarrhea_Mild": "Diarrea (pasando)",
+    "Moodles_DefecationDiarrhea_Mild_desc": "Se te está pasando: la necesidad ya sube con normalidad, pero todavía te lo haces encima antes."
 }

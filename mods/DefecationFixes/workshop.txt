@@ -32,7 +32,7 @@ description=[h2]7. Moodles instead of the status windows[/h2]
 description=Defecation shows the need in two windows of its own (the "Defecation Status" key). With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3396446795]Moodle Framework[/url] (or our Moodle Framework - Modern Status) active, it is shown as moodles instead, and the windows are no longer shown:
 description=[list]
 description=[*][b]Need to defecate[/b]: it only shows once you can defecate, on Defecation's own steps: you can defecate (40 percent), urgent: with panic you may soil yourself (48), about to soil yourself (57). With diarrhoea the last two come earlier, as in Defecation. The tooltip shows the percentage unless Defecation's "Numeric Status" option is off.
-description=[*][b]Diarrhoea[/b]: while it lasts; lighter while antidiarrheal pills work, with the time they have left.
+description=[*][b]Diarrhoea[/b]: while it lasts, with how many times faster the need grows right now; lighter while antidiarrheal pills work (with the time they have left) and while it is passing.
 description=[/list]
 description=With Modern Status they are Modern Status indicators, like the rest. Without Moodle Framework nothing changes.
 description=
@@ -50,7 +50,7 @@ description=[*]6: the fatigue fix of version 5 did not load (it looked for the a
 description=[*]7: toilets also need toilet paper, tissues, a rag... like defecating outside. Paper is used up; a rag is rinsed in the toilet and stays clean (outside it comes back dirty, as in Defecation).
 description=[*]8: "Clean the feces" also shows for players whose soiled clothes only had the name, not the mark; the mark is put back before washing.
 description=[*]9: the need to defecate and diarrhoea as moodles (with Moodle Framework) instead of Defecation's status windows.
-description=[*]10: the need moodle only shows once you can defecate; the line break in the moodle tooltips shows as a new line, not as <LINE>.
+description=[*]10: the need moodle only shows once you can defecate; the line break in the moodle tooltips shows as a new line, not as <LINE>; the diarrhoea moodle shows how much faster the need grows now, and a lighter step while it is passing.
 description=[/list]
 tags=Build 42;Clothing/Armor;Interface;Multiplayer
 visibility=public
