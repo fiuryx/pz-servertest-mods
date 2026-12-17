@@ -178,6 +178,7 @@ end
 function CW:render()
     ISPanelJoypad.render(self)
     if self.page == "base" then pcall(self.drawZone, self) end
+    if self.focused then Sort.outline(self.focused, self.playerNum, self.focusColor) end
     local y = self.height - self.statusH
     local text = self.message or self:statusText()
     if text then self:drawText(text, W.PAD, y + 2, 0.85, 0.85, 0.85, 1, W.FONT) end
@@ -238,12 +239,21 @@ function CW:update()
     local px, py, pz = self.player:getX(), self.player:getY(), math.floor(self.player:getZ())
     local atComputer = sq and sq:getZ() == pz
         and math.abs(px - sq:getX() - 0.5) <= 3.5 and math.abs(py - sq:getY() - 0.5) <= 3.5
-    local inBase = atComputer or (self.res and self.res.boxes
-        and Scan.near(self.res.boxes, math.floor(px), math.floor(py), pz, CW.BASE_MARGIN))
-    if not inBase and not self.allowAway then
+    local fx, fy = math.floor(px), math.floor(py)
+    local boxes = self.res and self.res.boxes
+    local inBase = atComputer or (boxes and (Scan.near(boxes, fx, fy, pz, CW.BASE_MARGIN)
+        or Scan.withinAll(boxes, fx, fy, CW.BASE_MARGIN)))
+    -- a moment outside (a door, the edge of the yard) does not close it: only staying out does
+    if inBase then
+        self.outSince = nil
+    elseif not self.outSince then
+        self.outSince = getTimestampMs()
+    end
+    local away = not inBase and getTimestampMs() - self.outSince >= CW.OUT_GRACE_MS
+    if away and not self.allowAway then
         HaloTextHelper.addText(self.player, T("UI_BC_LeftBase"))
         self:close()
-    elseif not BC.isPowered(self.computer) then
+    elseif sq and not BC.isPowered(self.computer) then -- far away the computer may not be loaded: keep going
         HaloTextHelper.addBadText(self.player, T("UI_BC_NoPower"))
         self:close()
     elseif not atComputer then
@@ -252,6 +262,7 @@ function CW:update()
 end
 
 CW.BASE_MARGIN = 3        -- tiles around the base where the window stays open
+CW.OUT_GRACE_MS = 4000    -- how long the player may be out of the base before the window closes
 CW.REREAD_TILES = 8       -- walking this far reads again the parts of the base that were not loaded
 CW.REREAD_MS = 3000
 
@@ -281,12 +292,9 @@ function CW:focusObject(ckey)
     local live = ckey and Scan.resolve(ckey)
     local obj = live and live.object
     if not obj then return end
-    local color = getCore():getGoodHighlitedColor()
-    obj:setHighlighted(pn, true, false)
-    obj:setHighlightColor(pn, color)
-    obj:setOutlineHighlight(pn, true)
-    obj:setOutlineHighlightCol(pn, color)
+    self.focusColor = getCore():getGoodHighlitedColor()
     self.focused = obj
+    Sort.outline(obj, pn, self.focusColor)
 end
 
 function CW:close()
@@ -573,7 +581,8 @@ function CW:onGoTo()
         Sort.highlight(self.player, { it.item }, 20)
         -- the window stays open while walking inside the base
         local pl = it.item
-        local inBase = self.res and self.res.boxes and pl.x and Scan.near(self.res.boxes, pl.x, pl.y, pl.z, CW.BASE_MARGIN)
+        local b = self.res and self.res.boxes
+        local inBase = b and pl.x and (Scan.near(b, pl.x, pl.y, pl.z, CW.BASE_MARGIN) or Scan.withinAll(b, pl.x, pl.y, CW.BASE_MARGIN))
         if not inBase then self:close() end
     else
         self:say(T("UI_BC_TooFar"))

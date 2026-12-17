@@ -216,11 +216,7 @@ function Sort.highlight(player, places, seconds)
         if p.ckey then
             local live = Scan.resolve(p.ckey)
             if live and live.object then
-                live.object:setHighlighted(pn, true, false)
-                live.object:setHighlightColor(pn, color)
-                live.object:setOutlineHighlight(pn, true)
-                live.object:setOutlineHighlightCol(pn, color)
-                lit[#lit + 1] = { object = live.object, pn = pn, untilMs = untilMs }
+                lit[#lit + 1] = { object = live.object, pn = pn, untilMs = untilMs, color = color }
                 n = n + 1
             end
         end
@@ -228,21 +224,34 @@ function Sort.highlight(player, places, seconds)
     return n
 end
 
-local function clearExpired()
+-- The game clears object highlights every frame unless they are drawn again (that is how its own
+-- container highlight works), so the outlined furniture is highlighted again each frame while it lasts.
+function Sort.outline(object, pn, color)
+    pcall(function()
+        object:setHighlighted(pn, true, true)
+        object:setHighlightColor(pn, color)
+        object:setOutlineHighlight(pn, true)
+        object:setOutlineHighlightCol(pn, color)
+    end)
+end
+
+local function drawLit()
     if #lit == 0 then return end
     local t = now()
     for i = #lit, 1, -1 do
         local l = lit[i]
         if t >= l.untilMs then
             pcall(function()
-                l.object:setHighlighted(l.pn, false)
+                l.object:setHighlighted(l.pn, false, false)
                 l.object:setOutlineHighlight(l.pn, false)
             end)
             table.remove(lit, i)
+        else
+            Sort.outline(l.object, l.pn, l.color)
         end
     end
 end
-Events.OnTick.Add(clearExpired)
+Events.OnPreUIDraw.Add(drawLit)
 
 function Sort.goTo(player, place)
     local sq = place and getCell():getGridSquare(place.x, place.y, place.z)

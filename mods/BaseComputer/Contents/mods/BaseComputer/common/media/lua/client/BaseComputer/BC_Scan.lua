@@ -59,6 +59,21 @@ function Scan.near(boxes, x, y, z, margin)
     return false
 end
 
+-- Inside the rectangle that holds all the base's areas, grown by `margin` (any floor): walking from one
+-- area to another, across the yard or the road between them, still counts as being in the base.
+function Scan.withinAll(boxes, x, y, margin)
+    local x1, y1, x2, y2
+    for _, b in ipairs(boxes or {}) do
+        x1 = x1 and math.min(x1, b.x1) or b.x1
+        y1 = y1 and math.min(y1, b.y1) or b.y1
+        x2 = x2 and math.max(x2, b.x2) or b.x2
+        y2 = y2 and math.max(y2, b.y2) or b.y2
+    end
+    if not x1 then return false end
+    margin = margin or 0
+    return x >= x1 - margin and x <= x2 + margin and y >= y1 - margin and y <= y2 + margin
+end
+
 function Scan.inside(boxes, x, y, z)
     for _, b in ipairs(boxes or {}) do
         if x >= b.x1 and x <= b.x2 and y >= b.y1 and y <= b.y2 and z >= b.z1 and z <= b.z2
