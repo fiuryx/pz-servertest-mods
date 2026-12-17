@@ -17,6 +17,7 @@ description=
 description=[b]Changelog[/b]
 description=[list]
 description=[*]1: first version.
+description=[*]2: clothes you were wearing are put back on once they are dry.
 description=[/list]
 tags=Build 42;Clothing/Armor;Multiplayer
 visibility=public

@@ -3,6 +3,8 @@
 require "TimedActions/ISHairDryClothing"
 local H = HairDryerClothes
 
+require "TimedActions/ISWearClothing"
+
 local function onDry(items, playerNum, toolType)
     local player = getSpecificPlayer(playerNum)
     local tool = H.findTool(player, toolType)
@@ -11,8 +13,12 @@ local function onDry(items, playerNum, toolType)
     for _, item in ipairs(ISInventoryPane.getActualItems(items)) do
         if instanceof(item, "Clothing") and item:getWetness() > 0 then
             ISInventoryPaneContextMenu.transferIfNeeded(player, item)
+            local worn = false
+            pcall(function() worn = player:isEquippedClothing(item) or item:isWorn() end)
             if player:isEquipped(item) then ISTimedActionQueue.add(ISUnequipAction:new(player, item, 50)) end
             ISTimedActionQueue.add(ISHairDryClothing:new(player, item, toolType))
+            -- it was being worn: put it back on once it is dry
+            if worn then ISTimedActionQueue.add(ISWearClothing:new(player, item, 50)) end
         end
     end
 end
