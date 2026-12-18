@@ -2939,5 +2939,18 @@
     "Tooltip_weapon_SkateboardDeck": "Tabla",
     "Tooltip_weapon_SkateboardTrucks": "Ejes",
     "Tooltip_weapon_SkateboardWheels": "Ruedas",
-    "Tooltip_weapon_TrunkBag": "Bolsa de portabultos"
+    "Tooltip_weapon_TrunkBag": "Bolsa de portabultos",
+    "Tooltip_craft_PingPongTableDesc": "Una mesa para jugar al ping-pong.<br>Se puede mejorar para jugar solo.",
+    "Tooltip_Play_NeedDrumstick": "Necesita una baqueta.",
+    "Tooltip_Play_NotSittedInstrument": "Primero tienes que sentarte.",
+    "Tooltip_Play_DrumKitIncomplete": "Batería incompleta o mal colocada.",
+    "Tooltip_Play_OrganIncomplete": "A este órgano le faltan piezas.",
+    "Tooltip_Play_DrumsWrongSpot": "Tienes que sentarte detrás del bombo (la pieza grande del centro).",
+    "Tooltip_Play_OrganWrongSpot": "Tienes que sentarte delante del teclado del órgano.",
+    "Tooltip_Play_SeatNotFacing": "El asiento no mira hacia el instrumento.",
+    "Tooltip_LSMP_AlreadyPartnerDancing": "Ya está bailando con otra persona",
+    "Tooltip_LSMP_DanceSkillNeeded": "Necesita Baile a nivel %1",
+    "Tooltip_SheetMusicNote": "Esta frágil partitura escrita a mano se deshará en polvo al usarla. <BREAK> Enseña 1 canción nueva. <BREAK> La canción que contiene solo se descubre al intentar leerla.",
+    "Tooltip_SheetMusicNote_NoSongs": "Ya conoces todas las canciones de este instrumento.",
+    "Tooltip_SheetMusicNote_NoSongsAtLevel": "Ya conoces todas las canciones de tu nivel actual."
 }

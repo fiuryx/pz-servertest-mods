@@ -8030,5 +8030,7 @@
     "UnfoldScooter": "Desplegar patinete",
     "FoldScooter": "Plegar patinete",
     "UnfoldScooterFlames": "Desplegar patinete",
-    "FoldScooterFlames": "Plegar patinete"
+    "FoldScooterFlames": "Plegar patinete",
+    "LS_PingPongTable": "Construir mesa de ping-pong",
+    "Build_LS_PingPongTable": "Mesa de ping-pong"
 }
