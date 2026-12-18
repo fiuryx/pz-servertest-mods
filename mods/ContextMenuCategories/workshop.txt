@@ -1,4 +1,5 @@
 version=1
+id=3858136939
 title=Context Menu Categories (B42)
 description=[h1]Context Menu Categories (B42)[/h1]
 description=Puts some order in the right-click menu. Mods add their options at the end and the game puts its own debug and admin options in the middle, so with many mods the menu becomes a long list. This mod sorts it by category, just before it is shown:
@@ -19,5 +20,5 @@ description=[b]Changelog[/b]
 description=[list]
 description=[*]1: first version.
 description=[/list]
-tags=Build 42;Multiplayer;Interface
+tags=Build 42;Interface;Multiplayer
 visibility=public
