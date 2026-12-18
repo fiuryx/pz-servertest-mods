@@ -30,7 +30,7 @@ local function setupOptions()
     options = PZAPI.ModOptions:create(MOD_ID, getText("UI_CMC_Title"))
     options:addTickBox("enabled", getText("UI_CMC_Enabled"), true, getText("UI_CMC_Enabled_tooltip"))
     options:addTickBox("frequent", getText("UI_CMC_Frequent"), true, getText("UI_CMC_Frequent_tooltip"))
-    options:addTickBox("titles", getText("UI_CMC_Titles"), true, getText("UI_CMC_Titles_tooltip"))
+    options:addTickBox("titles", getText("UI_CMC_Titles"), false, getText("UI_CMC_Titles_tooltip"))
 end
 setupOptions()
 
@@ -280,7 +280,7 @@ function CMC.sort(menu)
     for _, e in ipairs(list) do
         if e.g ~= "pinned" and not seen[e.g] then seen[e.g] = true; groups = groups + 1 end
     end
-    local titles = opt("titles", true) and groups > 1
+    local titles = opt("titles", false) and groups > 1
 
     local out = {}
     local last = nil
