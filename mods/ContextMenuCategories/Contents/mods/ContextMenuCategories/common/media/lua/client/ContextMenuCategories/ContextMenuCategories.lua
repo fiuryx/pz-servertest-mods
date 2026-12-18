@@ -112,7 +112,7 @@ end
 -- checked in this order; the first group with a match wins
 local RULES = {
     { "admin", fn = { "debug", "admin", "cheat", "tilereport", "removeitemtool" },
-        text = { "[debug", " debug", "admin", "(admin)" } },
+        text = { "debug", "depuracion", "cheat", "admin" } },
     { "quick", fn = { "walkto", "getup", "siton", "sitground", "sleep", "onrest" },
         text = { " andar hasta", " caminar hasta", " ir hasta", " levantarse", " sentarse", " dormir", " descansar",
             " walk to", " get up", " sit on", " sit ", " sleep", " rest " } },
@@ -127,7 +127,7 @@ local RULES = {
             "shear", "butcher", "slaughter", " pet ", " feed", "fishing", " fish", " trap", "chicken" } },
     { "build", fn = { "build", "dismantle", "disassemble", "scrap", "barricade", "plaster", "paint", "wallpaper",
             "destroy", "sledge", "demolish" },
-        text = { "construir", "desmontar", "desarmar", "barricad", "pintar", "escayol", "yeso", "papel pintado",
+        text = { "construir", "desmontar", "estructura", "structure", "colocacion libre", "free place", "desarmar", "barricad", "pintar", "escayol", "yeso", "papel pintado",
             "demoler", "destruir", "build", "dismantle", "disassemble", "barricade", "paint", "plaster",
             "destroy", "demolish", "scrap" } },
     { "craft", fn = { "craft", "recipe", "repair", "sew", "tailor", "rip", "forge", "smith", "entity" },
@@ -145,7 +145,7 @@ local RULES = {
             "radio", "television", "generator", "battery", "listen" },
         text = { "equip", "ponerse", "quitarse", "vestir", "leer", "abrir", "cerrar", "bloquear", "desbloquear",
             "encender", "apagar", "llenar", "vaciar", "verter", "lavar", "renombrar", "inspeccionar", "examinar",
-            "comprobar", "informacion", "insertar", "acoplar", "escuchar", "usar", " wear", " read", "open",
+            "comprobar", "informacion", "insertar", "acoplar", "escuchar", "usar", "configur", "ajustes", "settings", " wear", " read", "open",
             "close", " lock", "unlock", "turn on", "turn off", " fill", " empty", " pour", " wash", "rename",
             "inspect", " check", " info", "insert", "attach", "detach", " use", "listen" } },
 }

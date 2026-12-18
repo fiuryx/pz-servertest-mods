@@ -19,6 +19,7 @@ description=
 description=[b]Changelog[/b]
 description=[list]
 description=[*]1: first version.
+description=[*]2: debug and cheat options of mods also go last (their text in Spanish too); settings, RC structures and free placement go to their groups.
 description=[/list]
 tags=Build 42;Interface;Multiplayer
 visibility=public
