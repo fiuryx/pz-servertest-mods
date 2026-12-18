@@ -1,0 +1,21 @@
+{
+    "UI_CMC_Title": "Context Menu Categories",
+    "UI_CMC_Enabled": "Sort the right-click menu by category",
+    "UI_CMC_Enabled_tooltip": "Off: the menu keeps the game's order.",
+    "UI_CMC_Frequent": "Most used options at the top",
+    "UI_CMC_Frequent_tooltip": "Up to 3 options you have picked at least 3 times go to the very top. Remembered on this computer.",
+    "UI_CMC_Titles": "Group titles",
+    "UI_CMC_Titles_tooltip": "A grey line with the group's name before each group.",
+    "UI_CMC_Group_frequent": "Frequent",
+    "UI_CMC_Group_quick": "Quick actions",
+    "UI_CMC_Group_take": "Take and move",
+    "UI_CMC_Group_use": "Use and equip",
+    "UI_CMC_Group_consume": "Eat, drink and heal",
+    "UI_CMC_Group_craft": "Craft",
+    "UI_CMC_Group_build": "Build and dismantle",
+    "UI_CMC_Group_farm": "Farming and animals",
+    "UI_CMC_Group_vehicle": "Vehicles",
+    "UI_CMC_Group_general": "Other actions",
+    "UI_CMC_Group_mods": "Other mods",
+    "UI_CMC_Group_admin": "Admin and debug"
+}

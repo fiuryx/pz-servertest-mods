@@ -1,0 +1,5 @@
+name=Context Menu Categories (B42)
+id=ContextMenuCategories
+description=Sorts the right-click menu by category: your most used options first, then quick actions, take, use, eat and heal, craft, build, farming, vehicles, other mods, and debug/admin last.
+poster=poster.png
+versionMin=42.0
