@@ -3685,5 +3685,13 @@
     "ContextMenu_Duet_MrCrowley": "Mr. Crowley",
     "ContextMenu_Duet_AnotherOneBitesTheDust": "Another One Bites the Dust",
     "ContextMenu_Duet_DancingQueen": "Dancing Queen",
-    "ContextMenu_Duet_BohemianRhapsody": "Bohemian Rhapsody"
+    "ContextMenu_Duet_BohemianRhapsody": "Bohemian Rhapsody",
+    "ContextMenu_addToys": "Añadir adornos",
+    "ContextMenu_addGoodToys": "Añadir adornos navideños",
+    "ContextMenu_addTop": "Añadir remate",
+    "ContextMenu_addStarTop": "Añadir estrella",
+    "ContextMenu_addGarland": "Añadir guirnalda",
+    "ContextMenu_removeDeco": "Quitar todos los adornos",
+    "ContextMenu_DigOutChristmasTree": "Desenterrar árbol para Navidad",
+    "ContextMenu_CristmasTree": "Árbol de Navidad"
 }

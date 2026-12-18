@@ -8032,5 +8032,14 @@
     "UnfoldScooterFlames": "Desplegar patinete",
     "FoldScooterFlames": "Plegar patinete",
     "LS_PingPongTable": "Construir mesa de ping-pong",
-    "Build_LS_PingPongTable": "Mesa de ping-pong"
+    "Build_LS_PingPongTable": "Mesa de ping-pong",
+    "MakeGarland": "Fabricar guirnalda",
+    "MakeBeigePresentBox": "Fabricar caja de regalo beige",
+    "MakeGreenPresentBox": "Fabricar caja de regalo verde",
+    "MakeBluePresentBox": "Fabricar caja de regalo azul",
+    "MakeSantaHat": "Fabricar gorro de Papá Noel",
+    "MakeChristmasToysSet": "Fabricar juego de adornos navideños",
+    "MakeJunkTreeDecorations": "Fabricar juego de adornos",
+    "UnpackJunkTreeDecorations": "Desempaquetar juego de adornos",
+    "DestroyChristmasTree": "Destruir árbol de Navidad"
 }
