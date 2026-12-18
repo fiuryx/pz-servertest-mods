@@ -56,7 +56,7 @@ d.rounded_rectangle([90,730,934,800],12,fill=(60,40,44),outline=O,width=3)
 p.fit(512,765,'no such location "holsterbackb"',36,800,(230,120,110),'mm',bold=False)
 d.line([(150,767),(874,767)],fill=RED,width=4)
 p.band("BACK SLOT WORKS IN MULTIPLAYER","Build 42 · Multiplayer",color=ORANGE)
-p.save(M+'ExtraGunSlotMPFix/Contents/mods/ExtraGunSlotMPFix/42/poster.png',M+'ExtraGunSlotMPFix/preview.png')
+p.save(M+'ExtraGunSlotMPFix/Contents/mods/ExtraGunSlotMultiplayerFix/42/poster.png',M+'ExtraGunSlotMPFix/preview.png')
 
 # ---- Dynamic Tarps Fix
 p=Poster(); d=p.d; p.title("DYNAMIC TARPS","SERVER FIX",c2=ORANGE)
@@ -71,7 +71,7 @@ d.rounded_rectangle([90,730,934,800],12,fill=(60,40,44),outline=O,width=3)
 p.fit(512,765,"attempted index: Add of non-table: null",34,800,(230,120,110),'mm',bold=False)
 d.line([(130,767),(894,767)],fill=RED,width=4)
 p.band("NO MORE SERVER ERROR","Build 42 · Multiplayer",color=ORANGE)
-p.save(M+'DynamicTarpsFix/Contents/mods/DynamicTarpsFix/42/poster.png',M+'DynamicTarpsFix/preview.png')
+p.save(M+'DynamicTarpsFix/Contents/mods/DynamicTarpCoverServerFix/42/poster.png',M+'DynamicTarpsFix/preview.png')
 
 # ---- Take Any Amount Fix
 p=Poster(); d=p.d; p.title("TAKE ANY AMOUNT","FIX",c2=ORANGE)
@@ -104,4 +104,4 @@ d.arc([560,330,820,590],200,500,fill=GREEN,width=16); d.polygon([(800,400),(840,
 d.rectangle([640,410,740,510],fill=BLUE,outline=O,width=5); d.rectangle([660,410,720,445],fill=(220,225,235)); d.rectangle([655,470,725,510],fill=(220,225,235))
 p.fit(760,640,"kept after restarting",40,440,GREY,'ma')
 p.band("REMEMBERED","Saved per player · option in Options > Mods · Build 42",color=ORANGE)
-p.save(M+'ProxInvRememberForce/Contents/mods/ProxInvRememberForce/42/poster.png',M+'ProxInvRememberForce/preview.png')
+p.save(M+'ProxInvRememberForce/Contents/mods/ProximityInventoryRememberForce/42/poster.png',M+'ProxInvRememberForce/preview.png')

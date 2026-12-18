@@ -23,4 +23,4 @@ d.polygon([(445,420),(575,420),(600,640),(420,640)],fill=(200,175,120),outline=D
 d.line([(455,440),(565,440)],fill=DARK,width=6)
 d.ellipse([480,560,540,600],fill=(245,245,240),outline=DARK,width=2); d.ellipse([500,590,550,620],fill=(110,80,40),outline=DARK,width=2)
 p.band("CLEAN THE ANIMAL PENS","Into a bag or sack · Multiplayer",color=YEL)
-p.save('/home/claude/pzrepo/mods/AnimalPenCleanup/Contents/mods/AnimalPenCleanup/42/poster.png','/home/claude/pzrepo/mods/AnimalPenCleanup/preview.png')
+p.save('/home/claude/pzrepo/mods/RakeFeathersShovelDung/Contents/mods/RakeFeathersShovelDung/42/poster.png','/home/claude/pzrepo/mods/RakeFeathersShovelDung/preview.png')

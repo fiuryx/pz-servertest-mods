@@ -38,4 +38,4 @@ d.line([(452,548),(420,600),(410,650)],fill=DARK,width=6)
 for k in range(3):
     x=580+k*22; d.arc([x-8,505,x+8,535],90,270,fill=(230,230,230),width=4); d.arc([x-8,480,x+8,510],270,90,fill=(230,230,230),width=4)
 p.band("DRIES CLOTHES FAST","Needs electricity · Multiplayer",color=YEL)
-p.save('/home/claude/pzrepo/mods/HairDryerClothes/Contents/mods/HairDryerClothes/42/poster.png','/home/claude/pzrepo/mods/HairDryerClothes/preview.png')
+p.save('/home/claude/pzrepo/mods/HairDryerStraightenerClothesDrying/Contents/mods/HairDryerStraightenerClothesDrying/42/poster.png','/home/claude/pzrepo/mods/HairDryerStraightenerClothesDrying/preview.png')

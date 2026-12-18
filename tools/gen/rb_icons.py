@@ -1,5 +1,5 @@
 from PIL import Image, ImageDraw, ImageFont
-T='/home/claude/pzrepo/mods/RechargeableBatteries/Contents/mods/RechargeableBatteries/common/media/textures/'
+T='/home/claude/pzrepo/mods/ZombiecellRechargeableBatteries/Contents/mods/ZombiecellRechargeableBatteries/common/media/textures/'
 o=(18,18,20,255)
 COL={"A":(240,170,30),"B":(240,170,30),"C":(240,170,30),"D":(240,170,30)}
 def batt(d,x,y,w,h,c,S):

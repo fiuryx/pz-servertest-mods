@@ -2,7 +2,7 @@ import os, re, json, collections, glob, sys
 
 ROOT = '/home/claude/aud/x/ws'
 INI = '/mnt/user-data/outputs/cmc3/servertest.ini'
-PACK = '/home/claude/pzrepo/mods/TraduccionServerES/Contents/mods/TraduccionServerFiuRyES/common/media/lua/shared/Translate/ES/'
+PACK = '/home/claude/pzrepo/mods/MultipleTraduccionES/Contents/mods/TraduccionServerFiuRyES/common/media/lua/shared/Translate/ES/'
 VAN = '/home/claude/aud/x/game/media'
 GAMEVER = (42, 23)
 

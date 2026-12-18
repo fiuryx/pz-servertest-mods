@@ -48,4 +48,4 @@ for j,t in enumerate(["Rechargeable AA","4-slot charger","Real charge times","We
     T(645,440+j*62,"+ "+t,32,(240,240,232))
 d.rectangle(R([0,900,1024,1024]),fill=(240,170,30))
 T(512,962,"RECHARGEABLE BATTERIES",54,(30,30,25),"mm")
-im.resize((W,H),Image.LANCZOS).save('/home/claude/pzrepo/mods/RechargeableBatteries/poster_full.png')
+im.resize((W,H),Image.LANCZOS).save('/home/claude/pzrepo/mods/ZombiecellRechargeableBatteries/poster_full.png')

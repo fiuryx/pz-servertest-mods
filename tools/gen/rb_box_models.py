@@ -1,7 +1,7 @@
 # World models for the pack of 4 (blister lying flat) and the carton of 15 packs: one textured box each.
 # Atlas 256x256: top face (0..256, 0..128), front/back (0..256, 128..192), left/right (0..256, 192..256).
 from PIL import Image, ImageDraw, ImageFont
-M='/home/claude/pzrepo/mods/RechargeableBatteries/Contents/mods/RechargeableBatteries/common/media/'
+M='/home/claude/pzrepo/mods/ZombiecellRechargeableBatteries/Contents/mods/ZombiecellRechargeableBatteries/common/media/'
 F='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 o=(16,16,18); G=(46,90,60); GL=(66,118,82); Y=(240,170,30); YL=(255,205,90); SIL=(205,208,214); CLR=(222,232,226)
 S=4
