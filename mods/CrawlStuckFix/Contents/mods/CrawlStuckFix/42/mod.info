@@ -1,0 +1,6 @@
+name=Crawl - Stuck Fix (B42)
+id=CrawlStuckFix
+require=\Crawl
+description=After crawling under a vehicle the character could keep crawling forever. Now it always gets up: when it comes out from under the vehicle, when it cannot move forward, or after a safe maximum time.
+poster=poster.png
+versionMin=42.0

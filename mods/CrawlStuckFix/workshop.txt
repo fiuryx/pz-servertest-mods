@@ -1,0 +1,22 @@
+version=1
+title=Crawl - Stuck Fix (B42)
+description=[h1]Crawl - Stuck Fix (B42)[/h1]
+description=A small patch for [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3389681552]Crawl[/url].
+description=
+description=After crawling under a vehicle the character could keep crawling forever, sliding along the ground without getting up. Crawl only gets you up when you have counted as being under the vehicle and then left it, and only through the end of the getting-up animation; if you never count as under it, cannot move forward (something in the way, or the server keeps your position in Multiplayer) or that animation event never arrives, the crawl never ends.
+description=
+description=With this fix the crawl always ends:
+description=[list]
+description=[*]You get up if you have not moved forward for 2 seconds, or after 15 seconds of crawling (more than the longest trucks need).
+description=[*]If the getting-up animation does not finish the action, it ends by itself a few seconds later.
+description=[/list]
+description=How you start crawling and how you move are left as Crawl does them.
+description=
+description=Lua only, no Java. Multiplayer (client side). Requires Crawl. Safe to add or remove at any time.
+description=
+description=[b]Changelog[/b]
+description=[list]
+description=[*]1: first version.
+description=[/list]
+tags=Build 42;Multiplayer;Misc
+visibility=public

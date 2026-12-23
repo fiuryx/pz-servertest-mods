@@ -16,6 +16,7 @@ Cada carpeta se llama como el título del mod en el Workshop (sin espacios ni «
 | NeatRoccoAccessibilityColours | Neat Rocco's UI - Accessibility Colours | NeatRoccoAccessibilityColours | [3856089840](https://steamcommunity.com/sharedfiles/filedetails/?id=3856089840) |
 | BaseComputerInventory | Base Computer Inventory | BaseComputer | [3856175608](https://steamcommunity.com/sharedfiles/filedetails/?id=3856175608) |
 | BicycleTrunkMenuFix | Bicycle Trunk Menu Fix (B42) | BicycleTrunkMenuFix | [3856590945](https://steamcommunity.com/sharedfiles/filedetails/?id=3856590945) |
+| CrawlStuckFix | Crawl - Stuck Fix (B42) | CrawlStuckFix | (pendiente de subir) |
 | ContextMenuCategories | Context Menu Categories (B42) | ContextMenuCategories | [3858136939](https://steamcommunity.com/sharedfiles/filedetails/?id=3858136939) |
 | CleanAshesMPFix | Clean Ashes - MP Fix (B42) | CleanAshesMPFix | [3842384884](https://steamcommunity.com/sharedfiles/filedetails/?id=3842384884) |
 | ContainerButtonDrag | Container Button Drag (B42) | ContainerButtonDrag | [3842887376](https://steamcommunity.com/sharedfiles/filedetails/?id=3842887376) |
