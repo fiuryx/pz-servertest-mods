@@ -27,6 +27,7 @@ description=[*]3: click a binder's icon in the item list to see the books inside
 description=[*]4: Book Binders is now also the base for other binders: Media Binders adds a CD binder and a VHS box with the same colours, weight saving and item list rows.
 description=[*]5: maps fit in binders too (10 per binder, like magazines).
 description=[*]6: the books shown under an open binder are indented (smaller icon and a guide line), also with CleanUI, so it is clear they are inside it.
+description=[*]7: works with Better Sorting, which changes the items' categories (books, magazines, recipe magazines, skill books and paper are still recognised; photos and postcards stay out).
 description=[/list]
 tags=Build 42;Misc;Multiplayer
 visibility=public

@@ -39,6 +39,16 @@ end
 
 local CATEGORIES = { Literature = true, SkillBook = true, RecipeResource = true }
 
+-- Better Sorting (BetterSortCC) changes the items' own categories to its short names: LitE (books, magazines,
+-- comics... and also photos and postcards), LitR (recipe magazines), LitS (skill books), LitW (paper and things
+-- to write on, with pens and markers, which are not literature and so never go in). LitC (maps) is not needed:
+-- maps are accepted as maps.
+local SHORT_CATEGORIES = { LitE = true, LitR = true, LitS = true, LitW = true }
+local function notPaperByName(item)
+    local t = item:getType() or ""
+    return string.find(t, "Photo", 1, true) ~= nil or string.find(t, "Postcard", 1, true) ~= nil
+end
+
 local NOT_BOOKS = {
     ["Base.BookBinder"] = true,
 }
@@ -51,6 +61,7 @@ local function acceptedCategory(item)
     for _, cat in ipairs(cats) do
         if cat and cat ~= "" then
             if CATEGORIES[cat] then return true end
+            if SHORT_CATEGORIES[cat] then return not notPaperByName(item) end
             for name in pairs(CATEGORIES) do
                 if string.find(cat, name, 1, true) then return true end
             end
