@@ -15668,5 +15668,9 @@
     "IGUI_Knox_Menu_Town_Irvington": "Irvington",
     "IGUI_Knox_Menu_Town_Ekron": "Ekron",
     "IGUI_Knox_Menu_Town_EchoCreek": "Echo Creek",
-    "IGUI_Knox_Menu_Town_FallasLake": "Fallas Lake"
+    "IGUI_Knox_Menu_Town_FallasLake": "Fallas Lake",
+    "IGUI_ItemCat_Medical": "Primeros auxilios",
+    "IGUI_ItemCat_Bulldog": "Bulldog",
+    "IGUI_ItemCat_MaleBody": "Higiene",
+    "IGUI_ItemCat_TuningService": "Tuning"
 }
