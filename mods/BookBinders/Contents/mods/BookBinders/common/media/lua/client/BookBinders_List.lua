@@ -38,6 +38,7 @@ local function expandList(pane)
     if not pane.itemslist then return end
     pane.bbOpen = pane.bbOpen or {}
     pane.bbWatch = {}
+    pane.bbChildIds = {}
     local out = {}
     for _, v in ipairs(pane.itemslist) do
         if not v.bbChildOf then
@@ -62,6 +63,7 @@ local function expandList(pane)
                             bbChildOf = binder,
                         }
                         pane.collapsed[name] = true
+                        pane.bbChildIds[book:getID()] = true
                         table.insert(out, g)
                     end
                 end
@@ -113,6 +115,30 @@ local function install()
         return origDown(self, x, y)
     end
 
+    -- Books shown under an open binder: their icon is drawn smaller and moved to the right, with a guide line in
+    -- front, like the items of an open stack, so it is clear they are inside the binder. Done where the list draws
+    -- the icon, so it works with the vanilla list and with CleanUI's.
+    if ISInventoryItem and type(ISInventoryItem.renderItemIcon) == "function" and not BBL.iconWrapped then
+        BBL.iconWrapped = true
+        local origIcon = ISInventoryItem.renderItemIcon
+        ISInventoryItem.renderItemIcon = function(self, item, x, y, alpha, w, h, ...)
+            local ids = type(self) == "table" and self.bbChildIds
+            if ids and w and h and item and self.mode ~= "icons" then
+                local ok, isChild = pcall(function() return ids[item:getID()] == true end)
+                if ok and isChild then
+                    local indent = math.floor(w * 0.35)
+                    local ok2 = pcall(function()
+                        local mid = y + h / 2
+                        self:drawRect(x + 2, y - 2, 1, h / 2 + 2, 0.6, 0.8, 0.8, 0.8)
+                        self:drawRect(x + 2, mid, indent - 3, 1, 0.6, 0.8, 0.8, 0.8)
+                    end)
+                    return origIcon(self, item, x + indent, y + indent / 2, alpha, w - indent, h - indent, ...)
+                end
+            end
+            return origIcon(self, item, x, y, alpha, w, h, ...)
+        end
+    end
+
     -- Keep the open binders up to date when books go in or out.
     local origPre = ISInventoryPane.prerender
     function ISInventoryPane:prerender()
@@ -127,7 +153,7 @@ local function install()
         return origPre(self)
     end
 
-    -- Arrow on binder rows and a guide line in front of their books.
+    -- Arrow on binder rows.
     local origRender = ISInventoryPane.render
     function ISInventoryPane:render()
         origRender(self)
@@ -147,10 +173,6 @@ local function install()
                             local open = self.bbOpen and self.bbOpen[v.bbBinder:getID()]
                             local tex = open and self.treeexpicon or self.treecolicon
                             self:drawTextureScaled(tex, xPos, top + (self.itemHgt - 15) / 2, size, size, 1, 1, 1, 0.9)
-                        elseif v.bbChildOf then
-                            local cx = xPos + size / 2
-                            self:drawRect(cx, top, 1, self.itemHgt, 0.6, 0.8, 0.8, 0.8)
-                            self:drawRect(cx, top + self.itemHgt / 2, size / 2 + 2, 1, 0.6, 0.8, 0.8, 0.8)
                         end
                     end
                 end
