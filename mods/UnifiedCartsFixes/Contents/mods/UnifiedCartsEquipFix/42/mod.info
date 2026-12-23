@@ -1,6 +1,6 @@
 name=Unified Carts - Fixes (B42)
 id=UnifiedCartsEquipFix
 require=\UnifiedCarts
-description=Fixes for Unified Carts in multiplayer. On a dedicated server, taking or putting down a cart could fail halfway and duplicate it; the hand changes are now protected and the action always finishes. The hand wagon no longer spawns inside trailer park homes: it goes to sheds, storage units and junkyards, and trailer homes get rolling suitcases instead.
+description=Protects the game's own unequip action on dedicated servers, so letting go of a cart or another heavy item can no longer duplicate it. The take/drop and spawn fixes are part of Unified Carts since 0.85.1.
 poster=poster.png
 versionMin=42.0

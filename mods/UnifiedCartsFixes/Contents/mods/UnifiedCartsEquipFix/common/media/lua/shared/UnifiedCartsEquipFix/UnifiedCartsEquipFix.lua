@@ -1,7 +1,9 @@
 -- On the server, changing what a character holds (setPrimaryHandItem / setSecondaryHandItem) can throw an engine
 -- error ("Cannot assign field callFrame") from inside a timed action's complete(). The action is then reported as
 -- failed after it already moved the item, so the client keeps the cart on the floor while the server has it in the
--- inventory: the cart is duplicated. Here every hand change is protected and the action always finishes.
+-- inventory: the cart is duplicated. Unified Carts protects its own take and drop since 0.85.1; what is left here is the
+-- game's own unequip action (letting go of a cart or any other heavy item), with every hand change protected so the
+-- action always finishes.
 UnifiedCartsEquipFix = UnifiedCartsEquipFix or {}
 local F = UnifiedCartsEquipFix
 
@@ -28,75 +30,6 @@ F.setHand = setHand
 local function safe(what, fn)
     local ok, err = pcall(fn)
     if not ok then log(what, err) end
-end
-
-local function installCarts()
-    if not ISUnifiedCartTake or not ISUnifiedCartDrop or not UnifiedCarts then return false end
-    if ISUnifiedCartTake._EquipFix then return true end
-    ISUnifiedCartTake._EquipFix = true
-
-    local liftFromFloor = ISUnifiedCartTake.liftFromFloor
-    local carried = ISUnifiedCartDrop.carried
-    if not liftFromFloor or not carried then
-        print("[UnifiedCartsEquipFix] Unified Carts changed, fix not applied")
-        return true
-    end
-
-    -- Floor -> both hands (same steps as Unified Carts 0.84.15, hand changes protected)
-    ISUnifiedCartTake.toHands = function(character, world, mode)
-        local item = world and world:getItem()
-        local square = world and world:getSquare()
-        if not square or not UnifiedCarts.isCart(item) then return nil end
-        if mode and not UnifiedCarts.setMovementMode(item, mode) then return nil end
-        if UnifiedCarts.Hitch then UnifiedCarts.Hitch.revealItem(item) end
-
-        local held = character:getPrimaryHandItem()
-        if (held or character:getSecondaryHandItem()) and forceDropHeavyItems then
-            safe("forceDropHeavyItems", function() forceDropHeavyItems(character) end)
-            if UnifiedCarts.isCart(held) and held:getContainer() == nil then UnifiedCarts.updateModel(held) end
-        end
-
-        liftFromFloor(square, world, item)
-
-        local inv = character:getInventory()
-        inv:AddItem(item)
-        sendAddItemToContainer(inv, item)
-        setHand(character, true, item)
-        setHand(character, false, item)
-        safe("updateModel", function() UnifiedCarts.updateModel(item) end)
-        safe("applyCartPose", function() UnifiedCarts.applyCartPose(character, item) end)
-        if isServer() then safe("sendEquip", function() sendEquip(character) end) end
-        if ISInventoryPage then ISInventoryPage.renderDirty = true end
-        if UnifiedCarts.Mounts then UnifiedCarts.Mounts.refreshSoon(character) end
-        return item
-    end
-
-    -- Hands/inventory -> floor
-    ISUnifiedCartDrop.putDown = function(character, cart)
-        if not character or not cart then return false end
-        if not carried(character, cart) then return false end
-        local square = character:getCurrentSquare()
-        if not square then return false end
-
-        local placed = square:AddWorldInventoryItem(cart, 0.5, 0.5, 0.0, false)
-        if not placed then return false end
-        local world = placed.getWorldItem and placed:getWorldItem() or placed
-        if world and world.transmitCompleteItemToClients then world:transmitCompleteItemToClients() end
-
-        if character:getPrimaryHandItem() == cart then setHand(character, true, nil) end
-        if character:getSecondaryHandItem() == cart then setHand(character, false, nil) end
-        safe("clearCartPose", function() UnifiedCarts.clearCartPose(character) end)
-        safe("resetEquippedHandsModels", function() character:resetEquippedHandsModels() end)
-        if isServer() then safe("sendEquip", function() sendEquip(character) end) end
-        character:getInventory():Remove(cart)
-        sendRemoveItemFromContainer(character:getInventory(), cart)
-        safe("updateModel", function() UnifiedCarts.updateModel(cart) end)
-        if UnifiedCarts.Mounts then UnifiedCarts.Mounts.refreshSoon(character) end
-        if ISInventoryPage then ISInventoryPage.renderDirty = true end
-        return true
-    end
-    print("[UnifiedCartsEquipFix] cart take/drop protected")
-    return true
 end
 
 local function installUnequip()
@@ -135,10 +68,7 @@ end
 
 local function install()
     pcall(require, "TimedActions/ISUnequipAction")
-    pcall(require, "TimedActions/ISUnifiedCartTake")
-    pcall(require, "TimedActions/ISUnifiedCartDrop")
     installUnequip()
-    installCarts()
 end
 
 install()
