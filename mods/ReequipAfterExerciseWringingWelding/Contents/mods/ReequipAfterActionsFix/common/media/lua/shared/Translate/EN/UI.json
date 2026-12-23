@@ -1,7 +1,7 @@
 {
     "UI_RAAF_Title": "Re-equip After Exercise and Wringing",
     "UI_RAAF_Exercise": "After exercising",
-    "UI_RAAF_Exercise_tooltip": "Put back the bags, vests and hand items that exercising took off.",
+    "UI_RAAF_Exercise_tooltip": "Put back the bags, vests and hand items that exercising took off (also after yoga and meditation from Lifestyle).",
     "UI_RAAF_Wring": "After wringing clothes",
     "UI_RAAF_Wring_tooltip": "Wear again the clothes you were wearing when you wrung them.",
     "UI_RAAF_Mask": "After using the welding mask",

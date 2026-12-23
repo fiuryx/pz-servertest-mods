@@ -1,4 +1,5 @@
 -- Re-equip After Exercise and Wringing
+-- (also yoga and meditation from Lifestyle, which take your bags off on their own)
 -- Each part can be turned off in Options > Mods.
 --
 -- Exercise: the fitness window takes your bags off (and the items in your hands) and should put them back when
@@ -207,6 +208,57 @@ local function restoreHeadGear(player)
     end
 end
 
+-- Lifestyle (yoga and meditation): its menu takes your worn bags off before the action (unless its sandbox
+-- option keeps them on) and never puts them back. The bags worn when the option is chosen are remembered by ID
+-- (in multiplayer the item object can be replaced when the server syncs the inventory) and worn again once the
+-- action queue has stayed empty for a moment (the action ended, was finished or was cancelled).
+local lsState = {}
+local lsPending = false
+
+local function rememberBags(player, what)
+    if not enabled("exercise") or not player then return end
+    local ids, n = {}, 0
+    local worn = player:getWornItems()
+    for i = 0, worn:size() - 1 do
+        local item = worn:get(i):getItem()
+        if item and instanceof(item, "InventoryContainer") then ids[item:getID()] = true; n = n + 1 end
+    end
+    if n == 0 then return end
+    lsState[player:getPlayerNum()] = { player = player, ids = ids, idle = 0, what = what }
+    lsPending = true
+    log(what .. ": will put back " .. n .. " bag(s)")
+end
+
+local function restoreBags(player)
+    local n = player:getPlayerNum()
+    local st = lsState[n]
+    if not st or st.player ~= player then return end
+    if queueLength(player) > 0 then st.idle = 0 return end
+    st.idle = st.idle + 1
+    if st.idle < 30 then return end
+    lsState[n] = nil
+    lsPending = hasEntries(lsState)
+    local inv, count = player:getInventory(), 0
+    for id in pairs(st.ids) do
+        local item = inv:getItemById(id)
+        if item and not player:isEquippedClothing(item) then
+            ISInventoryPaneContextMenu.wearItem(item, n)
+            count = count + 1
+        end
+    end
+    if count > 0 then log(st.what .. ": putting back " .. count .. " bag(s)") end
+end
+
+local function wrapLifestyle(option, what)
+    if not option or type(option.onAction) ~= "function" or option._RAAF then return end
+    option._RAAF = true
+    local orig = option.onAction
+    option.onAction = function(worldobjects, self, thisPlayer, ...)
+        pcall(rememberBags, thisPlayer, what)
+        return orig(worldobjects, self, thisPlayer, ...)
+    end
+end
+
 local function queueEmpty(player)
     local q = ISTimedActionQueue.getTimedActionQueue(player)
     return not q or not q.queue or #q.queue == 0
@@ -288,6 +340,11 @@ local function install()
             return o
         end
     end
+    -- Lifestyle: yoga and meditation (the menu reads option.onAction each time it is built)
+    if ZenWellnessContextMenu and ZenWellnessContextMenu.Options then
+        wrapLifestyle(ZenWellnessContextMenu.Options.Yoga, "yoga")
+        wrapLifestyle(ZenWellnessContextMenu.Options.Meditation, "meditation")
+    end
     if ISWearClothing and not ISWearClothing._RAAF then
         ISWearClothing._RAAF = true
         local origStart = ISWearClothing.start
@@ -304,4 +361,5 @@ Events.OnPlayerUpdate.Add(function(player)
     if fitPending[player:getPlayerNum()] then pcall(pollExercise, player) end
     if maskPending then pcall(restoreHeadGear, player) end
     if wrungPending then pcall(restoreWrung, player) end
+    if lsPending then pcall(restoreBags, player) end
 end)
