@@ -1,14 +1,14 @@
+-- Inventory Desync Fix - safe unequip (from "Unified Carts - Fixes", now merged here)
 -- On the server, changing what a character holds (setPrimaryHandItem / setSecondaryHandItem) can throw an engine
 -- error ("Cannot assign field callFrame") from inside a timed action's complete(). The action is then reported as
--- failed after it already moved the item, so the client keeps the cart on the floor while the server has it in the
--- inventory: the cart is duplicated. Unified Carts protects its own take and drop since 0.85.1; what is left here is the
--- game's own unequip action (letting go of a cart or any other heavy item), with every hand change protected so the
--- action always finishes.
-UnifiedCartsEquipFix = UnifiedCartsEquipFix or {}
-local F = UnifiedCartsEquipFix
+-- failed after it already moved the item, so the client and the server disagree about where the item is (for a heavy
+-- item such as a cart: on the floor for one, in the inventory for the other, a duplicate). The game's own unequip
+-- action is copied here unchanged (vanilla 42.23) with every hand change protected, so the action always finishes.
+InventoryDesyncFix = InventoryDesyncFix or {}
+local IDF = InventoryDesyncFix
 
 local function log(what, err)
-    print("[UnifiedCartsEquipFix] " .. what .. ": " .. tostring(err))
+    print("[InventoryDesyncFix] " .. what .. ": " .. tostring(err))
 end
 
 -- set a hand and make sure it holds what we asked for
@@ -25,7 +25,7 @@ local function setHand(chr, primary, item)
         end)
     end
 end
-F.setHand = setHand
+IDF.setHand = setHand
 
 local function safe(what, fn)
     local ok, err = pcall(fn)
@@ -33,9 +33,9 @@ local function safe(what, fn)
 end
 
 local function installUnequip()
-    if not ISUnequipAction or ISUnequipAction._EquipFix then return end
-    ISUnequipAction._EquipFix = true
-    -- vanilla 42.22 complete(), hand changes protected
+    if not ISUnequipAction or ISUnequipAction._IDFSafeUnequip then return end
+    ISUnequipAction._IDFSafeUnequip = true
+    -- vanilla 42.23 complete(), hand changes protected
     function ISUnequipAction:complete()
         local chr, item = self.character, self.item
         chr:removeWornItem(item)
@@ -63,7 +63,7 @@ local function installUnequip()
         if isClient() then ISInventoryPage.renderDirty = true end
         return true
     end
-    print("[UnifiedCartsEquipFix] unequip protected")
+    print("[InventoryDesyncFix] safe unequip installed")
 end
 
 local function install()

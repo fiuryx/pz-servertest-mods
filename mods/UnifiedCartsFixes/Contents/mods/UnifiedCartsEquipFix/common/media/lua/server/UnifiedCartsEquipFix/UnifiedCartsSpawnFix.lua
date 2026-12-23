@@ -1,2 +1,0 @@
--- Unified Carts - Fixes: the spawn fix was removed in version 3. Unified Carts does it itself since 0.85.1
--- (hand wagons in sheds, storage units and garages; rolling suitcases only in trailer bedrooms).
