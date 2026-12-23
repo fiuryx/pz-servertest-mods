@@ -34,7 +34,7 @@ for i,c in enumerate(cols):
     t=t.rotate(90,expand=True); im.paste(t,(int((x+45)*S),int((band+22)*S)),t)
 im.resize((W,H),Image.LANCZOS).save('/mnt/user-data/outputs/pilas/concepto_pila_zombiecell.png')
 # 32px icons
-T2='/home/claude/pzrepo/mods/ZombiecellRechargeableBatteries/Contents/mods/ZombiecellRechargeableBatteries/common/media/textures/'
+T2='/home/claude/pzrepo/mods/ZombiecellRechargeableBatteries/Contents/mods/RechargeableBatteries/common/media/textures/'
 names=[""]
 for n,c in zip(names,cols):
     s=8; ic=Image.new('RGBA',(32*s,32*s),(0,0,0,0)); dd=ImageDraw.Draw(ic); oo=o+(255,)

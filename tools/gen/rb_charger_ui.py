@@ -48,6 +48,6 @@ im.resize((W,H),Image.LANCZOS).save('/mnt/user-data/outputs/pilas/interfaz_carga
 # 32px icon
 S=8; ic=Image.new('RGBA',(32*S,32*S),(0,0,0,0)); di=ImageDraw.Draw(ic)
 draw(di,S,1,5,30,22,text=False)
-ic.resize((32,32),Image.LANCZOS).save('/home/claude/pzrepo/mods/ZombiecellRechargeableBatteries/Contents/mods/ZombiecellRechargeableBatteries/common/media/textures/Item_RechargeableBatteryCharger.png')
+ic.resize((32,32),Image.LANCZOS).save('/home/claude/pzrepo/mods/ZombiecellRechargeableBatteries/Contents/mods/RechargeableBatteries/common/media/textures/Item_RechargeableBatteryCharger.png')
 ic.resize((128,128),Image.LANCZOS).resize((128,128)).save('/tmp/ic.png')
-Image.open('/home/claude/pzrepo/mods/ZombiecellRechargeableBatteries/Contents/mods/ZombiecellRechargeableBatteries/common/media/textures/Item_RechargeableBatteryCharger.png').resize((128,128),Image.NEAREST).save('/tmp/ic32.png')
+Image.open('/home/claude/pzrepo/mods/ZombiecellRechargeableBatteries/Contents/mods/RechargeableBatteries/common/media/textures/Item_RechargeableBatteryCharger.png').resize((128,128),Image.NEAREST).save('/tmp/ic32.png')

@@ -6,6 +6,18 @@ option SecurityDoorCards.Enabled
 	page = SecurityDoorCards, translation = SecurityDoorCards_Enabled,
 }
 
+option SecurityDoorCards.AllowIDCard
+{
+	type = boolean, default = true,
+	page = SecurityDoorCards, translation = SecurityDoorCards_AllowIDCard,
+}
+
+option SecurityDoorCards.AllowCameraFilm
+{
+	type = boolean, default = true,
+	page = SecurityDoorCards, translation = SecurityDoorCards_AllowCameraFilm,
+}
+
 option SecurityDoorCards.AllowCreditCard
 {
 	type = boolean, default = true,

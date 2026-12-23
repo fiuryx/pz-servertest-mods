@@ -2,7 +2,7 @@
 from PIL import Image, ImageDraw, ImageFont
 import sys
 F='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
-T='/home/claude/pzrepo/mods/ZombiecellRechargeableBatteries/Contents/mods/ZombiecellRechargeableBatteries/common/media/textures/'
+T='/home/claude/pzrepo/mods/ZombiecellRechargeableBatteries/Contents/mods/RechargeableBatteries/common/media/textures/'
 o=(18,18,20,255); G=(46,90,60,255); GT=(66,118,82,255); GS=(34,66,44,255); Y=(240,170,30,255); YS=(196,132,18,255)
 def carton(size, text=True):
     S=size/32.0

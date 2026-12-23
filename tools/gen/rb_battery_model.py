@@ -3,7 +3,7 @@
 # end disc in the bottom-left corner.
 import math
 from PIL import Image, ImageDraw, ImageFont
-M='/home/claude/pzrepo/mods/ZombiecellRechargeableBatteries/Contents/mods/ZombiecellRechargeableBatteries/common/media/'
+M='/home/claude/pzrepo/mods/ZombiecellRechargeableBatteries/Contents/mods/RechargeableBatteries/common/media/'
 F='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 o=(16,16,18); Y=(240,170,30); YL=(255,205,90); YD=(200,135,20); SIL=(205,208,214); SILD=(150,154,160)
 S=4; W,H=256,128

@@ -7611,8 +7611,8 @@
     "Sandbox_SecurityDoorCards_AllowCreditCard_tooltip": "Se puede usar una tarjeta de crédito para forzar puertas de seguridad.",
     "Sandbox_SecurityDoorCards_AllowStolenCard": "Sirve la tarjeta de crédito robada",
     "Sandbox_SecurityDoorCards_AllowStolenCard_tooltip": "Se puede usar una tarjeta de crédito robada para forzar puertas de seguridad.",
-    "Sandbox_SecurityDoorCards_AllowBadge": "Sirve la placa identificativa",
-    "Sandbox_SecurityDoorCards_AllowBadge_tooltip": "Se puede usar una placa identificativa para forzar puertas de seguridad.",
+    "Sandbox_SecurityDoorCards_AllowBadge": "Sirve la placa",
+    "Sandbox_SecurityDoorCards_AllowBadge_tooltip": "Se puede usar una placa (de policía o con cordón) para forzar puertas de seguridad.",
     "Sandbox_SecurityDoorCards_AllowPaperclip": "También sirve el clip",
     "Sandbox_SecurityDoorCards_AllowPaperclip_tooltip": "También se puede usar un clip en las puertas de seguridad (solo si no hay ninguna tarjeta).",
     "Sandbox_SecurityDoorCards_RequireScrewdriver": "Hace falta destornillador",
@@ -8156,5 +8156,9 @@
     "Sandbox_LiveToFight_NoRescueBitten": "Sin rescate en caso de infección",
     "Sandbox_LiveToFight_NoRescueBitten_tooltip": "Vuelve el mod más severo. Nadie salva a un personaje que lleve la infección: caer infectado supone una muerte real.",
     "Sandbox_LiveToFight_SkipBlackScreen": "Enter avanza la pantalla negra",
-    "Sandbox_LiveToFight_SkipBlackScreen_tooltip": "Pulsa Enter para saltar las frases al morir, durante el trayecto y los martillazos. Lo sucedido y las horas transcurridas se mantendrán igual; el diario seguirá contando todo."
+    "Sandbox_LiveToFight_SkipBlackScreen_tooltip": "Pulsa Enter para saltar las frases al morir, durante el trayecto y los martillazos. Lo sucedido y las horas transcurridas se mantendrán igual; el diario seguirá contando todo.",
+    "Sandbox_SecurityDoorCards_AllowIDCard": "Sirve el documento de identidad",
+    "Sandbox_SecurityDoorCards_AllowIDCard_tooltip": "Se puede usar un documento de identidad (también robado o en blanco) para forzar puertas de seguridad. Se usan antes que las demás tarjetas.",
+    "Sandbox_SecurityDoorCards_AllowCameraFilm": "Sirve el carrete de película",
+    "Sandbox_SecurityDoorCards_AllowCameraFilm_tooltip": "Se puede usar un carrete de película para forzar puertas de seguridad, también las de teclado: la tira de película desliza el pestillo."
 }

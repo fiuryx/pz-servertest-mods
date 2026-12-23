@@ -1,15 +1,22 @@
 -- Simple Lockpicking - Security Door Cards (B42)
 -- Security doors are the doors whose tile has the "forceLocked" property (military bases, prisons,
 -- hospitals...): the game always keeps them locked and gives them 2000 health. Simple Lockpicking
--- picks every door with a paperclip; with this add-on security doors need a card instead (credit card,
--- stolen credit card or ID badge, each one can be turned off in the sandbox options). Cards on the
+-- picks every door with a paperclip; with this add-on security doors need a card instead (ID card,
+-- camera film, credit card, stolen credit card or badge, each one can be turned off in the sandbox options). Cards on the
 -- Survival Key Ring are found too. Normal doors and vehicles are left to Simple Lockpicking.
 SecurityDoorCards = SecurityDoorCards or {}
 local SDC = SecurityDoorCards
 
+-- ID cards first: they are the ones a player misses least if one snaps
 SDC.CARDS = {
-    { type = "Base.CreditCard", option = "AllowCreditCard" },
+    { type = "Base.IDcard_Stolen", option = "AllowIDCard" },
+    { type = "Base.IDcard", option = "AllowIDCard" },
+    { type = "Base.IDcard_Male", option = "AllowIDCard" },
+    { type = "Base.IDcard_Female", option = "AllowIDCard" },
+    { type = "Base.IDcard_Blank", option = "AllowIDCard" },
+    { type = "Base.CameraFilm", option = "AllowCameraFilm" },
     { type = "Base.CreditCard_Stolen", option = "AllowStolenCard" },
+    { type = "Base.CreditCard", option = "AllowCreditCard" },
     { type = "Base.Badge", option = "AllowBadge" },
 }
 

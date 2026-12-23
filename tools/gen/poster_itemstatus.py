@@ -47,7 +47,7 @@ bars(x,y,[(0.65,(150,115,240))])
 # 7 battery: shrinking bar
 x,y=tile(1,2,"Battery wear")
 try:
-    b=Image.open('/home/claude/pzrepo/mods/ZombiecellRechargeableBatteries/Contents/mods/ZombiecellRechargeableBatteries/common/media/textures/Item_RechargeableBattery.png').resize((128,128),Image.NEAREST)
+    b=Image.open('/home/claude/pzrepo/mods/ZombiecellRechargeableBatteries/Contents/mods/RechargeableBatteries/common/media/textures/Item_RechargeableBattery.png').resize((128,128),Image.NEAREST)
     p.im.paste(b,(int(x+21),int(y+6)),b)
 except Exception: pass
 d.rectangle([x+12+(TILE-24)*0.55,y+TILE-32,x+TILE-12,y+TILE-14],fill=(40,42,48))

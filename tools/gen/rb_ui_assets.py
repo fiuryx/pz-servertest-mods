@@ -4,7 +4,7 @@ import importlib.util
 spec=importlib.util.spec_from_file_location("ui","/home/claude/gen/rb_charger_ui.py")
 src=open('/home/claude/gen/rb_charger_ui.py').read().split("# big UI image")[0]
 ns={}; exec(src,ns)
-U='/home/claude/pzrepo/mods/ZombiecellRechargeableBatteries/Contents/mods/ZombiecellRechargeableBatteries/common/media/ui/RechargeableBatteries/'
+U='/home/claude/pzrepo/mods/ZombiecellRechargeableBatteries/Contents/mods/RechargeableBatteries/common/media/ui/RechargeableBatteries/'
 S=2
 # panel background: 600x420 at scale 0.75 -> 450x315, empty LCD (no bars/LEDs drawn: fill None) and empty slots
 W,H=450,315

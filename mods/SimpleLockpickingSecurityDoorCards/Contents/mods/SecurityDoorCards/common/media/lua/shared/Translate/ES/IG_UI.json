@@ -1,7 +1,7 @@
 {
-    "IGUI_SDC_NeedCard": "Necesito una tarjeta de crédito o una placa identificativa.",
-    "IGUI_SDC_NeedCardAndScrew": "Necesito una tarjeta y un destornillador.",
+    "IGUI_SDC_NeedCard": "Necesito una tarjeta o un trozo de película: un documento de identidad, un carrete de película, una tarjeta de crédito o una placa.",
+    "IGUI_SDC_NeedCardAndScrew": "Necesito una tarjeta o un carrete de película, y un destornillador.",
     "IGUI_SDC_Unlocked": "¡Abierta!",
     "IGUI_SDC_Fail": "La cerradura no ha cedido. Debería intentarlo de nuevo.",
-    "IGUI_SDC_CardBroke": "La tarjeta se ha partido."
+    "IGUI_SDC_CardBroke": "Se ha partido y se ha perdido."
 }

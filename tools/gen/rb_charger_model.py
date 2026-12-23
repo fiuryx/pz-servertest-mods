@@ -1,7 +1,7 @@
 # Low-poly world model of the charger: one box (14 x 10 x 3.5 cm) with a texture atlas.
 # Top face: 256x180 area; front/back: 256x40; left/right: 180x40 (atlas 256x256).
 from PIL import Image, ImageDraw
-M='/home/claude/pzrepo/mods/ZombiecellRechargeableBatteries/Contents/mods/ZombiecellRechargeableBatteries/common/media/'
+M='/home/claude/pzrepo/mods/ZombiecellRechargeableBatteries/Contents/mods/RechargeableBatteries/common/media/'
 o=(16,16,18); BODY=(36,38,42); BODY_L=(58,61,68); BODY_D=(24,25,28); YEL=(240,170,30); LCD=(178,196,186)
 S=4; A=256
 tex=Image.new('RGB',(A*S,A*S),BODY); d=ImageDraw.Draw(tex)

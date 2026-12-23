@@ -3,7 +3,7 @@ sys.path.insert(0,'.')
 exec(open('audit.py').read().split('# translations')[0])   # get active, walk
 B=open('x/ws/3830018449/mods/BetterContextMenuIcons/42/media/lua/client/BetterContextMenuIcons.lua').read()
 bkeys=set(re.findall(r'\b((?:ContextMenu|IGUI|UI|Tooltip)_[A-Za-z0-9_]+)\b',B))
-E=open('/home/claude/pzrepo/mods/BetterContextMenuIconsExtension/Contents/mods/BetterContextMenuIconsExtension/common/media/lua/client/BCMIExtension/BCMIExtension.lua').read()
+E=open('/home/claude/pzrepo/mods/BetterContextMenuIconsExtension/Contents/mods/BCMIExtension/common/media/lua/client/BCMIExtension/BCMIExtension.lua').read()
 ekeys=set(re.findall(r'^\s*\[?"?([A-Za-z][A-Za-z0-9_]+)"?\]?\s*=\s*\{',E,re.M))
 covered=bkeys|ekeys
 call=re.compile(r':(addOption|addOptionOnTop|insertOptionAfter|insertOptionBefore|addGetUpOption)\(\s*getText\(\s*"([A-Za-z0-9_]+)"')

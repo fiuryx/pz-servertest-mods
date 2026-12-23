@@ -19,17 +19,17 @@ p.fit(270,780,"military · prison · hospital",30,440,GREY,'ma')
 # right: what works
 p.panel([524,250,984,820])
 p.text(754,270,"PICK WITH",42,GREY,'ma')
-items=[("Credit card",(60,120,210)),("Stolen card",(170,60,60)),("ID badge",(200,170,60))]
+items=[("ID card",(230,225,210)),("Camera film",(120,75,40)),("Credit card",(60,120,210)),("Badge",(200,170,60))]
 for i,(t,c) in enumerate(items):
-    y=350+i*95
+    y=330+i*78
     d.rounded_rectangle([560,y,650,y+56],8,fill=c,outline=O,width=4)
     d.rectangle([566,y+10,644,y+18],fill=(25,25,30))
     p.fit(670,y+28,t,36,215,WHITE,"lm")
     p.check(948,y+28,22)
-y=650
+y=660
 d.line([(565,y+10),(650,y+46)],fill=(180,185,195),width=7)
 d.arc([548,y-6,600,y+40],90,300,fill=(180,185,195),width=7)
 p.fit(670,y+28,"Paperclip",36,215,GREY,"lm"); p.cross(948,y+28,20)
-p.fit(754,745,"card breaks on a fail",32,420,GREY,'ma')
-p.band("SANDBOX OPTIONS","Cards, fail chance, lose card, time · Survival Key Ring",color=BLUE,tc=(250,250,245))
-p.save('/home/claude/pzrepo/mods/SimpleLockpickingSecurityDoorCards/Contents/mods/SimpleLockpickingSecurityDoorCards/42/poster.png','/home/claude/pzrepo/mods/SimpleLockpickingSecurityDoorCards/preview.png')
+p.fit(754,745,"card or film breaks on a fail",32,420,GREY,'ma')
+p.band("SANDBOX OPTIONS","Each card, film, fail chance, time · Survival Key Ring",color=BLUE,tc=(250,250,245))
+p.save('/home/claude/pzrepo/mods/SimpleLockpickingSecurityDoorCards/Contents/mods/SecurityDoorCards/42/poster.png','/home/claude/pzrepo/mods/SimpleLockpickingSecurityDoorCards/preview.png')
