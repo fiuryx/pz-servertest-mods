@@ -1,7 +1,7 @@
 version=1
 id=3854596070
-title=CleanUI - Container Order Fix (B42)
-description=[h1]CleanUI - Container Order Fix (B42)[/h1]
+title=CleanUI + OCD Inventory - Container Order Sync (B42)
+description=[h1]CleanUI + OCD Inventory - Container Order Sync (B42)[/h1]
 description=Patch for [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3437629766]CleanUI[/url] together with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3773985930]OCD Inventory[/url].
 description=
 description=[list]
@@ -16,7 +16,7 @@ description=
 description=[b]Changelog[/b]
 description=[list]
 description=[*]1: first version.
-description=[*]2: the real cause was found (OCD Inventory never sent the order to the server). The patch now just sends it with CleanUI's own sync, instead of keeping a second copy in the character. Thanks to the CleanUI author for the help.
+description=[*]2: renamed from "CleanUI - Container Order Fix". The real cause was found (OCD Inventory never sent the order to the server). The patch now just sends it with CleanUI's own sync, instead of keeping a second copy in the character. Thanks to the CleanUI author for the help.
 description=[/list]
 tags=Build 42;Interface;Multiplayer
 visibility=public

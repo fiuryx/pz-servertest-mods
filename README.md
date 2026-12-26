@@ -59,7 +59,7 @@ Cada carpeta se llama como el título del mod en el Workshop (sin espacios ni «
 | HairDryerStraightenerClothesDrying | Hair Dryer & Straightener Clothes Drying (B42) | HairDryerClothes | [3854594395](https://steamcommunity.com/sharedfiles/filedetails/?id=3854594395) |
 | WhistleNecklace | Whistle Necklace (B42) | WhistleNecklace | [3854594682](https://steamcommunity.com/sharedfiles/filedetails/?id=3854594682) |
 | RakeFeathersShovelDung | Rake Feathers & Shovel Dung (B42) | AnimalPenCleanup | [3854598206](https://steamcommunity.com/sharedfiles/filedetails/?id=3854598206) |
-| CleanUIContainerOrderFix | CleanUI - Container Order Fix (B42) | CleanUIContainerOrderFix | [3854596070](https://steamcommunity.com/sharedfiles/filedetails/?id=3854596070) |
+| CleanUIOCDInventoryContainerOrderSync | CleanUI + OCD Inventory - Container Order Sync (B42) | CleanUIContainerOrderFix | [3854596070](https://steamcommunity.com/sharedfiles/filedetails/?id=3854596070) |
 | ThimbleSewing | Thimble Sewing (B42) | ThimbleSewing | [3854615234](https://steamcommunity.com/sharedfiles/filedetails/?id=3854615234) |
 | ModernStatusExtraNeeds | Modern Status - Extra Needs (B42) | ModernStatusExtraNeeds | [3854891814](https://steamcommunity.com/sharedfiles/filedetails/?id=3854891814) |
 | MoodleFrameworkModernStatus | Moodle Framework - Modern Status (B42) | MoodleFramework | [3855006622](https://steamcommunity.com/sharedfiles/filedetails/?id=3855006622) |

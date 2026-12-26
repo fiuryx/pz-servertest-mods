@@ -1,4 +1,4 @@
-name=CleanUI - Container Order Fix (B42)
+name=CleanUI + OCD Inventory - Container Order Sync (B42)
 id=CleanUIContainerOrderFix
 require=\CleanUI
 description=With OCD Inventory, the order of your containers in CleanUI was never sent to the server and was lost after leaving a multiplayer server. Now it is sent, with CleanUI's own sync.

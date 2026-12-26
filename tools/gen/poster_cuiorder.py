@@ -1,6 +1,6 @@
 import sys; sys.path.insert(0,'/home/claude/pzrepo/tools/gen')
 from posterkit import *
-p=Poster(); d=p.d; p.title("CLEANUI","CONTAINER ORDER FIX",c2=YEL)
+p=Poster(); d=p.d; p.title("CLEANUI + OCD INVENTORY","CONTAINER ORDER SYNC",c2=YEL)
 p.panel([60,230,964,800])
 DARK=(30,30,34)
 def icon(kind,x,y):
@@ -22,5 +22,5 @@ p.fit(255,285,"Before",36,260,GREY,'ms')
 p.fit(765,285,"With the fix",36,300,WHITE,'ms')
 p.cross(390,540); p.check(640,540)
 p.fit(512,778,"after leaving and joining the server",30,860,GREY,'mm',bold=False)
-p.band("YOUR BAG ORDER IS KEPT","CleanUI + OCD Inventory · Multiplayer",color=YEL)
-p.save('/home/claude/pzrepo/mods/CleanUIContainerOrderFix/Contents/mods/CleanUIContainerOrderFix/42/poster.png','/home/claude/pzrepo/mods/CleanUIContainerOrderFix/preview.png')
+p.band("YOUR BAG ORDER IS KEPT","Sent to the server · Multiplayer",color=YEL)
+p.save('/home/claude/pzrepo/mods/CleanUIOCDInventoryContainerOrderSync/Contents/mods/CleanUIContainerOrderFix/42/poster.png','/home/claude/pzrepo/mods/CleanUIOCDInventoryContainerOrderSync/preview.png')

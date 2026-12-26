@@ -1,4 +1,4 @@
--- CleanUI - Container Order Fix (B42)
+-- CleanUI + OCD Inventory - Container Order Sync (B42)  (formerly "CleanUI - Container Order Fix")
 -- With OCD Inventory, CleanUI forgot the order of your containers after leaving a multiplayer server.
 -- OCD Inventory adds its "Equipped" button to the container column and, when CleanUI is active, handles the drop of
 -- container buttons itself (EquipmentSelector.commitReorder). It saves the new order with CleanUI's own
